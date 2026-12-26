@@ -1,0 +1,45 @@
+partdown 3
+part "Main hold fittings, charcoal" {
+  // Furniture and machinery that stand on the floor.
+  material "PLA"
+  color "#4b535b"
+  made by print(walls: 2, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  param length = 840 mm in 420..900 mm "Whole ship's length"
+  // Every size below is in mm for a ship 840 mm long, and scales with it.
+  let u = length / 840
+
+  sketch s1 on xy(31.2 * u) { shape = circle(d: 17 * u, center: [35 * u, 89 * u]) }
+  f1 = extrude(s1, 24 * u)
+  sketch s2 on xy(31.2 * u) { shape = repeat(rect(1.6 * u, 2 * u), at: [[17.8 * u, 31 * u], [24.2 * u, 31 * u]]) }
+  f2 = extrude(s2, 20 * u)
+  sketch s3 on xy(32.2 * u) { shape = rect(12 * u, 16 * u, center: [21 * u, 39 * u], corner: 1 * u) }
+  f3 = extrude(s3, 1.8 * u)
+  sketch s4 on xy(38.4 * u) { shape = circle(d: 18.4 * u, center: [35 * u, 89 * u]) }
+  f4 = extrude(s4, 1.2 * u)
+  sketch s5 on xy(46.8 * u) { shape = circle(d: 18.4 * u, center: [35 * u, 89 * u]) }
+  f5 = extrude(s5, 1.2 * u)
+  sketch s6 on xy(47.2 * u) { shape = rect(6.2 * u, 16 * u, center: [58.7 * u, -19 * u], corner: 1 * u) }
+  f6 = extrude(s6, 22 * u)
+  sketch s7 on xy(49.6 * u) { shape = rect(8 * u, 1.6 * u, center: [21 * u, 30.8 * u]) }
+  f7 = extrude(s7, 1.6 * u)
+  sketch s8 on xy(54.8 * u) { shape = (circle(d: 18.2 * u, center: [35 * u, 89 * u]) - circle(d: 15.4 * u, center: [35 * u, 89 * u])) }
+  f8 = extrude(s8, 1.2 * u)
+  sketch s9 on xy(55.2 * u) { shape = circle(d: 2.2 * u, center: [38.74 * u, 89 * u]) }
+  f9 = extrude(s9, 1.4 * u)
+  sketch s10 on xz(-35 * u) { shape = repeat(circle(d: 4.8 * u), at: [[16 * u, 33.6 * u], [26 * u, 33.6 * u]]) }
+  f10 = extrude(s10, 4 * u)
+  sketch s11 on xz(-31 * u) { shape = polygon([[-37 * u, 48.2 * u], [-26.2 * u, 47.2 * u], [-26.4 * u, 50.2 * u], [-29.4 * u, 53.8 * u], [-35.2 * u, 55.2 * u], [-35.4 * u, 58.7 * u], [-37 * u, 58.7 * u]]) }
+  f11 = revolve(s11, axis: y, at: -37 * u)
+  sketch s12 on xz(-31 * u) { shape = polygon([[-15 * u, 48.2 * u], [-4.2 * u, 47.2 * u], [-4.4 * u, 50.2 * u], [-7.4 * u, 53.8 * u], [-13.2 * u, 55.2 * u], [-13.4 * u, 58.7 * u], [-15 * u, 58.7 * u]]) }
+  f12 = revolve(s12, axis: y, at: -15 * u)
+  sketch s13 on xz(-53 * u) { shape = polygon([[-37 * u, 48.2 * u], [-26.2 * u, 47.2 * u], [-26.4 * u, 50.2 * u], [-29.4 * u, 53.8 * u], [-35.2 * u, 55.2 * u], [-35.4 * u, 58.7 * u], [-37 * u, 58.7 * u]]) }
+  f13 = revolve(s13, axis: y, at: -37 * u)
+  sketch s14 on xz(-53 * u) { shape = polygon([[-15 * u, 48.2 * u], [-4.2 * u, 47.2 * u], [-4.4 * u, 50.2 * u], [-7.4 * u, 53.8 * u], [-13.2 * u, 55.2 * u], [-13.4 * u, 58.7 * u], [-15 * u, 58.7 * u]]) }
+  f14 = revolve(s14, axis: y, at: -15 * u)
+
+  // The ship's own origin, so that every part drops into place.
+  frame ship = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 31.2 * u], z: [0, 0, -1], x: [1, 0, 0])
+}

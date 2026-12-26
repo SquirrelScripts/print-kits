@@ -1,0 +1,23 @@
+partdown 3
+part "Radio room floor" {
+  // Floor plates that drop into the tray.
+  material "PLA"
+  color "#4b535b"
+  made by print(walls: 2, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  param length = 840 mm in 420..900 mm "Whole ship's length"
+  // Every size below is in mm for a ship 840 mm long, and scales with it.
+  let u = length / 840
+
+  sketch s1 on xy(30 * u) { shape = polygon([[-69.7 * u, -396.3 * u], [-113.8 * u, -396.3 * u], [-192.3 * u, -269.6 * u], [-192.3 * u, -255.7 * u], [-69.7 * u, -255.7 * u]]) }
+  f1 = extrude(s1, 1.2 * u)
+
+  // Tread pattern.
+  sketch s2 on xy(31.2 * u) { shape = repeat(rect(116 * u, 1 * u), at: [[-131 * u, -393 * u], [-131 * u, -384 * u], [-131 * u, -375 * u], [-131 * u, -366 * u], [-131 * u, -357 * u], [-131 * u, -348 * u], [-131 * u, -339 * u], [-131 * u, -330 * u], [-131 * u, -321 * u], [-131 * u, -312 * u], [-131 * u, -303 * u], [-131 * u, -294 * u], [-131 * u, -285 * u], [-131 * u, -276 * u], [-131 * u, -267 * u]]) }
+  f2 = cut(s2, depth: 0.6 * u)
+
+  // The ship's own origin, so that every part drops into place.
+  frame ship = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 30 * u], z: [0, 0, -1], x: [1, 0, 0])
+}

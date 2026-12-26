@@ -1,0 +1,53 @@
+partdown 3
+part "Roof over the galley" {
+  // Lifts off to show the room below.
+  material "PLA"
+  color "#ead9b5"
+  made by print(walls: 3, infill: 15, multicolor: true, piece: "roof galley")
+  or made by print(process: "SLS"), material "PA12"
+
+  param length = 840 mm in 420..900 mm "Whole ship's length"
+  // Every size below is in mm for a ship 840 mm long, and scales with it.
+  let u = length / 840
+
+  sketch s1 on xz(62.7 * u) { shape = polygon([[66.2 * u, 90.4 * u], [204 * u, 90.4 * u], [204 * u, 94 * u], [188 * u, 104 * u], [66.2 * u, 104 * u]]) }
+  f1 = extrude(s1, 188.6 * u)
+  sketch s2 on xz(248.7 * u) { shape = polygon([[68.8 * u, 89 * u], [200 * u, 89 * u], [200 * u, 93 * u], [187 * u, 101.4 * u], [68.8 * u, 101.4 * u]]) }
+  f2 = cut(s2, depth: 183.4 * u)
+
+  // Roof detail.
+  sketch s3 on xy(103.6 * u) { shape = rect(15.6 * u, 25.6 * u, center: [108 * u, -134.6 * u], corner: 1.6 * u) + rect(35.6 * u, 25.6 * u, center: [160 * u, -134.6 * u], corner: 1.6 * u) + rect(35.6 * u, 19.6 * u, center: [142 * u, -81.6 * u], corner: 1.6 * u) }
+  f3 = extrude(s3, 1.8 * u)
+  sketch s4 on xy(103.6 * u) { shape = rect(35.6 * u, 25.6 * u, center: [130 * u, -106.6 * u], corner: 1 * u) + rect(3.2 * u, 25.6 * u, center: [167.5 * u, -106.6 * u]) + rect(27.6 * u, 19.6 * u, center: [108 * u, -81.6 * u], corner: 1 * u) + rect(3.2 * u, 19.6 * u, center: [170 * u, -81.6 * u]) }
+  f4 = extrude(s4, 5.4 * u)
+  sketch s5 on xy(105.4 * u) { shape = circle(d: 9.67 * u, center: [108 * u, -134.6 * u]) + circle(d: 15.87 * u, center: [160 * u, -134.6 * u]) + circle(d: 12.15 * u, center: [142 * u, -81.6 * u]) }
+  f5 = extrude(s5, 1.2 * u)
+  sketch s6 on xy(109 * u) { shape = rect(30.8 * u, 20.8 * u, center: [130 * u, -106.6 * u]) + rect(22.8 * u, 14.8 * u, center: [108 * u, -81.6 * u]) }
+  f6 = extrude(s6, 1.6 * u)
+  sketch s7 on xz(236.6 * u) { shape = polygon([[200 * u, 91 * u], [206 * u, 91 * u], [206 * u, 95.4 * u], [189 * u, 106 * u], [183 * u, 106 * u], [183 * u, 103 * u]]) }
+  f7 = extrude(s7, 5 * u)
+  sketch s8 on xz(195.8 * u) { shape = polygon([[200 * u, 91 * u], [206 * u, 91 * u], [206 * u, 95.4 * u], [189 * u, 106 * u], [183 * u, 106 * u], [183 * u, 103 * u]]) }
+  f8 = extrude(s8, 5 * u)
+  sketch s9 on xz(155 * u) { shape = polygon([[200 * u, 91 * u], [206 * u, 91 * u], [206 * u, 95.4 * u], [189 * u, 106 * u], [183 * u, 106 * u], [183 * u, 103 * u]]) }
+  f9 = extrude(s9, 5 * u)
+  sketch s10 on xz(114.2 * u) { shape = polygon([[200 * u, 91 * u], [206 * u, 91 * u], [206 * u, 95.4 * u], [189 * u, 106 * u], [183 * u, 106 * u], [183 * u, 103 * u]]) }
+  f10 = extrude(s10, 5 * u)
+  sketch s11 on xz(73.4 * u) { shape = polygon([[200 * u, 91 * u], [206 * u, 91 * u], [206 * u, 95.4 * u], [189 * u, 106 * u], [183 * u, 106 * u], [183 * u, 103 * u]]) }
+  f11 = extrude(s11, 5 * u)
+
+  // Ceiling lamps and beams, seen when the lid is turned over.
+  sketch s12 on xy(98 * u) { shape = repeat(rect(119 * u, 3 * u), at: [[127.5 * u, -237.1 * u], [127.5 * u, -157.5 * u], [127.5 * u, -77.9 * u]]) }
+  f12 = extrude(s12, 4 * u)
+  sketch s13 on xy(103.6 * u) { shape = repeat(rect(14.6 * u, 3.4 * u), at: [[74.7 * u, -233.3 * u], [74.7 * u, -155.3 * u], [74.7 * u, -81.3 * u]]) }
+  f13 = extrude(s13, 5.8 * u)
+
+  // Galley skylight.
+  sketch s14 on xy(103.6 * u) { shape = rect(76 * u, 68 * u, center: [134 * u, -188 * u], corner: 2 * u) }
+  f14 = extrude(s14, 4.4 * u)
+  sketch s15 on xy(110 * u) { shape = rect(66 * u, 58 * u, center: [134 * u, -188 * u], corner: 2 * u) }
+  f15 = cut(s15, depth: 12 * u)
+
+  // The ship's own origin, so that every part drops into place.
+  frame ship = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 90.4 * u], z: [0, 0, -1], x: [1, 0, 0])
+}

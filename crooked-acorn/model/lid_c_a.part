@@ -1,0 +1,25 @@
+partdown 3
+part "Roof over the forward hold" {
+  // Lifts off to show the room below.
+  material "PLA"
+  color "#ead9b5"
+  made by print(walls: 3, infill: 15, multicolor: true, piece: "roof forward hold")
+  or made by print(process: "SLS"), material "PA12"
+
+  param length = 840 mm in 420..900 mm "Whole ship's length"
+  // Every size below is in mm for a ship 840 mm long, and scales with it.
+  let u = length / 840
+
+  sketch s1 on xy(90.4 * u) { shape = rect(131.2 * u, 188.6 * u, center: [0, -157 * u]) }
+  f1 = extrude(s1, 13.6 * u)
+  sketch s2 on xy(101.4 * u) { shape = rect(126 * u, 183.4 * u, center: [0, -157 * u]) }
+  f2 = cut(s2, depth: 12.4 * u)
+
+  // Roof detail.
+
+  // Ceiling lamps and beams, seen when the lid is turned over.
+
+  // The ship's own origin, so that every part drops into place.
+  frame ship = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 90.4 * u], z: [0, 0, -1], x: [1, 0, 0])
+}

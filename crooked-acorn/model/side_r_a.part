@@ -1,0 +1,45 @@
+partdown 3
+part "Hull side" {
+  // Outer hull plate.
+  material "PLA"
+  color "#2f7f7c"
+  made by print(walls: 3, infill: 15, multicolor: true, piece: "side r a")
+  or made by print(process: "SLS"), material "PA12"
+
+  param length = 840 mm in 420..900 mm "Whole ship's length"
+  // Every size below is in mm for a ship 840 mm long, and scales with it.
+  let u = length / 840
+
+  sketch s1 on xy(28 * u) { shape = rect(4.2 * u, 189 * u, center: [-197.9 * u, -157 * u]) }
+  f1 = extrude(s1, 62 * u)
+
+  // Ribs, rails and portholes.
+  sketch s2 on xy(29 * u) { shape = rect(2.4 * u, 189 * u, center: [-200.8 * u, -157 * u]) }
+  f2 = extrude(s2, 3.4 * u)
+  sketch s3 on xy(32 * u) { shape = repeat(rect(3.4 * u, 3 * u), at: [[-201.3 * u, -244 * u], [-201.3 * u, -200.5 * u], [-201.3 * u, -157 * u], [-201.3 * u, -113.5 * u], [-201.3 * u, -70 * u]]) }
+  f3 = extrude(s3, 55 * u)
+  sketch s4 on xy(70.6 * u) { shape = repeat(rect(4.2 * u, 4 * u), at: [[-204.7 * u, -235.5 * u], [-204.7 * u, -184.5 * u], [-204.7 * u, -133.5 * u], [-204.7 * u, -82.5 * u]]) }
+  f4 = extrude(s4, 15 * u)
+  sketch s5 on xy(86.4 * u) { shape = rect(2.8 * u, 189 * u, center: [-201 * u, -157 * u]) }
+  f5 = extrude(s5, 3.6 * u)
+  sketch s6 on yz(-203.4 * u) { shape = circle(d: 27 * u, center: [-215 * u, 58 * u]) }
+  f6 = extrude(s6, 4.4 * u)
+  sketch s7 on yz(-194 * u) { shape = circle(d: 18 * u, center: [-215 * u, 58 * u]) }
+  f7 = cut(s7, depth: 12 * u)
+  sketch s8 on yz(-204.4 * u) { shape = repeat(circle(d: 2 * u), at: [[-203.7 * u, 58 * u], [-207.01 * u, 65.99 * u], [-214.99 * u, 69.3 * u], [-222.98 * u, 66 * u], [-226.3 * u, 58.02 * u], [-223.01 * u, 50.03 * u], [-215.03 * u, 46.7 * u], [-207.03 * u, 49.99 * u]]) }
+  f8 = extrude(s8, 1.4 * u)
+  sketch s9 on yz(-203.4 * u) { shape = circle(d: 27 * u, center: [-159 * u, 58 * u]) }
+  f9 = extrude(s9, 4.4 * u)
+  sketch s10 on yz(-194 * u) { shape = circle(d: 18 * u, center: [-159 * u, 58 * u]) }
+  f10 = cut(s10, depth: 12 * u)
+  sketch s11 on xy(34 * u) { shape = rect(3.4 * u, 20 * u, center: [-201.3 * u, -229.5 * u], corner: 1 * u) }
+  f11 = extrude(s11, 13 * u)
+  sketch s12 on xy(34 * u) { shape = rect(5.4 * u, 12 * u, center: [-202.3 * u, -175.5 * u], corner: 1 * u) + rect(5.4 * u, 22 * u, center: [-202.3 * u, -149.5 * u], corner: 1 * u) }
+  f12 = extrude(s12, 12 * u)
+  sketch s13 on yz(-204.4 * u) { shape = repeat(circle(d: 2 * u), at: [[-147.7 * u, 58 * u], [-151.01 * u, 65.99 * u], [-158.99 * u, 69.3 * u], [-166.98 * u, 66 * u], [-170.3 * u, 58.02 * u], [-167.01 * u, 50.03 * u], [-159.03 * u, 46.7 * u], [-151.03 * u, 49.99 * u]]) }
+  f13 = extrude(s13, 1.4 * u)
+
+  // The ship's own origin, so that every part drops into place.
+  frame ship = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [-195.8 * u, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

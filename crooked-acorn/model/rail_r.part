@@ -1,0 +1,22 @@
+partdown 3
+part "Freight rail" {
+  // Drums and gas bottles lashed to the right side.
+  material "PLA"
+  color "#4b535b"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  param length = 840 mm in 420..900 mm "Whole ship's length"
+  // Every size below is in mm for a ship 840 mm long, and scales with it.
+  let u = length / 840
+
+  sketch s1 on xy(21 * u) { shape = rect(29 * u, 180 * u, center: [-217.5 * u, -148 * u]) + rect(29 * u, 156 * u, center: [-217.5 * u, 32 * u]) }
+  f1 = extrude(s1, 3 * u)
+  sketch s2 on xy(24 * u) { shape = repeat(rect(29 * u, 4 * u), at: [[-217.5 * u, -234 * u], [-217.5 * u, -191 * u], [-217.5 * u, -148 * u], [-217.5 * u, -105 * u], [-217.5 * u, -62 * u], [-217.5 * u, -19 * u], [-217.5 * u, 24 * u], [-217.5 * u, 67 * u]]) }
+  f2 = extrude(s2, 3 * u)
+  sketch s3 on xy(24 * u) { shape = rect(4 * u, 180 * u, center: [-230 * u, -148 * u]) + rect(4 * u, 156 * u, center: [-230 * u, 32 * u]) }
+  f3 = extrude(s3, 16 * u)
+
+  // The ship's own origin, so that every part drops into place.
+  frame ship = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

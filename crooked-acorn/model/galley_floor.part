@@ -1,0 +1,23 @@
+partdown 3
+part "Galley floor" {
+  // Floor plates that drop into the tray.
+  material "PLA"
+  color "#ead9b5"
+  made by print(walls: 2, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  param length = 840 mm in 420..900 mm "Whole ship's length"
+  // Every size below is in mm for a ship 840 mm long, and scales with it.
+  let u = length / 840
+
+  sketch s1 on xy(30 * u) { shape = polygon([[69.7 * u, -248.3 * u], [192.3 * u, -248.3 * u], [192.3 * u, -65.7 * u], [69.7 * u, -65.7 * u]]) }
+  f1 = extrude(s1, 1.2 * u)
+
+  // Tread pattern.
+  sketch s2 on xy(31.2 * u) { shape = repeat(rect(116 * u, 1 * u), at: [[131 * u, -245 * u], [131 * u, -232 * u], [131 * u, -219 * u], [131 * u, -206 * u], [131 * u, -193 * u], [131 * u, -180 * u], [131 * u, -167 * u], [131 * u, -154 * u], [131 * u, -141 * u], [131 * u, -128 * u], [131 * u, -115 * u], [131 * u, -102 * u], [131 * u, -89 * u], [131 * u, -76 * u]]) + repeat(rect(1 * u, 176 * u), at: [[73 * u, -157 * u], [86 * u, -157 * u], [99 * u, -157 * u], [112 * u, -157 * u], [125 * u, -157 * u], [138 * u, -157 * u], [151 * u, -157 * u], [164 * u, -157 * u], [177 * u, -157 * u]]) }
+  f2 = cut(s2, depth: 0.6 * u)
+
+  // The ship's own origin, so that every part drops into place.
+  frame ship = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 30 * u], z: [0, 0, -1], x: [1, 0, 0])
+}

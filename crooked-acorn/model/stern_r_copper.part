@@ -1,0 +1,21 @@
+partdown 3
+part "Stern pipework, copper" {
+  material "PLA"
+  color "#cf7427"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  param length = 840 mm in 420..900 mm "Whole ship's length"
+  // Every size below is in mm for a ship 840 mm long, and scales with it.
+  let u = length / 840
+
+  f1 = tube(along: [[-14 * u, 295 * u, 20 * u], [-14 * u, 306 * u, 20 * u], [-31 * u, 306 * u, 24 * u], [-31 * u, 318 * u, 24 * u]], d: 5 * u, bend: 4.6 * u)
+  f2 = tube(along: [[-12 * u, 295 * u, 40 * u], [-12 * u, 306 * u, 40 * u], [-22 * u, 306 * u, 42 * u], [-22 * u, 318 * u, 42 * u]], d: 5 * u, bend: 4.6 * u)
+  f3 = tube(along: [[-12 * u, 295 * u, 62 * u], [-12 * u, 306 * u, 62 * u], [-22 * u, 306 * u, 62 * u], [-22 * u, 318 * u, 62 * u]], d: 5 * u, bend: 4.6 * u)
+  f4 = tube(along: [[-12 * u, 295 * u, 84 * u], [-12 * u, 306 * u, 84 * u], [-24 * u, 306 * u, 86 * u], [-24 * u, 318 * u, 86 * u]], d: 5 * u, bend: 4.6 * u)
+  f5 = tube(along: [[-180 * u, 295 * u, 30 * u], [-180 * u, 306 * u, 30 * u], [-163 * u, 306 * u, 26 * u], [-163 * u, 318 * u, 26 * u]], d: 5 * u, bend: 4.6 * u)
+  f6 = tube(along: [[-182 * u, 295 * u, 92 * u], [-182 * u, 306 * u, 92 * u], [-163 * u, 306 * u, 94 * u], [-163 * u, 318 * u, 94 * u]], d: 5 * u, bend: 4.6 * u)
+
+  // The ship's own origin, so that every part drops into place.
+  frame ship = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

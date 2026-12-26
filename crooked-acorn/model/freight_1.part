@@ -1,0 +1,25 @@
+partdown 3
+part "Drums on the rail" {
+  material "PLA"
+  color "#2f7f7c"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  param length = 840 mm in 420..900 mm "Whole ship's length"
+  // Every size below is in mm for a ship 840 mm long, and scales with it.
+  let u = length / 840
+
+  sketch s1 on xy(27 * u) { shape = repeat(circle(d: 20 * u), at: [[-216 * u, -228 * u], [-216 * u, -156 * u], [-216 * u, -84 * u], [-216 * u, 18 * u], [-216 * u, 54 * u]]) }
+  f1 = extrude(s1, 29 * u)
+  sketch s2 on xy(35.7 * u) { shape = repeat(circle(d: 21.4 * u), at: [[-216 * u, -228 * u], [-216 * u, -156 * u], [-216 * u, -84 * u], [-216 * u, 18 * u], [-216 * u, 54 * u]]) }
+  f2 = extrude(s2, 1.2 * u)
+  sketch s3 on xy(45.85 * u) { shape = repeat(circle(d: 21.4 * u), at: [[-216 * u, -228 * u], [-216 * u, -156 * u], [-216 * u, -84 * u], [-216 * u, 18 * u], [-216 * u, 54 * u]]) }
+  f3 = extrude(s3, 1.2 * u)
+  sketch s4 on xy(55.6 * u) { shape = repeat((circle(d: 21.2 * u) - circle(d: 18.4 * u)), at: [[-216 * u, -228 * u], [-216 * u, -156 * u], [-216 * u, -84 * u], [-216 * u, 18 * u], [-216 * u, 54 * u]]) }
+  f4 = extrude(s4, 1.2 * u)
+  sketch s5 on xy(56 * u) { shape = repeat(circle(d: 2.2 * u), at: [[-220.4 * u, -228 * u], [-220.4 * u, -156 * u], [-220.4 * u, -84 * u], [-220.4 * u, 18 * u], [-220.4 * u, 54 * u]]) }
+  f5 = extrude(s5, 1.4 * u)
+
+  // The ship's own origin, so that every part drops into place.
+  frame ship = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

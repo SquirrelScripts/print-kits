@@ -1,0 +1,27 @@
+partdown 3
+part "Roof container" {
+  // Strapped-down freight.
+  material "PLA"
+  color "#2f7f7c"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  param length = 840 mm in 420..900 mm "Whole ship's length"
+  // Every size below is in mm for a ship 840 mm long, and scales with it.
+  let u = length / 840
+
+  sketch s1 on xy(107 * u) { shape = rect(78 * u, 67.2 * u, center: [-139 * u, -201 * u]) }
+  f1 = extrude(s1, 32 * u)
+
+  // Corrugations and corners.
+  sketch s2 on xy(107 * u) { shape = repeat(rect(6 * u, 6 * u), at: [[-176.4 * u, -233 * u], [-176.4 * u, -169 * u], [-101.6 * u, -233 * u], [-101.6 * u, -169 * u]]) }
+  f2 = extrude(s2, 34 * u)
+  sketch s3 on xy(111 * u) { shape = repeat(rect(3.4 * u, 70 * u), at: [[-173.3 * u, -201 * u], [-167.1 * u, -201 * u], [-160.9 * u, -201 * u], [-154.7 * u, -201 * u], [-148.5 * u, -201 * u], [-142.3 * u, -201 * u], [-136.1 * u, -201 * u], [-129.9 * u, -201 * u], [-123.7 * u, -201 * u], [-117.5 * u, -201 * u], [-111.3 * u, -201 * u], [-105.1 * u, -201 * u]]) }
+  f3 = extrude(s3, 25 * u)
+  sketch s4 on xy(111 * u) { shape = repeat(rect(80.8 * u, 3.4 * u), at: [[-139 * u, -229.3 * u], [-139 * u, -223.1 * u], [-139 * u, -216.9 * u], [-139 * u, -210.7 * u], [-139 * u, -204.5 * u], [-139 * u, -198.3 * u], [-139 * u, -192.1 * u], [-139 * u, -185.9 * u], [-139 * u, -179.7 * u], [-139 * u, -173.5 * u]]) }
+  f4 = extrude(s4, 29.2 * u)
+
+  // The ship's own origin, so that every part drops into place.
+  frame ship = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 107 * u], z: [0, 0, -1], x: [1, 0, 0])
+}

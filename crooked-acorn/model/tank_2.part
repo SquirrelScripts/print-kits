@@ -1,0 +1,18 @@
+partdown 3
+part "Side tank" {
+  // Water and fuel, bolted on outside.
+  material "PLA"
+  color "#cf7427"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  param length = 840 mm in 420..900 mm "Whole ship's length"
+  // Every size below is in mm for a ship 840 mm long, and scales with it.
+  let u = length / 840
+
+  sketch s1 on xy(40 * u) { shape = polygon([[224 * u, -48 * u], [232 * u, -47 * u], [238 * u, -43 * u], [241 * u, -36 * u], [241 * u, 100 * u], [238 * u, 107 * u], [232 * u, 111 * u], [224 * u, 112 * u]]) }
+  f1 = revolve(s1, axis: y, at: 224 * u)
+
+  // The ship's own origin, so that every part drops into place.
+  frame ship = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

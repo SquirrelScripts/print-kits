@@ -1,0 +1,29 @@
+partdown 3
+part "Belly pan" {
+  // Lower hull. The rooms drop in on top, and the smuggling wells hang inside it.
+  material "PLA"
+  color "#2f7f7c"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  param length = 840 mm in 420..900 mm "Whole ship's length"
+  // Every size below is in mm for a ship 840 mm long, and scales with it.
+  let u = length / 840
+
+  sketch s1 on xz(-290 * u) { shape = polygon([[-0.3 * u, 0], [-168 * u, 0], [-200 * u, 20 * u], [-200 * u, 27.6 * u], [-0.3 * u, 27.6 * u]]) }
+  f1 = extrude(s1, 161.5 * u)
+  sketch s2 on xz(-131.5 * u) { shape = polygon([[-3 * u, 3 * u], [-167 * u, 3 * u], [-197 * u, 21.6 * u], [-197 * u, 29 * u], [-3 * u, 29 * u]]) }
+  f2 = cut(s2, depth: 155.5 * u)
+
+  // Ribs.
+  sketch s3 on xy(2.6 * u) { shape = repeat(rect(148.4 * u, 2.4 * u), at: [[-75.8 * u, 181.2 * u], [-75.8 * u, 236.2 * u]]) + repeat(rect(2.4 * u, 157.5 * u), at: [[-67.2 * u, 209.25 * u], [-119.2 * u, 209.25 * u]]) }
+  f3 = extrude(s3, 25 * u)
+
+  // Belly plates and scrapes.
+  sketch s4 on xy(-1.2 * u) { shape = rect(19.74 * u, 25.99 * u, center: [-120.45 * u, 262.97 * u]) + rect(20.05 * u, 20.41 * u, center: [-123.77 * u, 211.93 * u]) + rect(22.96 * u, 22.99 * u, center: [-135.7 * u, 198.42 * u]) + rect(14.95 * u, 24.8 * u, center: [-112.3 * u, 192.28 * u]) + rect(23.38 * u, 14.78 * u, center: [-49.09 * u, 192.39 * u]) }
+  f4 = extrude(s4, 1.6 * u)
+
+  // The ship's own origin, so that every part drops into place.
+  frame ship = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

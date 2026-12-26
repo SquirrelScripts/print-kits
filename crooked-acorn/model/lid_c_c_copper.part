@@ -1,0 +1,21 @@
+partdown 3
+part "Roof gear over the engine room, copper" {
+  material "PLA"
+  color "#cf7427"
+  made by print(walls: 3, infill: 15, multicolor: true, piece: "roof engine room")
+  or made by print(process: "SLS"), material "PA12"
+
+  param length = 840 mm in 420..900 mm "Whole ship's length"
+  // Every size below is in mm for a ship 840 mm long, and scales with it.
+  let u = length / 840
+
+  sketch s1 on xy(109.4 * u) { shape = repeat(rect(10.51 * u, 1.6 * u), at: [[-54 * u, 220.4 * u], [-54 * u, 227.4 * u]]) + repeat(rect(11.23 * u, 1.6 * u), at: [[18 * u, 256.66 * u], [18 * u, 264.14 * u]]) + repeat(rect(9.5 * u, 1.6 * u), at: [[22 * u, 276.03 * u], [22 * u, 282.37 * u]]) }
+  f1 = extrude(s1, 0.8 * u)
+  sketch s2 on xy(111 * u) { shape = circle(d: 3.4 * u, center: [-53.4 * u, 260.4 * u]) }
+  f2 = extrude(s2, 2.4 * u)
+  sketch s3 on xy(114 * u) { shape = circle(d: 38 * u, center: [0, 215 * u]) }
+  f3 = extrude(s3, 3 * u)
+
+  // The ship's own origin, so that every part drops into place.
+  frame ship = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

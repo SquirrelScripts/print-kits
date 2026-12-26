@@ -1,0 +1,45 @@
+partdown 3
+part "Roof gear over the radio room, charcoal" {
+  material "PLA"
+  color "#4b535b"
+  made by print(walls: 3, infill: 15, multicolor: true, piece: "roof radio room")
+  or made by print(process: "SLS"), material "PA12"
+
+  param length = 840 mm in 420..900 mm "Whole ship's length"
+  // Every size below is in mm for a ship 840 mm long, and scales with it.
+  let u = length / 840
+
+  sketch s1 on xy(104 * u) { shape = rect(46 * u, 46 * u, center: [-107 * u, -305 * u], corner: 2 * u) }
+  f1 = extrude(s1, 3 * u)
+  sketch s2 on xy(107 * u) { shape = repeat(circle(d: 6 * u), at: [[-92 * u, -320 * u], [-92 * u, -290 * u], [-122 * u, -290 * u], [-122 * u, -320 * u]]) }
+  f2 = extrude(s2, 5 * u)
+  sketch s3 on xy(110.6 * u) { shape = rect(14.8 * u, 2 * u, center: [-135 * u, -259.4 * u]) }
+  f3 = extrude(s3, 1 * u)
+  sketch s4 on xy(112 * u) { shape = circle(d: 2.6 * u, center: [-92 * u, -320 * u]) }
+  f4 = extrude(s4, 36 * u)
+  sketch s5 on xy(112 * u) { shape = circle(d: 2.6 * u, center: [-92 * u, -290 * u]) }
+  f5 = extrude(s5, 22 * u)
+  sketch s6 on xy(112 * u) { shape = circle(d: 2.6 * u, center: [-122 * u, -290 * u]) }
+  f6 = extrude(s6, 44 * u)
+  sketch s7 on xy(112 * u) { shape = circle(d: 2.6 * u, center: [-122 * u, -320 * u]) }
+  f7 = extrude(s7, 16 * u)
+  sketch s8 on xz(253 * u) { shape = circle(d: 4.4 * u, center: [-70 * u, 106 * u]) + circle(d: 3 * u, center: [-79.6 * u, 105.3 * u]) }
+  f8 = extrude(s8, 135 * u)
+  sketch s9 on yz(-153.8 * u) { shape = repeat(circle(d: 3.6 * u), at: [[-278.4 * u, 106 * u], [-274 * u, 106 * u], [-269.6 * u, 106 * u]]) }
+  f9 = extrude(s9, 15.6 * u)
+  sketch s10 on yz(-129.2 * u) { shape = repeat(circle(d: 1.8 * u), at: [[-290 * u, 143 * u], [-320 * u, 115 * u]]) }
+  f10 = extrude(s10, 14.4 * u)
+  sketch s11 on yz(-127.6 * u) { shape = repeat(circle(d: 1.8 * u), at: [[-290 * u, 148 * u], [-320 * u, 120 * u]]) }
+  f11 = extrude(s11, 11.2 * u)
+  sketch s12 on yz(-126 * u) { shape = repeat(circle(d: 1.8 * u), at: [[-290 * u, 153 * u], [-320 * u, 125 * u]]) }
+  f12 = extrude(s12, 8 * u)
+  sketch s13 on yz(-99.2 * u) { shape = repeat(circle(d: 1.8 * u), at: [[-320 * u, 135 * u], [-290 * u, 121 * u]]) }
+  f13 = extrude(s13, 14.4 * u)
+  sketch s14 on yz(-97.6 * u) { shape = repeat(circle(d: 1.8 * u), at: [[-320 * u, 140 * u], [-290 * u, 126 * u]]) }
+  f14 = extrude(s14, 11.2 * u)
+  sketch s15 on yz(-96 * u) { shape = repeat(circle(d: 1.8 * u), at: [[-320 * u, 145 * u], [-290 * u, 131 * u]]) }
+  f15 = extrude(s15, 8 * u)
+
+  // The ship's own origin, so that every part drops into place.
+  frame ship = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

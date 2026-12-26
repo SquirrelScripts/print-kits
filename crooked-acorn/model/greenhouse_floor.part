@@ -1,0 +1,23 @@
+partdown 3
+part "Greenhouse floor" {
+  // Slatted, so spills drain away.
+  material "PLA"
+  color "#4b535b"
+  made by print(walls: 2, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  param length = 840 mm in 420..900 mm "Whole ship's length"
+  // Every size below is in mm for a ship 840 mm long, and scales with it.
+  let u = length / 840
+
+  sketch s1 on xy(30 * u) { shape = polygon([[-69.8 * u, 53.8 * u], [-192.2 * u, 53.8 * u], [-192.2 * u, 124.2 * u], [-69.8 * u, 124.2 * u]]) }
+  f1 = extrude(s1, 1.2 * u)
+
+  // Slats.
+  sketch s2 on xy(31.2 * u) { shape = repeat(rect(116 * u, 1.6 * u), at: [[-131 * u, 57.8 * u], [-131 * u, 63.8 * u], [-131 * u, 69.8 * u], [-131 * u, 75.8 * u], [-131 * u, 81.8 * u], [-131 * u, 87.8 * u], [-131 * u, 93.8 * u], [-131 * u, 99.8 * u], [-131 * u, 105.8 * u], [-131 * u, 111.8 * u], [-131 * u, 117.8 * u]]) }
+  f2 = cut(s2, depth: 0.7 * u)
+
+  // The ship's own origin, so that every part drops into place.
+  frame ship = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 30 * u], z: [0, 0, -1], x: [1, 0, 0])
+}

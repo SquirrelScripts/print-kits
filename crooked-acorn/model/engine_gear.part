@@ -1,0 +1,19 @@
+partdown 3
+part "Big engine pipework" {
+  material "PLA"
+  color "#cf7427"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  param length = 840 mm in 420..900 mm "Whole ship's length"
+  // Every size below is in mm for a ship 840 mm long, and scales with it.
+  let u = length / 840
+
+  sketch s1 on xz(-346 * u) { shape = repeat(circle(d: 5 * u), at: [[-23.75 * u, 65.05 * u], [-55.71 * u, 117.32 * u], [-116.5 * u, 124.92 * u], [-160.35 * u, 82.13 * u], [-154.23 * u, 21.17 * u], [-102.76 * u, -12.05 * u], [-44.69 * u, 7.47 * u]]) }
+  f1 = extrude(s1, 47 * u)
+  sketch s2 on xz(-338 * u) { shape = repeat(circle(d: 7 * u), at: [[-34.62 * u, 94.31 * u], [-85.36 * u, 127.06 * u], [-142.61 * u, 107.81 * u], [-163.25 * u, 51.05 * u], [-131.75 * u, -0.48 * u], [-71.82 * u, -7.97 * u], [-28.59 * u, 34.21 * u]]) }
+  f2 = extrude(s2, 10 * u)
+
+  // The ship's own origin, so that every part drops into place.
+  frame ship = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

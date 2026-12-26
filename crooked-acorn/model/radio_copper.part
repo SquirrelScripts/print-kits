@@ -1,0 +1,39 @@
+partdown 3
+part "Radio room fittings, copper" {
+  // Furniture and machinery that stand on the floor.
+  material "PLA"
+  color "#cf7427"
+  made by print(walls: 2, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  param length = 840 mm in 420..900 mm "Whole ship's length"
+  // Every size below is in mm for a ship 840 mm long, and scales with it.
+  let u = length / 840
+
+  sketch s1 on xy(31.2 * u) { shape = circle(d: 30 * u, center: [-123 * u, -333 * u]) }
+  f1 = extrude(s1, 15 * u)
+  sketch s2 on xy(39.6 * u) { shape = repeat(circle(d: 9 * u), at: [[-95 * u, -341 * u], [-101 * u, -315 * u]]) }
+  f2 = extrude(s2, 2.2 * u)
+  sketch s3 on xy(42.6 * u) { shape = repeat(rect(12.6 * u, 12 * u, corner: 1.5 * u), at: [[-113 * u, -295 * u], [-155 * u, -295 * u]]) }
+  f3 = extrude(s3, 2 * u)
+  sketch s4 on xy(44.6 * u) { shape = repeat(rect(12.4 * u, 1.8 * u, corner: 0.6 * u), at: [[-113 * u, -300.3 * u], [-155 * u, -300.3 * u]]) }
+  f4 = extrude(s4, 9.6 * u)
+  sketch s5 on xy(47.2 * u) { shape = repeat(rect(2.4 * u, 2 * u), at: [[-96.2 * u, -279 * u], [-100.1 * u, -275.6 * u], [-107.9 * u, -279 * u], [-111.8 * u, -275.6 * u], [-119.6 * u, -279 * u], [-123.5 * u, -275.6 * u], [-131.3 * u, -279 * u], [-135.2 * u, -275.6 * u], [-143 * u, -279 * u], [-146.9 * u, -275.6 * u], [-154.7 * u, -279 * u], [-158.6 * u, -275.6 * u], [-166.4 * u, -279 * u], [-170.3 * u, -275.6 * u], [-178.1 * u, -279 * u]]) }
+  f5 = extrude(s5, 1.2 * u)
+  sketch s6 on xy(47.2 * u) { shape = (circle(d: 3.8 * u, center: [-147 * u, -272 * u]) - circle(d: 2 * u, center: [-147 * u, -272 * u])) }
+  f6 = extrude(s6, 4 * u)
+  sketch s7 on xy(47.2 * u) { shape = circle(d: 3.8 * u, center: [-147 * u, -272 * u]) }
+  f7 = extrude(s7, 1 * u)
+  sketch s8 on xy(48.2 * u) { shape = rect(1.8 * u, 1 * u, center: [-149.5 * u, -272 * u]) }
+  f8 = extrude(s8, 2.2 * u)
+  sketch s9 on xy(49.6 * u) { shape = repeat(circle(d: 2.4 * u), at: [[-131 * u, -328 * u], [-113 * u, -324 * u], [-126 * u, -346 * u], [-117 * u, -339 * u], [-137 * u, -337 * u]]) }
+  f9 = extrude(s9, 2.2 * u)
+  sketch s10 on xy(55.7 * u) { shape = repeat(rect(8 * u, 2.4 * u, corner: 0.6 * u), at: [[-113 * u, -300 * u], [-155 * u, -300 * u]]) }
+  f10 = extrude(s10, 4.5 * u)
+  sketch s11 on yz(-82.4 * u) { shape = repeat(circle(d: 4.4 * u), at: [[-343 * u, 58.2 * u], [-329 * u, 58.2 * u]]) }
+  f11 = extrude(s11, 1.4 * u)
+
+  // The ship's own origin, so that every part drops into place.
+  frame ship = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 31.2 * u], z: [0, 0, -1], x: [1, 0, 0])
+}

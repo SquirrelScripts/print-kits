@@ -1,0 +1,34 @@
+partdown 3
+part "Deck crane" {
+  // Folds down along the roof.
+  material "PLA"
+  color "#cf7427"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  param length = 840 mm in 420..900 mm "Whole ship's length"
+  // Every size below is in mm for a ship 840 mm long, and scales with it.
+  let u = length / 840
+
+  sketch s1 on xy(113 * u) { shape = rect(32 * u, 32 * u, center: [148 * u, 96 * u], corner: 2 * u) }
+  f1 = extrude(s1, 16 * u)
+  sketch s2 on xy(113 * u) { shape = rect(28 * u, 12 * u, center: [148 * u, 110 * u], corner: 1 * u) }
+  f2 = extrude(s2, 11 * u)
+  sketch s3 on xy(126.6 * u) { shape = repeat(rect(2.8 * u, 128 * u), at: [[139 * u, 18 * u], [155 * u, 18 * u]]) }
+  f3 = extrude(s3, 2.8 * u)
+  sketch s4 on xy(126.8 * u) { shape = repeat(rect(16 * u, 2.4 * u), at: [[147 * u, -44.8 * u], [147 * u, -30.8 * u], [147 * u, -16.8 * u], [147 * u, -2.8 * u], [147 * u, 11.2 * u], [147 * u, 25.2 * u], [147 * u, 39.2 * u], [147 * u, 53.2 * u], [147 * u, 67.2 * u]]) }
+  f4 = extrude(s4, 2.4 * u)
+  sketch s5 on xy(128 * u) { shape = repeat(rect(6 * u, 14 * u, corner: 1 * u), at: [[137 * u, 85 * u], [159 * u, 85 * u]]) + repeat(rect(2.4 * u, 2.4 * u), at: [[139 * u, -44.8 * u], [155 * u, -44.8 * u], [139 * u, -30.8 * u], [155 * u, -30.8 * u], [139 * u, -16.8 * u], [155 * u, -16.8 * u], [139 * u, -2.8 * u], [155 * u, -2.8 * u], [139 * u, 11.2 * u], [155 * u, 11.2 * u], [139 * u, 25.2 * u], [155 * u, 25.2 * u], [139 * u, 39.2 * u], [155 * u, 39.2 * u], [139 * u, 53.2 * u], [155 * u, 53.2 * u], [139 * u, 67.2 * u], [155 * u, 67.2 * u]]) }
+  f5 = extrude(s5, 9 * u)
+  sketch s6 on xy(135.6 * u) { shape = repeat(rect(2.8 * u, 128 * u), at: [[139 * u, 18 * u], [155 * u, 18 * u]]) }
+  f6 = extrude(s6, 2.8 * u)
+  sketch s7 on xy(135.8 * u) { shape = repeat(rect(16 * u, 2.4 * u), at: [[147 * u, -44.8 * u], [147 * u, -30.8 * u], [147 * u, -16.8 * u], [147 * u, -2.8 * u], [147 * u, 11.2 * u], [147 * u, 25.2 * u], [147 * u, 39.2 * u], [147 * u, 53.2 * u], [147 * u, 67.2 * u]]) }
+  f7 = extrude(s7, 2.4 * u)
+  sketch s8 on yz(138 * u) { shape = polygon([[-46 * u, 127.6 * u], [-43.6 * u, 127.6 * u], [-30 * u, 137.4 * u], [-32.4 * u, 137.4 * u]]) + polygon([[-32 * u, 127.6 * u], [-29.6 * u, 127.6 * u], [-16 * u, 137.4 * u], [-18.4 * u, 137.4 * u]]) + polygon([[-18 * u, 127.6 * u], [-15.6 * u, 127.6 * u], [-2 * u, 137.4 * u], [-4.4 * u, 137.4 * u]]) + polygon([[-4 * u, 127.6 * u], [-1.6 * u, 127.6 * u], [12 * u, 137.4 * u], [9.6 * u, 137.4 * u]]) + polygon([[10 * u, 127.6 * u], [12.4 * u, 127.6 * u], [26 * u, 137.4 * u], [23.6 * u, 137.4 * u]]) + polygon([[24 * u, 127.6 * u], [26.4 * u, 127.6 * u], [40 * u, 137.4 * u], [37.6 * u, 137.4 * u]]) + polygon([[38 * u, 127.6 * u], [40.4 * u, 127.6 * u], [54 * u, 137.4 * u], [51.6 * u, 137.4 * u]]) + polygon([[52 * u, 127.6 * u], [54.4 * u, 127.6 * u], [68 * u, 137.4 * u], [65.6 * u, 137.4 * u]]) }
+  f8 = extrude(s8, 2 * u)
+  sketch s9 on yz(154 * u) { shape = polygon([[-46 * u, 127.6 * u], [-43.6 * u, 127.6 * u], [-30 * u, 137.4 * u], [-32.4 * u, 137.4 * u]]) + polygon([[-32 * u, 127.6 * u], [-29.6 * u, 127.6 * u], [-16 * u, 137.4 * u], [-18.4 * u, 137.4 * u]]) + polygon([[-18 * u, 127.6 * u], [-15.6 * u, 127.6 * u], [-2 * u, 137.4 * u], [-4.4 * u, 137.4 * u]]) + polygon([[-4 * u, 127.6 * u], [-1.6 * u, 127.6 * u], [12 * u, 137.4 * u], [9.6 * u, 137.4 * u]]) + polygon([[10 * u, 127.6 * u], [12.4 * u, 127.6 * u], [26 * u, 137.4 * u], [23.6 * u, 137.4 * u]]) + polygon([[24 * u, 127.6 * u], [26.4 * u, 127.6 * u], [40 * u, 137.4 * u], [37.6 * u, 137.4 * u]]) + polygon([[38 * u, 127.6 * u], [40.4 * u, 127.6 * u], [54 * u, 137.4 * u], [51.6 * u, 137.4 * u]]) + polygon([[52 * u, 127.6 * u], [54.4 * u, 127.6 * u], [68 * u, 137.4 * u], [65.6 * u, 137.4 * u]]) }
+  f9 = extrude(s9, 2 * u)
+
+  // The ship's own origin, so that every part drops into place.
+  frame ship = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

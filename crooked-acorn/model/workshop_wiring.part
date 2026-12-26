@@ -1,0 +1,26 @@
+partdown 3
+part "Workshop wiring" {
+  // Cables that clip along the walls. The thinnest are 1.8 mm.
+  material "PLA"
+  color "#4b535b"
+  made by print(walls: 2, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  param length = 840 mm in 420..900 mm "Whole ship's length"
+  // Every size below is in mm for a ship 840 mm long, and scales with it.
+  let u = length / 840
+
+  sketch s1 on xy(76.6 * u) { shape = repeat(rect(5.8 * u, 2.4 * u), at: [[74.5 * u, -53.8 * u], [74.5 * u, -29.67 * u], [74.5 * u, -4.33 * u], [74.5 * u, 19.8 * u]]) + repeat(rect(2.4 * u, 5.8 * u), at: [[76.2 * u, -53.5 * u], [96.5 * u, -53.5 * u], [118 * u, -53.5 * u], [139.5 * u, -53.5 * u], [159.8 * u, -53.5 * u]]) }
+  f1 = extrude(s1, 6 * u)
+  sketch s2 on xy(77.6 * u) { shape = repeat(rect(2.4 * u, 5.8 * u), at: [[104.2 * u, 119.5 * u], [124.5 * u, 119.5 * u], [146 * u, 119.5 * u], [167.5 * u, 119.5 * u], [187.8 * u, 119.5 * u]]) }
+  f2 = extrude(s2, 6 * u)
+  f3 = tube(along: spline([[74 * u, -55 * u, 81 * u], [74 * u, -42.33 * u, 78 * u], [74 * u, -29.67 * u, 81 * u], [74 * u, -17 * u, 78 * u], [74 * u, -4.33 * u, 81 * u], [74 * u, 8.33 * u, 78 * u], [74 * u, 21 * u, 81 * u]]), d: 1.8 * u)
+  f4 = tube(along: spline([[75.5 * u, -55 * u, 78.4 * u], [75.5 * u, -42.33 * u, 74.5 * u], [75.5 * u, -29.67 * u, 78.4 * u], [75.5 * u, -17 * u, 74.5 * u], [75.5 * u, -4.33 * u, 78.4 * u], [75.5 * u, 8.33 * u, 74.5 * u], [75.5 * u, 21 * u, 78.4 * u]]), d: 1.8 * u)
+  f5 = tube(along: spline([[103 * u, 120 * u, 82 * u], [113.75 * u, 120 * u, 79 * u], [124.5 * u, 120 * u, 82 * u], [135.25 * u, 120 * u, 79 * u], [146 * u, 120 * u, 82 * u], [156.75 * u, 120 * u, 79 * u], [167.5 * u, 120 * u, 82 * u], [178.25 * u, 120 * u, 79 * u], [189 * u, 120 * u, 82 * u]]), d: 1.8 * u)
+  f6 = tube(along: spline([[103 * u, 118.5 * u, 79.4 * u], [113.75 * u, 118.5 * u, 75.5 * u], [124.5 * u, 118.5 * u, 79.4 * u], [135.25 * u, 118.5 * u, 75.5 * u], [146 * u, 118.5 * u, 79.4 * u], [156.75 * u, 118.5 * u, 75.5 * u], [167.5 * u, 118.5 * u, 79.4 * u], [178.25 * u, 118.5 * u, 75.5 * u], [189 * u, 118.5 * u, 79.4 * u]]), d: 1.8 * u)
+  f7 = tube(along: spline([[75 * u, -54 * u, 81 * u], [85.75 * u, -54 * u, 78 * u], [96.5 * u, -54 * u, 81 * u], [107.25 * u, -54 * u, 78 * u], [118 * u, -54 * u, 81 * u], [128.75 * u, -54 * u, 78 * u], [139.5 * u, -54 * u, 81 * u], [150.25 * u, -54 * u, 78 * u], [161 * u, -54 * u, 81 * u]]), d: 1.8 * u)
+  f8 = tube(along: spline([[75 * u, -52.5 * u, 78.4 * u], [85.75 * u, -52.5 * u, 74.5 * u], [96.5 * u, -52.5 * u, 78.4 * u], [107.25 * u, -52.5 * u, 74.5 * u], [118 * u, -52.5 * u, 78.4 * u], [128.75 * u, -52.5 * u, 74.5 * u], [139.5 * u, -52.5 * u, 78.4 * u], [150.25 * u, -52.5 * u, 74.5 * u], [161 * u, -52.5 * u, 78.4 * u]]), d: 1.8 * u)
+
+  // The ship's own origin, so that every part drops into place.
+  frame ship = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

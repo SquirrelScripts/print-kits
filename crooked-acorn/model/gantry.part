@@ -1,0 +1,22 @@
+partdown 3
+part "Hold crane" {
+  // Rolls along rails over the main hold.
+  material "PLA"
+  color "#cf7427"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  param length = 840 mm in 420..900 mm "Whole ship's length"
+  // Every size below is in mm for a ship 840 mm long, and scales with it.
+  let u = length / 840
+
+  sketch s1 on xy(82.3 * u) { shape = repeat(rect(4.8 * u, 22 * u), at: [[-59.8 * u, -25 * u], [59.8 * u, -25 * u]]) }
+  f1 = extrude(s1, 3.7 * u)
+  sketch s2 on xy(83 * u) { shape = repeat(rect(124.8 * u, 3.4 * u), at: [[0, -30.3 * u], [0, -20.3 * u]]) }
+  f2 = extrude(s2, 5 * u)
+  sketch s3 on xy(84 * u) { shape = repeat(rect(2 * u, 7.4 * u), at: [[-55 * u, -25.3 * u], [-41 * u, -25.3 * u], [-27 * u, -25.3 * u], [-13 * u, -25.3 * u], [1 * u, -25.3 * u], [15 * u, -25.3 * u], [29 * u, -25.3 * u], [43 * u, -25.3 * u], [57 * u, -25.3 * u]]) }
+  f3 = extrude(s3, 3 * u)
+
+  // The ship's own origin, so that every part drops into place.
+  frame ship = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

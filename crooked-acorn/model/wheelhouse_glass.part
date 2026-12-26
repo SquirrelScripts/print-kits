@@ -1,0 +1,18 @@
+partdown 3
+part "Wheelhouse window frames" {
+  // Bars that press into the windows. Left open so you can see in.
+  material "PLA"
+  color "#4b535b"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  param length = 840 mm in 420..900 mm "Whole ship's length"
+  // Every size below is in mm for a ship 840 mm long, and scales with it.
+  let u = length / 840
+
+  sketch s1 on xy(134.4 * u) { shape = repeat(rect(3 * u, 96 * u), at: [[-57.1 * u, -148 * u], [57.1 * u, -148 * u]]) }
+  f1 = extrude(s1, 1.4 * u)
+
+  // The ship's own origin, so that every part drops into place.
+  frame ship = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

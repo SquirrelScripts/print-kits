@@ -1,0 +1,22 @@
+partdown 3
+part "Forward hold wiring" {
+  // Cables that clip along the walls. The thinnest are 1.8 mm.
+  material "PLA"
+  color "#4b535b"
+  made by print(walls: 2, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  param length = 840 mm in 420..900 mm "Whole ship's length"
+  // Every size below is in mm for a ship 840 mm long, and scales with it.
+  let u = length / 840
+
+  sketch s1 on xy(76.6 * u) { shape = repeat(rect(5.8 * u, 2.4 * u), at: [[-57.5 * u, -131.8 * u], [-57.5 * u, -111 * u], [-57.5 * u, -89 * u], [-57.5 * u, -68.2 * u], [57.5 * u, -229.8 * u], [57.5 * u, -209 * u], [57.5 * u, -187 * u], [57.5 * u, -165 * u], [57.5 * u, -143 * u], [57.5 * u, -122.2 * u]]) }
+  f1 = extrude(s1, 6 * u)
+  f2 = tube(along: spline([[-58 * u, -133 * u, 81 * u], [-58 * u, -122 * u, 78 * u], [-58 * u, -111 * u, 81 * u], [-58 * u, -100 * u, 78 * u], [-58 * u, -89 * u, 81 * u], [-58 * u, -78 * u, 78 * u], [-58 * u, -67 * u, 81 * u]]), d: 1.8 * u)
+  f3 = tube(along: spline([[-56.5 * u, -133 * u, 78.4 * u], [-56.5 * u, -122 * u, 74.5 * u], [-56.5 * u, -111 * u, 78.4 * u], [-56.5 * u, -100 * u, 74.5 * u], [-56.5 * u, -89 * u, 78.4 * u], [-56.5 * u, -78 * u, 74.5 * u], [-56.5 * u, -67 * u, 78.4 * u]]), d: 1.8 * u)
+  f4 = tube(along: spline([[58 * u, -231 * u, 81 * u], [58 * u, -220 * u, 78 * u], [58 * u, -209 * u, 81 * u], [58 * u, -198 * u, 78 * u], [58 * u, -187 * u, 81 * u], [58 * u, -176 * u, 78 * u], [58 * u, -165 * u, 81 * u], [58 * u, -154 * u, 78 * u], [58 * u, -143 * u, 81 * u], [58 * u, -132 * u, 78 * u], [58 * u, -121 * u, 81 * u]]), d: 1.8 * u)
+  f5 = tube(along: spline([[56.5 * u, -231 * u, 78.4 * u], [56.5 * u, -220 * u, 74.5 * u], [56.5 * u, -209 * u, 78.4 * u], [56.5 * u, -198 * u, 74.5 * u], [56.5 * u, -187 * u, 78.4 * u], [56.5 * u, -176 * u, 74.5 * u], [56.5 * u, -165 * u, 78.4 * u], [56.5 * u, -154 * u, 74.5 * u], [56.5 * u, -143 * u, 78.4 * u], [56.5 * u, -132 * u, 74.5 * u], [56.5 * u, -121 * u, 78.4 * u]]), d: 1.8 * u)
+
+  // The ship's own origin, so that every part drops into place.
+  frame ship = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

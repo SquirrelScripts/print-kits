@@ -1,0 +1,35 @@
+partdown 3
+part "Belly pan" {
+  // Lower hull. The rooms drop in on top, and the smuggling wells hang inside it.
+  material "PLA"
+  color "#2f7f7c"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  param length = 840 mm in 420..900 mm "Whole ship's length"
+  // Every size below is in mm for a ship 840 mm long, and scales with it.
+  let u = length / 840
+
+  sketch s1_a on xy { shape = polygon([[-0.3 * u, -374 * u], [-104 * u, -374 * u], [-168 * u, -268 * u], [-168 * u, -252.5 * u], [-0.3 * u, -252.5 * u]]) }
+  sketch s1_b on xy(20 * u) { shape = polygon([[-0.3 * u, -396 * u], [-121 * u, -396 * u], [-201.6 * u, -268 * u], [-200 * u, -252.5 * u], [-0.3 * u, -252.5 * u]]) }
+  f1 = loft([s1_a, s1_b])
+  sketch s2 on xy(19.8 * u) { shape = polygon([[-0.3 * u, -396 * u], [-121 * u, -396 * u], [-200 * u, -268 * u], [-200 * u, -252.5 * u], [-0.3 * u, -252.5 * u]]) }
+  f2 = extrude(s2, 7.8 * u)
+  sketch s3_a on xy(3 * u) { shape = polygon([[-3.7 * u, -370.6 * u], [-99.92 * u, -370.6 * u], [-164.6 * u, -268 * u], [-164.6 * u, -255.9 * u], [-3.7 * u, -255.9 * u]]) }
+  sketch s3_b on xy(20.4 * u) { shape = polygon([[-3.7 * u, -392.6 * u], [-116.92 * u, -392.6 * u], [-198.2 * u, -268 * u], [-196.6 * u, -255.9 * u], [-3.7 * u, -255.9 * u]]) }
+  f3 = cut(loft: [s3_a, s3_b])
+  sketch s4 on xy(29 * u) { shape = polygon([[-3.4 * u, -392.8 * u], [-116.8 * u, -392.8 * u], [-196.6 * u, -266 * u], [-196.6 * u, -255.5 * u], [-3.4 * u, -255.5 * u]]) }
+  f4 = cut(s4, depth: 9 * u)
+
+  // Ribs.
+  sketch s5 on xy(2.6 * u) { shape = rect(110.4 * u, 2.4 * u, center: [-56.8 * u, -338.8 * u]) + rect(136.4 * u, 2.4 * u, center: [-69.8 * u, -294.8 * u]) + rect(2.4 * u, 117.5 * u, center: [-67.2 * u, -313.25 * u]) + rect(2.4 * u, 63.5 * u, center: [-119.2 * u, -286.25 * u]) }
+  f5 = extrude(s5, 25 * u)
+
+  // Belly plates and scrapes.
+  sketch s6 on xy(-1.2 * u) { shape = rect(20.41 * u, 17.28 * u, center: [-40.67 * u, -292.16 * u]) + rect(16.4 * u, 22.96 * u, center: [-51.2 * u, -315.48 * u]) + rect(14.92 * u, 27.43 * u, center: [-79.97 * u, -289.87 * u]) + rect(22.92 * u, 27.6 * u, center: [-149.31 * u, -288.46 * u]) + rect(14.95 * u, 26.51 * u, center: [-38.87 * u, -299.45 * u]) }
+  f6 = extrude(s6, 1.6 * u)
+
+  // The ship's own origin, so that every part drops into place.
+  frame ship = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

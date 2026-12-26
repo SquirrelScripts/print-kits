@@ -1,0 +1,35 @@
+partdown 3
+part "Deck crane gear" {
+  material "PLA"
+  color "#4b535b"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  param length = 840 mm in 420..900 mm "Whole ship's length"
+  // Every size below is in mm for a ship 840 mm long, and scales with it.
+  let u = length / 840
+
+  sketch s1 on xy(104 * u) { shape = circle(d: 40 * u, center: [148 * u, 96 * u]) }
+  f1 = extrude(s1, 6 * u)
+  sketch s2 on xy(104 * u) { shape = rect(22 * u, 6 * u, center: [147 * u, -7 * u], corner: 1 * u) }
+  f2 = extrude(s2, 22.6 * u)
+  sketch s3 on xy(108 * u) { shape = rect(8 * u, 8 * u, center: [147 * u, -46 * u], corner: 1.4 * u) }
+  f3 = extrude(s3, 14 * u)
+  sketch s4 on xy(110 * u) { shape = circle(d: 34 * u, center: [148 * u, 96 * u]) }
+  f4 = extrude(s4, 3 * u)
+  sketch s5 on xy(110 * u) { shape = repeat(circle(d: 2.6 * u), at: [[166 * u, 96 * u], [160.73 * u, 108.72 * u], [148.01 * u, 114 * u], [135.29 * u, 108.74 * u], [130 * u, 96.03 * u], [135.25 * u, 83.3 * u], [147.96 * u, 78 * u], [160.69 * u, 83.24 * u]]) }
+  f5 = extrude(s5, 1.4 * u)
+  sketch s6 on xy(117 * u) { shape = rect(14 * u, 1 * u, center: [143 * u, 79.5 * u], corner: 0.45 * u) }
+  f6 = extrude(s6, 9 * u)
+  sketch s7 on xy(121 * u) { shape = rect(2.8 * u, 2.8 * u, center: [147 * u, -46.2 * u]) }
+  f7 = extrude(s7, 6 * u)
+  sketch s8 on xy(124 * u) { shape = repeat(rect(24 * u, 1.6 * u), at: [[148 * u, 105.8 * u], [148 * u, 108.8 * u], [148 * u, 111.8 * u]]) }
+  f8 = extrude(s8, 1.2 * u)
+  sketch s9 on yz(134 * u) { shape = circle(d: 13 * u, center: [-46 * u, 132.5 * u]) }
+  f9 = extrude(s9, 26 * u)
+  sketch s10 on yz(140.4 * u) { shape = circle(d: 8 * u, center: [84 * u, 133.4 * u]) }
+  f10 = extrude(s10, 15.2 * u)
+
+  // The ship's own origin, so that every part drops into place.
+  frame ship = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

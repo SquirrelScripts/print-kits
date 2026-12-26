@@ -1,0 +1,23 @@
+partdown 3
+part "Washroom floor" {
+  // White tile, more or less.
+  material "PLA"
+  color "#ead9b5"
+  made by print(walls: 2, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  param length = 840 mm in 420..900 mm "Whole ship's length"
+  // Every size below is in mm for a ship 840 mm long, and scales with it.
+  let u = length / 840
+
+  sketch s1 on xy(30 * u) { shape = polygon([[-69.8 * u, -119.2 * u], [-192.2 * u, -119.2 * u], [-192.2 * u, -65.8 * u], [-69.8 * u, -65.8 * u]]) }
+  f1 = extrude(s1, 1.2 * u)
+
+  // Tile lines.
+  sketch s2 on xy(31.2 * u) { shape = repeat(rect(116 * u, 0.8 * u), at: [[-131 * u, -113 * u], [-131 * u, -106 * u], [-131 * u, -99 * u], [-131 * u, -92 * u], [-131 * u, -85 * u], [-131 * u, -78 * u], [-131 * u, -71 * u]]) + repeat(rect(0.8 * u, 49 * u), at: [[-76 * u, -92.5 * u], [-83 * u, -92.5 * u], [-90 * u, -92.5 * u], [-97 * u, -92.5 * u], [-104 * u, -92.5 * u], [-111 * u, -92.5 * u], [-118 * u, -92.5 * u], [-125 * u, -92.5 * u], [-132 * u, -92.5 * u], [-139 * u, -92.5 * u], [-146 * u, -92.5 * u], [-153 * u, -92.5 * u], [-160 * u, -92.5 * u], [-167 * u, -92.5 * u], [-174 * u, -92.5 * u], [-181 * u, -92.5 * u], [-188 * u, -92.5 * u]]) }
+  f2 = cut(s2, depth: 0.6 * u)
+
+  // The ship's own origin, so that every part drops into place.
+  frame ship = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 30 * u], z: [0, 0, -1], x: [1, 0, 0])
+}

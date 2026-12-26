@@ -1,0 +1,23 @@
+partdown 3
+part "Hull side fittings, copper" {
+  material "PLA"
+  color "#cf7427"
+  made by print(walls: 3, infill: 15, multicolor: true, piece: "side r b")
+  or made by print(process: "SLS"), material "PA12"
+
+  param length = 840 mm in 420..900 mm "Whole ship's length"
+  // Every size below is in mm for a ship 840 mm long, and scales with it.
+  let u = length / 840
+
+  sketch s1 on xy(34 * u) { shape = rect(1.6 * u, 16 * u, center: [-200.8 * u, 60.5 * u], corner: 0.75 * u) + rect(1.6 * u, 26 * u, center: [-200.8 * u, 86.5 * u], corner: 0.75 * u) }
+  f1 = extrude(s1, 14 * u)
+  sketch s2 on yz(-204.4 * u) { shape = repeat(circle(d: 3 * u), at: [[30.5 * u, 40.5 * u], [35.5 * u, 40.5 * u], [40.5 * u, 40.5 * u]]) }
+  f2 = extrude(s2, 1.4 * u)
+  sketch s3 on yz(-202.8 * u) { shape = repeat(circle(d: 2 * u), at: [[55.1 * u, 36.4 * u], [55.1 * u, 45.6 * u], [65.9 * u, 36.4 * u], [65.9 * u, 45.6 * u], [76.1 * u, 36.4 * u], [76.1 * u, 45.6 * u], [96.9 * u, 36.4 * u], [96.9 * u, 45.6 * u]]) }
+  f3 = extrude(s3, 1.4 * u)
+  sketch s4 on xz(-126.5 * u) { shape = circle(d: 4.6 * u, center: [-204.9 * u, 82.4 * u]) + circle(d: 2.6 * u, center: [-203.9 * u, 72.8 * u]) }
+  f4 = extrude(s4, 187 * u)
+
+  // The ship's own origin, so that every part drops into place.
+  frame ship = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

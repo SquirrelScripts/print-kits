@@ -1,0 +1,42 @@
+partdown 3
+part "Suit room fittings, charcoal" {
+  // Furniture and machinery that stand on the floor.
+  material "PLA"
+  color "#4b535b"
+  made by print(walls: 2, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  param length = 840 mm in 420..900 mm "Whole ship's length"
+  // Every size below is in mm for a ship 840 mm long, and scales with it.
+  let u = length / 840
+
+  sketch s1 on xy(31.2 * u) { shape = repeat(rect(20 * u, 19 * u), at: [[113 * u, -265.5 * u], [134.6 * u, -265.5 * u], [156.2 * u, -265.5 * u], [177.8 * u, -265.5 * u]]) }
+  f1 = extrude(s1, 3 * u)
+  sketch s2 on xy(31.2 * u) { shape = repeat(rect(1.8 * u, 17 * u), at: [[103.9 * u, -264.5 * u], [122.1 * u, -264.5 * u], [125.5 * u, -264.5 * u], [143.7 * u, -264.5 * u], [147.1 * u, -264.5 * u], [165.3 * u, -264.5 * u], [168.7 * u, -264.5 * u], [186.9 * u, -264.5 * u]]) }
+  f2 = extrude(s2, 50 * u)
+  sketch s3 on xy(31.2 * u) { shape = repeat(rect(10 * u, 3 * u), at: [[93 * u, -351.5 * u], [93 * u, -333.5 * u], [93 * u, -314.5 * u]]) }
+  f3 = extrude(s3, 9 * u)
+  sketch s4 on xy(31.2 * u) { shape = repeat(rect(6.6 * u, 4 * u, corner: 1 * u), at: [[93.3 * u, -344 * u], [93.3 * u, -339 * u], [93.3 * u, -325 * u], [93.3 * u, -320 * u]]) }
+  f4 = extrude(s4, 3.4 * u)
+  sketch s5 on xy(31.2 * u) { shape = (circle(d: 46 * u, center: [127 * u, -325 * u]) - circle(d: 38 * u, center: [127 * u, -325 * u])) }
+  f5 = extrude(s5, 2.4 * u)
+  sketch s6 on xy(32.8 * u) { shape = (circle(d: 9 * u, center: [127 * u, -325 * u]) - circle(d: 5 * u, center: [127 * u, -325 * u])) + rect(8 * u, 1.6 * u, center: [127 * u, -325 * u]) + rect(1.6 * u, 8 * u, center: [127 * u, -325 * u]) + repeat(circle(d: 3 * u), at: [[142 * u, -325 * u], [137.61 * u, -314.4 * u], [127.01 * u, -310 * u], [116.41 * u, -314.38 * u], [112 * u, -324.98 * u], [116.37 * u, -335.59 * u], [126.96 * u, -340 * u], [137.58 * u, -335.64 * u]]) }
+  f6 = extrude(s6, 1.4 * u)
+  sketch s7 on xy(34.2 * u) { shape = repeat(rect(4.4 * u, 8.4 * u, corner: 1 * u), at: [[110.2 * u, -266.2 * u], [115.8 * u, -266.2 * u], [131.8 * u, -266.2 * u], [137.4 * u, -266.2 * u], [153.4 * u, -266.2 * u], [159 * u, -266.2 * u], [175 * u, -266.2 * u], [180.6 * u, -266.2 * u]]) }
+  f7 = extrude(s7, 3 * u)
+  sketch s8 on xy(41.6 * u) { shape = repeat(rect(1.6 * u, 4 * u), at: [[137.8 * u, -294 * u], [143.8 * u, -294 * u]]) }
+  f8 = extrude(s8, 1.6 * u)
+  sketch s9 on xy(57.2 * u) { shape = repeat(rect(6 * u, 1.4 * u, corner: 0.6 * u), at: [[113 * u, -269.3 * u], [134.6 * u, -269.3 * u], [156.2 * u, -269.3 * u], [177.8 * u, -269.3 * u]]) }
+  f9 = extrude(s9, 6 * u)
+  sketch s10 on xy(57.2 * u) { shape = repeat(circle(d: 4 * u), at: [[79 * u, -385 * u], [79 * u, -372 * u], [79 * u, -359 * u], [79 * u, -346 * u]]) }
+  f10 = extrude(s10, 3 * u)
+  sketch s11 on xy(69.8 * u) { shape = repeat(rect(6.8 * u, 1.6 * u, corner: 0.75 * u), at: [[113 * u, -270.2 * u], [134.6 * u, -270.2 * u], [156.2 * u, -270.2 * u], [177.8 * u, -270.2 * u]]) }
+  f11 = extrude(s11, 4 * u)
+  sketch s12 on xy(79.2 * u) { shape = repeat(rect(20 * u, 17 * u), at: [[113 * u, -264.5 * u], [134.6 * u, -264.5 * u], [156.2 * u, -264.5 * u], [177.8 * u, -264.5 * u]]) }
+  f12 = extrude(s12, 2 * u)
+  f13 = tube(along: spline([[127 * u, -302 * u, 32.4 * u], [119 * u, -295 * u, 32.4 * u], [127 * u, -289 * u, 32.4 * u], [141 * u, -293 * u, 32.4 * u], [151 * u, -287 * u, 32.4 * u]]), d: 3 * u)
+
+  // The ship's own origin, so that every part drops into place.
+  frame ship = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 31.2 * u], z: [0, 0, -1], x: [1, 0, 0])
+}

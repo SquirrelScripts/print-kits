@@ -1,0 +1,45 @@
+partdown 3
+part "Bow plate" {
+  // Slanted bow plate and front corner.
+  material "PLA"
+  color "#2f7f7c"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  param length = 840 mm in 420..900 mm "Whole ship's length"
+  // Every size below is in mm for a ship 840 mm long, and scales with it.
+  let u = length / 840
+
+  sketch s1 on xy(28 * u) { shape = polygon([[-63.4 * u, -400 * u], [-63.4 * u, -404 * u], [-121.6 * u, -404 * u], [-200.6 * u, -275 * u], [-200.6 * u, -251.6 * u], [-195.8 * u, -251.6 * u], [-195.8 * u, -269.4 * u], [-115.8 * u, -400 * u]]) }
+  f1 = extrude(s1, 62 * u)
+
+  // Belt rails and ribs.
+  sketch s2 on xy(29 * u) { shape = polygon([[-66 * u, -403.6 * u], [-66 * u, -406.2 * u], [-122.92 * u, -406.2 * u], [-202.8 * u, -275.6 * u], [-202.8 * u, -252 * u], [-199 * u, -252 * u], [-199 * u, -275 * u], [-120.6 * u, -403 * u]]) }
+  f2 = extrude(s2, 3.4 * u)
+  sketch s3 on xy(32 * u) { shape = polygon([[-125.49 * u, -395.74 * u], [-128.9 * u, -397.83 * u], [-130.47 * u, -395.27 * u], [-127.05 * u, -393.18 * u]]) + polygon([[-141.29 * u, -369.94 * u], [-144.7 * u, -372.03 * u], [-146.26 * u, -369.47 * u], [-142.85 * u, -367.38 * u]]) + polygon([[-157.09 * u, -344.14 * u], [-160.5 * u, -346.23 * u], [-162.06 * u, -343.67 * u], [-158.65 * u, -341.58 * u]]) + polygon([[-172.89 * u, -318.34 * u], [-176.3 * u, -320.43 * u], [-177.86 * u, -317.87 * u], [-174.45 * u, -315.78 * u]]) + polygon([[-188.69 * u, -292.54 * u], [-192.1 * u, -294.63 * u], [-193.67 * u, -292.07 * u], [-190.25 * u, -289.98 * u]]) }
+  f3 = extrude(s3, 55 * u)
+  sketch s4 on xy(36 * u) { shape = polygon([[-160.55 * u, -340.39 * u], [-162.09 * u, -341.33 * u], [-172.53 * u, -324.27 * u], [-170.99 * u, -323.33 * u]]) }
+  f4 = extrude(s4, 16 * u)
+  sketch s5 on xy(39 * u) { shape = polygon([[-163.4 * u, -338.62 * u], [-164.67 * u, -339.4 * u], [-171.98 * u, -327.46 * u], [-170.7 * u, -326.68 * u]]) }
+  f5 = extrude(s5, 1.8 * u)
+  sketch s6 on xy(43.55 * u) { shape = polygon([[-163.4 * u, -338.62 * u], [-164.67 * u, -339.4 * u], [-171.98 * u, -327.46 * u], [-170.7 * u, -326.68 * u]]) }
+  f6 = extrude(s6, 1.8 * u)
+  sketch s7 on xy(48.09 * u) { shape = polygon([[-163.4 * u, -338.62 * u], [-164.67 * u, -339.4 * u], [-171.98 * u, -327.46 * u], [-170.7 * u, -326.68 * u]]) }
+  f7 = extrude(s7, 1.8 * u)
+  sketch s8 on xy(56 * u) { shape = polygon([[-66 * u, -403.6 * u], [-66 * u, -406.4 * u], [-123.04 * u, -406.4 * u], [-203 * u, -275.6 * u], [-203 * u, -252 * u], [-199 * u, -252 * u], [-199 * u, -275 * u], [-120.6 * u, -403 * u]]) }
+  f8 = extrude(s8, 3 * u)
+  sketch s9 on xy(63 * u) { shape = polygon([[-144.75 * u, -366.19 * u], [-146.11 * u, -367.03 * u], [-156.55 * u, -349.97 * u], [-155.19 * u, -349.13 * u]]) }
+  f9 = extrude(s9, 20 * u)
+  sketch s10 on xy(66 * u) { shape = polygon([[-147.42 * u, -364.31 * u], [-148.7 * u, -365.1 * u], [-156.01 * u, -353.16 * u], [-154.73 * u, -352.37 * u]]) }
+  f10 = extrude(s10, 1.8 * u)
+  sketch s11 on xy(72.36 * u) { shape = polygon([[-147.42 * u, -364.31 * u], [-148.7 * u, -365.1 * u], [-156.01 * u, -353.16 * u], [-154.73 * u, -352.37 * u]]) }
+  f11 = extrude(s11, 1.8 * u)
+  sketch s12 on xy(78.73 * u) { shape = polygon([[-147.42 * u, -364.31 * u], [-148.7 * u, -365.1 * u], [-156.01 * u, -353.16 * u], [-154.73 * u, -352.37 * u]]) }
+  f12 = extrude(s12, 1.8 * u)
+  sketch s13 on xy(86.4 * u) { shape = polygon([[-66 * u, -403.6 * u], [-66 * u, -406.6 * u], [-123.16 * u, -406.6 * u], [-203.2 * u, -275.6 * u], [-203.2 * u, -252 * u], [-199 * u, -252 * u], [-199 * u, -275 * u], [-120.6 * u, -403 * u]]) }
+  f13 = extrude(s13, 3.6 * u)
+
+  // The ship's own origin, so that every part drops into place.
+  frame ship = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 28 * u], z: [0, 0, -1], x: [1, 0, 0])
+}

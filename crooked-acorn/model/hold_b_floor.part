@@ -1,0 +1,35 @@
+partdown 3
+part "Main hold floor" {
+  // Floor plates that drop into the tray.
+  material "PLA"
+  color "#4b535b"
+  made by print(walls: 2, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  param length = 840 mm in 420..900 mm "Whole ship's length"
+  // Every size below is in mm for a ship 840 mm long, and scales with it.
+  let u = length / 840
+
+  sketch s1 on xy(30 * u) { shape = polygon([[-62.3 * u, -58.3 * u], [62.3 * u, -58.3 * u], [62.3 * u, 124.3 * u], [-62.3 * u, 124.3 * u]]) }
+  f1 = extrude(s1, 1.2 * u)
+
+  // Tread pattern.
+  sketch s2 on xy(31.2 * u) { shape = repeat(rect(118 * u, 1.2 * u), at: [[0, -55 * u], [0, -46 * u], [0, -37 * u], [0, -28 * u], [0, -19 * u], [0, -10 * u], [0, -1 * u], [0, 8 * u], [0, 17 * u], [0, 26 * u], [0, 35 * u], [0, 44 * u], [0, 53 * u], [0, 62 * u], [0, 71 * u], [0, 80 * u], [0, 89 * u], [0, 98 * u], [0, 107 * u], [0, 116 * u]]) }
+  f2 = cut(s2, depth: 0.6 * u)
+
+  // Openings for the lifting plates.
+  sketch s3 on xy(32.2 * u) { shape = rect(38 * u, 54 * u, center: [-22 * u, -14 * u]) }
+  f3 = cut(s3, depth: 3.2 * u)
+
+  // Openings for the lifting plates.
+  sketch s4 on xy(32.2 * u) { shape = rect(38 * u, 54 * u, center: [22 * u, -14 * u]) }
+  f4 = cut(s4, depth: 3.2 * u)
+
+  // Rails and tie-down rings.
+  sketch s5 on xy(31.2 * u) { shape = repeat(rect(3.4 * u, 180 * u), at: [[-57.7 * u, 33 * u], [57.7 * u, 33 * u]]) }
+  f5 = extrude(s5, 1.6 * u)
+
+  // The ship's own origin, so that every part drops into place.
+  frame ship = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 30 * u], z: [0, 0, -1], x: [1, 0, 0])
+}

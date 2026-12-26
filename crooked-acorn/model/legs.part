@@ -1,0 +1,22 @@
+partdown 3
+part "Landing legs" {
+  // Six stubby legs. Drawn together, printed one by one.
+  material "PLA"
+  color "#4b535b"
+  made by print(walls: 3, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+
+  param length = 840 mm in 420..900 mm "Whole ship's length"
+  // Every size below is in mm for a ship 840 mm long, and scales with it.
+  let u = length / 840
+
+  sketch s1 on xy(-16 * u) { shape = repeat(circle(d: 20 * u), at: [[-138 * u, -218 * u], [-138 * u, 28 * u], [-138 * u, 226 * u], [138 * u, -218 * u], [138 * u, 28 * u], [138 * u, 226 * u]]) }
+  f1 = extrude(s1, 9 * u)
+  sketch s2 on xy(-15 * u) { shape = repeat(circle(d: 6 * u), at: [[-148 * u, -232 * u], [-128 * u, -204 * u], [-148 * u, 14 * u], [-128 * u, 42 * u], [-148 * u, 212 * u], [-128 * u, 240 * u], [128 * u, -232 * u], [148 * u, -204 * u], [128 * u, 14 * u], [148 * u, 42 * u], [128 * u, 212 * u], [148 * u, 240 * u]]) }
+  f2 = extrude(s2, 8 * u)
+  sketch s3 on xy(-7 * u) { shape = repeat(rect(34 * u, 44 * u, corner: 3 * u), at: [[-138 * u, -218 * u], [-138 * u, 28 * u], [-138 * u, 226 * u], [138 * u, -218 * u], [138 * u, 28 * u], [138 * u, 226 * u]]) }
+  f3 = extrude(s3, 7 * u)
+
+  // The ship's own origin, so that every part drops into place.
+  frame ship = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

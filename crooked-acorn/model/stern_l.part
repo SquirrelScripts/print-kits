@@ -1,0 +1,27 @@
+partdown 3
+part "Stern wall" {
+  // Carries the engines.
+  material "PLA"
+  color "#2f7f7c"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  param length = 840 mm in 420..900 mm "Whole ship's length"
+  // Every size below is in mm for a ship 840 mm long, and scales with it.
+  let u = length / 840
+
+  sketch s1 on xz(-295 * u) { shape = polygon([[0.3 * u, 3 * u], [167 * u, 3 * u], [199.6 * u, 21 * u], [203.6 * u, 90 * u], [203.6 * u, 94 * u], [188 * u, 104 * u], [0.3 * u, 104 * u]]) }
+  f1 = extrude(s1, 4.6 * u)
+
+  // Frames and rivets.
+  sketch s2 on xy(5 * u) { shape = rect(165.7 * u, 2.4 * u, center: [83.15 * u, 295.8 * u]) }
+  f2 = extrude(s2, 4 * u)
+  sketch s3 on xy(6 * u) { shape = repeat(rect(4 * u, 2.4 * u), at: [[4 * u, 295.8 * u], [188 * u, 295.8 * u]]) }
+  f3 = extrude(s3, 95 * u)
+  sketch s4 on xy(98 * u) { shape = rect(195.7 * u, 2.4 * u, center: [98.15 * u, 295.8 * u]) }
+  f4 = extrude(s4, 4 * u)
+
+  // The ship's own origin, so that every part drops into place.
+  frame ship = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 290.4 * u, 0], z: [0, -1, 0], x: [1, 0, 0])
+}

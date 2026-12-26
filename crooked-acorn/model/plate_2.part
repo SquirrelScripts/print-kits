@@ -1,0 +1,27 @@
+partdown 3
+part "Lifting floor plate" {
+  // Lifts out by the finger hole. A smuggling well sits underneath.
+  material "PLA"
+  color "#cf7427"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  param length = 840 mm in 420..900 mm "Whole ship's length"
+  // Every size below is in mm for a ship 840 mm long, and scales with it.
+  let u = length / 840
+
+  sketch s1 on xy(30 * u) { shape = rect(37.4 * u, 53.4 * u, center: [22 * u, -118 * u]) }
+  f1 = extrude(s1, 1.2 * u)
+  sketch s2 on xy(31.2 * u) { shape = rect(32 * u, 48 * u, center: [22 * u, -118 * u]) }
+  f2 = extrude(s2, 0.8 * u)
+
+  // Finger hole and tread.
+  sketch s3 on xy(33.2 * u) { shape = rect(10 * u, 5 * u, center: [22 * u, -137.5 * u], corner: 2.4 * u) }
+  f3 = cut(s3, depth: 4.2 * u)
+  sketch s4 on xy(33.2 * u) { shape = repeat(rect(24 * u, 2 * u), at: [[22 * u, -129 * u], [22 * u, -124 * u], [22 * u, -119 * u], [22 * u, -114 * u], [22 * u, -109 * u], [22 * u, -104 * u], [22 * u, -99 * u]]) }
+  f4 = cut(s4, depth: 1.8 * u)
+
+  // The ship's own origin, so that every part drops into place.
+  frame ship = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 30 * u], z: [0, 0, -1], x: [1, 0, 0])
+}

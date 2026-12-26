@@ -1,0 +1,30 @@
+partdown 3
+part "Engine room fittings, teal" {
+  // Furniture and machinery that stand on the floor.
+  material "PLA"
+  color "#2f7f7c"
+  made by print(walls: 2, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  param length = 840 mm in 420..900 mm "Whole ship's length"
+  // Every size below is in mm for a ship 840 mm long, and scales with it.
+  let u = length / 840
+
+  sketch s1 on xy(42.6 * u) { shape = rect(12.6 * u, 12 * u, center: [-32 * u, 143 * u], corner: 1.5 * u) }
+  f1 = extrude(s1, 2 * u)
+  sketch s2 on xy(43.2 * u) { shape = repeat(circle(d: 9 * u), at: [[21.26 * u, 220.66 * u], [5.73 * u, 236.24 * u], [-15.53 * u, 230.58 * u], [-21.26 * u, 209.34 * u], [-5.73 * u, 193.76 * u], [15.53 * u, 199.42 * u]]) }
+  f2 = extrude(s2, 32 * u)
+  sketch s3 on xy(44.6 * u) { shape = rect(12.4 * u, 1.8 * u, center: [-32 * u, 137.7 * u], corner: 0.6 * u) }
+  f3 = extrude(s3, 9.6 * u)
+  sketch s4 on xy(55.7 * u) { shape = rect(8 * u, 2.4 * u, center: [-32 * u, 138 * u], corner: 0.6 * u) }
+  f4 = extrude(s4, 4.5 * u)
+  sketch s5 on yz(-62 * u) { shape = circle(d: 4 * u, center: [191 * u, 84.5 * u]) }
+  f5 = extrude(s5, 124 * u)
+  f6 = tube(along: [[-12 * u, 239 * u, 71.2 * u], [-12 * u, 286.4 * u, 71.2 * u]], d: 4.4 * u)
+  f7 = tube(along: [[0, 239 * u, 71.2 * u], [0, 286.4 * u, 71.2 * u]], d: 6 * u)
+  f8 = tube(along: [[12 * u, 239 * u, 71.2 * u], [12 * u, 286.4 * u, 71.2 * u]], d: 4.4 * u)
+
+  // The ship's own origin, so that every part drops into place.
+  frame ship = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 31.2 * u], z: [0, 0, -1], x: [1, 0, 0])
+}

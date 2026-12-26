@@ -1,0 +1,19 @@
+partdown 3
+part "Small engine burner" {
+  material "PLA"
+  color "#cf7427"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  param length = 840 mm in 420..900 mm "Whole ship's length"
+  // Every size below is in mm for a ship 840 mm long, and scales with it.
+  let u = length / 840
+
+  sketch s1 on xz(-342 * u) { shape = repeat(circle(d: 3.6 * u), at: [[106.22 * u, 72.07 * u], [86.27 * u, 92.14 * u], [57.96 * u, 92.23 * u], [37.87 * u, 72.29 * u], [37.76 * u, 43.99 * u], [57.68 * u, 23.88 * u], [85.99 * u, 23.74 * u], [106.11 * u, 43.65 * u]]) }
+  f1 = extrude(s1, 42 * u)
+  sketch s2 on xy(58 * u) { shape = polygon([[72 * u, 369 * u], [88 * u, 369 * u], [88 * u, 373 * u], [83 * u, 373 * u], [80 * u, 369.6 * u], [72 * u, 382 * u]]) }
+  f2 = revolve(s2, axis: y, at: 72 * u)
+
+  // The ship's own origin, so that every part drops into place.
+  frame ship = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

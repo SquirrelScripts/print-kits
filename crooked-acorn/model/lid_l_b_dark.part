@@ -1,0 +1,19 @@
+partdown 3
+part "Roof gear over the workshop, charcoal" {
+  material "PLA"
+  color "#4b535b"
+  made by print(walls: 3, infill: 15, multicolor: true, piece: "roof workshop")
+  or made by print(process: "SLS"), material "PA12"
+
+  param length = 840 mm in 420..900 mm "Whole ship's length"
+  // Every size below is in mm for a ship 840 mm long, and scales with it.
+  let u = length / 840
+
+  sketch s1 on xz(-127 * u) { shape = circle(d: 4.4 * u, center: [70 * u, 106 * u]) + circle(d: 3 * u, center: [79.6 * u, 105.3 * u]) }
+  f1 = extrude(s1, 188 * u)
+  sketch s2 on yz(88.2 * u) { shape = repeat(circle(d: 3.6 * u), at: [[74 * u, 106 * u], [78.4 * u, 106 * u], [82.8 * u, 106 * u]]) }
+  f2 = extrude(s2, 15.6 * u)
+
+  // The ship's own origin, so that every part drops into place.
+  frame ship = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,21 @@
+partdown 3
+part "Big engine nozzle" {
+  material "PLA"
+  color "#4b535b"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  param length = 840 mm in 420..900 mm "Whole ship's length"
+  // Every size below is in mm for a ship 840 mm long, and scales with it.
+  let u = length / 840
+
+  sketch s1 on xz(-391 * u) { shape = repeat((circle(d: 9 * u) - circle(d: 6 * u)), at: [[-55 * u, 58 * u], [-60.23 * u, 77.51 * u], [-74.53 * u, 91.79 * u], [-94.05 * u, 97 * u], [-113.55 * u, 91.74 * u], [-127.81 * u, 77.43 * u], [-133 * u, 57.91 * u], [-127.72 * u, 38.41 * u], [-113.39 * u, 24.16 * u], [-93.86 * u, 19 * u], [-74.36 * u, 24.3 * u], [-60.14 * u, 38.65 * u]]) }
+  f1 = extrude(s1, 3 * u)
+  sketch s2 on xy(58 * u) { shape = polygon([[-45 * u, 378 * u], [-41 * u, 378 * u], [-41 * u, 382 * u], [-34 * u, 420 * u], [-37.4 * u, 420 * u], [-45 * u, 384 * u]]) }
+  f2 = revolve(s2, axis: y, at: -94 * u)
+  sketch s3 on xy(58 * u) { shape = polygon([[-94 * u, 384 * u], [-43.4 * u, 384 * u], [-43.4 * u, 388 * u], [-94 * u, 388 * u]]) }
+  f3 = revolve(s3, axis: y, at: -94 * u)
+
+  // The ship's own origin, so that every part drops into place.
+  frame ship = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

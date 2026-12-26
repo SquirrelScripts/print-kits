@@ -1,0 +1,17 @@
+partdown 3
+part "Roof gear over the radio room, copper" {
+  material "PLA"
+  color "#cf7427"
+  made by print(walls: 3, infill: 15, multicolor: true, piece: "roof radio room")
+  or made by print(process: "SLS"), material "PA12"
+
+  param length = 840 mm in 420..900 mm "Whole ship's length"
+  // Every size below is in mm for a ship 840 mm long, and scales with it.
+  let u = length / 840
+
+  sketch s1 on xz(253 * u) { shape = circle(d: 3.6 * u, center: [-75.4 * u, 105.6 * u]) }
+  f1 = extrude(s1, 135 * u)
+
+  // The ship's own origin, so that every part drops into place.
+  frame ship = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

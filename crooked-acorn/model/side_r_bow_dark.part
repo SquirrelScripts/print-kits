@@ -1,0 +1,40 @@
+partdown 3
+part "Bow fittings, charcoal" {
+  // Tug fenders made from old tires.
+  material "PLA"
+  color "#4b535b"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  param length = 840 mm in 420..900 mm "Whole ship's length"
+  // Every size below is in mm for a ship 840 mm long, and scales with it.
+  let u = length / 840
+
+  sketch s1 on xy(36 * u) { shape = polygon([[-144.75 * u, -366.19 * u], [-146.29 * u, -367.13 * u], [-156.73 * u, -350.07 * u], [-155.19 * u, -349.13 * u]]) }
+  f1 = extrude(s1, 16 * u)
+  sketch s2 on xy(39 * u) { shape = polygon([[-147.6 * u, -364.42 * u], [-148.87 * u, -365.2 * u], [-156.18 * u, -353.26 * u], [-154.9 * u, -352.48 * u]]) }
+  f2 = extrude(s2, 1.8 * u)
+  sketch s3 on xy(43.55 * u) { shape = polygon([[-147.6 * u, -364.42 * u], [-148.87 * u, -365.2 * u], [-156.18 * u, -353.26 * u], [-154.9 * u, -352.48 * u]]) }
+  f3 = extrude(s3, 1.8 * u)
+  sketch s4 on xy(48.09 * u) { shape = polygon([[-147.6 * u, -364.42 * u], [-148.87 * u, -365.2 * u], [-156.18 * u, -353.26 * u], [-154.9 * u, -352.48 * u]]) }
+  f4 = extrude(s4, 1.8 * u)
+  sketch s5 on xy(63 * u) { shape = polygon([[-128.95 * u, -392 * u], [-130.31 * u, -392.83 * u], [-140.75 * u, -375.77 * u], [-139.39 * u, -374.94 * u]]) + polygon([[-176.35 * u, -314.6 * u], [-177.71 * u, -315.43 * u], [-188.15 * u, -298.37 * u], [-186.79 * u, -297.54 * u]]) }
+  f5 = extrude(s5, 20 * u)
+  sketch s6 on xy(64 * u) { shape = rect(1.6 * u, 1.6 * u, center: [-92 * u, -410.2 * u]) }
+  f6 = extrude(s6, 16 * u)
+  sketch s7 on xy(66 * u) { shape = polygon([[-131.62 * u, -390.11 * u], [-132.9 * u, -390.9 * u], [-140.21 * u, -378.96 * u], [-138.93 * u, -378.17 * u]]) + polygon([[-179.02 * u, -312.71 * u], [-180.3 * u, -313.5 * u], [-187.61 * u, -301.56 * u], [-186.33 * u, -300.77 * u]]) }
+  f7 = extrude(s7, 1.8 * u)
+  sketch s8 on xy(72.36 * u) { shape = polygon([[-131.62 * u, -390.11 * u], [-132.9 * u, -390.9 * u], [-140.21 * u, -378.96 * u], [-138.93 * u, -378.17 * u]]) + polygon([[-179.02 * u, -312.71 * u], [-180.3 * u, -313.5 * u], [-187.61 * u, -301.56 * u], [-186.33 * u, -300.77 * u]]) }
+  f8 = extrude(s8, 1.8 * u)
+  sketch s9 on xy(78 * u) { shape = rect(8 * u, 7.4 * u, center: [-92 * u, -407.7 * u]) }
+  f9 = extrude(s9, 3 * u)
+  sketch s10 on xy(78.73 * u) { shape = polygon([[-131.62 * u, -390.11 * u], [-132.9 * u, -390.9 * u], [-140.21 * u, -378.96 * u], [-138.93 * u, -378.17 * u]]) + polygon([[-179.02 * u, -312.71 * u], [-180.3 * u, -313.5 * u], [-187.61 * u, -301.56 * u], [-186.33 * u, -300.77 * u]]) }
+  f10 = extrude(s10, 1.8 * u)
+  sketch s11 on xz(404 * u) { shape = (circle(d: 40 * u, center: [-92 * u, 46 * u]) - circle(d: 18 * u, center: [-92 * u, 46 * u])) }
+  f11 = extrude(s11, 13 * u)
+  sketch s12 on xz(406.4 * u) { shape = (circle(d: 42 * u, center: [-92 * u, 46 * u]) - circle(d: 38 * u, center: [-92 * u, 46 * u])) }
+  f12 = extrude(s12, 8.2 * u)
+
+  // The ship's own origin, so that every part drops into place.
+  frame ship = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

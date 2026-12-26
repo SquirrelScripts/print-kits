@@ -1,0 +1,33 @@
+partdown 3
+part "Roof gear over the generator room, copper" {
+  material "PLA"
+  color "#cf7427"
+  made by print(walls: 3, infill: 15, multicolor: true, piece: "roof generator room")
+  or made by print(process: "SLS"), material "PA12"
+
+  param length = 840 mm in 420..900 mm "Whole ship's length"
+  // Every size below is in mm for a ship 840 mm long, and scales with it.
+  let u = length / 840
+
+  sketch s1 on xy(104 * u) { shape = rect(21.6 * u, 14.6 * u, center: [-143 * u, 139.9 * u], corner: 1.4 * u) }
+  f1 = extrude(s1, 1.5 * u)
+  sketch s2 on xy(105.5 * u) { shape = repeat(circle(d: 2.2 * u), at: [[-134.6 * u, 135 * u], [-134.6 * u, 144.8 * u], [-151.4 * u, 135 * u], [-151.4 * u, 144.8 * u]]) }
+  f2 = extrude(s2, 1.2 * u)
+  sketch s3 on xy(109.4 * u) { shape = repeat(rect(10.51 * u, 1.6 * u), at: [[-170.5 * u, 136.4 * u], [-170.5 * u, 143.4 * u]]) }
+  f3 = extrude(s3, 0.8 * u)
+  sketch s4 on xy(111 * u) { shape = repeat(circle(d: 3.4 * u), at: [[-103.6 * u, 282.2 * u], [-108.6 * u, 282.2 * u], [-113.6 * u, 282.2 * u]]) }
+  f4 = extrude(s4, 2.4 * u)
+  sketch s5 on xy(131 * u) { shape = circle(d: 15 * u, center: [-150 * u, 184 * u]) }
+  f5 = extrude(s5, 25 * u)
+  sketch s6 on xy(131 * u) { shape = circle(d: 20 * u, center: [-150 * u, 184 * u]) }
+  f6 = extrude(s6, 3 * u)
+  sketch s7 on xy(150 * u) { shape = circle(d: 18 * u, center: [-150 * u, 184 * u]) }
+  f7 = extrude(s7, 3 * u)
+  sketch s8 on xy(156 * u) { shape = (circle(d: 18 * u, center: [-150 * u, 184 * u]) - circle(d: 11 * u, center: [-150 * u, 184 * u])) }
+  f8 = extrude(s8, 2 * u)
+  sketch s9 on xz(-290 * u) { shape = circle(d: 3.6 * u, center: [-75.4 * u, 105.6 * u]) }
+  f9 = extrude(s9, 161 * u)
+
+  // The ship's own origin, so that every part drops into place.
+  frame ship = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

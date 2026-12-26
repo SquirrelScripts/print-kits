@@ -1,0 +1,25 @@
+partdown 3
+part "Ramp stripes" {
+  material "PLA"
+  color "#4b535b"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  param length = 840 mm in 420..900 mm "Whole ship's length"
+  // Every size below is in mm for a ship 840 mm long, and scales with it.
+  let u = length / 840
+
+  sketch s1 on xy(40 * u) { shape = repeat(rect(22 * u, 1.6 * u, corner: 0.75 * u), at: [[-15 * u, -404.8 * u], [14 * u, -404.8 * u], [-44 * u, -404.8 * u], [43 * u, -404.8 * u]]) }
+  f1 = extrude(s1, 16 * u)
+  sketch s2 on xy(43 * u) { shape = repeat(rect(16 * u, 1.2 * u), at: [[-15 * u, -406.2 * u], [14 * u, -406.2 * u], [-44 * u, -406.2 * u], [43 * u, -406.2 * u]]) }
+  f2 = extrude(s2, 2 * u)
+  sketch s3 on xy(47 * u) { shape = repeat(rect(16 * u, 1.2 * u), at: [[-15 * u, -406.2 * u], [14 * u, -406.2 * u], [-44 * u, -406.2 * u], [43 * u, -406.2 * u]]) }
+  f3 = extrude(s3, 2 * u)
+  sketch s4 on xy(51 * u) { shape = repeat(rect(16 * u, 1.2 * u), at: [[-15 * u, -406.2 * u], [14 * u, -406.2 * u], [-44 * u, -406.2 * u], [43 * u, -406.2 * u]]) }
+  f4 = extrude(s4, 2 * u)
+  sketch s5 on xz(404 * u) { shape = polygon([[-26 * u, 64 * u], [-22 * u, 64 * u], [-18 * u, 82 * u], [-22 * u, 82 * u]]) + polygon([[-18 * u, 64 * u], [-14 * u, 64 * u], [-10 * u, 82 * u], [-14 * u, 82 * u]]) + polygon([[3 * u, 64 * u], [7 * u, 64 * u], [11 * u, 82 * u], [7 * u, 82 * u]]) + polygon([[11 * u, 64 * u], [15 * u, 64 * u], [19 * u, 82 * u], [15 * u, 82 * u]]) + polygon([[-55 * u, 64 * u], [-51 * u, 64 * u], [-47 * u, 82 * u], [-51 * u, 82 * u]]) + polygon([[-47 * u, 64 * u], [-43 * u, 64 * u], [-39 * u, 82 * u], [-43 * u, 82 * u]]) + polygon([[32 * u, 64 * u], [36 * u, 64 * u], [40 * u, 82 * u], [36 * u, 82 * u]]) + polygon([[40 * u, 64 * u], [44 * u, 64 * u], [48 * u, 82 * u], [44 * u, 82 * u]]) }
+  f5 = extrude(s5, 1.4 * u)
+
+  // The ship's own origin, so that every part drops into place.
+  frame ship = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
