@@ -1,0 +1,36 @@
+partdown 3
+part "Wheelhouse roof" {
+  // A cap with a deep visor over the windscreen.
+  material "PLA"
+  color "#cf7427"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  param length = 840 mm in 420..900 mm "Whole ship's length"
+  // Every size below is in mm for a ship 840 mm long, and scales with it.
+  let u = length / 840
+  sketch slab_plan on xy(152 * u) { shape = polygon([[-44 * u, 128 * u], [44 * u, 128 * u], [59 * u, 152 * u], [59 * u, 266 * u], [-59 * u, 266 * u], [-59 * u, 152 * u]]) }
+  slab = extrude(slab_plan, 6 * u)
+  sketch crown_a on xy(158 * u) { shape = polygon([[-44 * u, 128 * u], [44 * u, 128 * u], [59 * u, 152 * u], [59 * u, 266 * u], [-59 * u, 266 * u], [-59 * u, 152 * u]]) }
+  sketch crown_b on xy(166 * u) { shape = polygon([[-37.349 * u, 140 * u], [37.349 * u, 140 * u], [47 * u, 155.442 * u], [47 * u, 254 * u], [-47 * u, 254 * u], [-47 * u, 155.442 * u]]) }
+  crown = loft([crown_a, crown_b])
+
+  // Plug that sits inside the walls.
+  sketch plug_a on xy(146 * u) { shape = polygon([[-36.584 * u, 159.45 * u], [36.584 * u, 159.45 * u], [44.925 * u, 174.257 * u], [44.925 * u, 251.8 * u], [-44.925 * u, 251.8 * u], [-44.925 * u, 174.257 * u]]) }
+  sketch plug_b on xy(152.5 * u) { shape = polygon([[-35.993 * u, 156.471 * u], [35.993 * u, 156.471 * u], [44.248 * u, 171.51 * u], [44.248 * u, 251.258 * u], [-44.248 * u, 251.258 * u], [-44.248 * u, 171.51 * u]]) }
+  plug = loft([plug_a, plug_b])
+  sketch plug_hollow_a on xy(145 * u) { shape = polygon([[-35.042 * u, 162.708 * u], [35.042 * u, 162.708 * u], [42.229 * u, 175.417 * u], [42.229 * u, 249.083 * u], [-42.229 * u, 249.083 * u], [-42.229 * u, 175.417 * u]]) }
+  sketch plug_hollow_b on xy(152 * u) { shape = polygon([[-34.383 * u, 159.5 * u], [34.383 * u, 159.5 * u], [41.5 * u, 172.44 * u], [41.5 * u, 248.5 * u], [-41.5 * u, 248.5 * u], [-41.5 * u, 172.44 * u]]) }
+  plug_hollow = cut(loft: [plug_hollow_a, plug_hollow_b])
+
+  // Roof vent and socket for the stovepipe.
+  sketch vent_plan on xy(164 * u) { shape = rect(28 * u, 36 * u, center: [-20 * u, 188 * u], corner: 3 * u) }
+  vent = extrude(vent_plan, 9 * u)
+  sketch pipe_socket_plan on xy(174 * u) { shape = circle(d: 15.5 * u, center: [28 * u, 234 * u]) }
+  pipe_socket = cut(pipe_socket_plan, depth: 14 * u)
+
+  // The ship's own origin, so that every part drops into place.
+  frame ship = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // The side that goes down on the print bed.
+  frame print_bed = place(origin: [0, 0, 152 * u], z: [0, 0, -1], x: [1, 0, 0])
+}

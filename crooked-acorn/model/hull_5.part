@@ -1,0 +1,38 @@
+partdown 3
+part "Stern hull" {
+  // A hollow hull section, printed standing on its end so it needs few supports.
+  material "PLA"
+  color "#2f7f7c"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  param length = 840 mm in 420..900 mm "Whole ship's length"
+  // Every size below is in mm for a ship 840 mm long, and scales with it.
+  let u = length / 840
+
+  // The boat-shaped outside: flat bottom, hard chine and upright sides.
+  sketch skin_a on xz(-230 * u) { shape = polygon([[-64 * u, 0], [-100 * u, 28 * u], [-100 * u, 80 * u], [100 * u, 80 * u], [100 * u, 28 * u], [64 * u, 0]]) }
+  sketch skin_b on xz(-310 * u) { shape = polygon([[-56 * u, 4 * u], [-88 * u, 30 * u], [-88 * u, 80 * u], [88 * u, 80 * u], [88 * u, 30 * u], [56 * u, 4 * u]]) }
+  skin = loft([skin_a, skin_b])
+
+  // Hollow inside, 3 mm walls, open at the top for the deck.
+  sketch hollow_a on xz(-230 * u) { shape = polygon([[-62.971 * u, 3 * u], [-97 * u, 29.467 * u], [-97 * u, 82 * u], [97 * u, 82 * u], [97 * u, 29.467 * u], [62.971 * u, 3 * u]]) }
+  sketch hollow_b on xz(-306 * u) { shape = polygon([[-55.337 * u, 6.8 * u], [-85.6 * u, 31.33 * u], [-85.6 * u, 82 * u], [85.6 * u, 82 * u], [85.6 * u, 31.33 * u], [55.337 * u, 6.8 * u]]) }
+  hollow = cut(loft: [hollow_a, hollow_b])
+
+  // Flanges at the joints. Clips straddle each pair to lock the sections together.
+  sketch front_flange_plan on xz(-234 * u) { shape = polygon([[-97.8 * u, 66 * u], [-97.8 * u, 29.076 * u], [-63.245 * u, 2.2 * u], [63.245 * u, 2.2 * u], [97.8 * u, 29.076 * u], [97.8 * u, 66 * u], [85 * u, 66 * u], [85 * u, 35.336 * u], [58.853 * u, 15 * u], [-58.853 * u, 15 * u], [-85 * u, 35.336 * u], [-85 * u, 66 * u]]) }
+  front_flange = extrude(front_flange_plan, 4 * u)
+
+  // Slot for the twin engine's pylon.
+  sketch pylon_slot_plan on xy(68.25 * u) { shape = rect(20 * u, 50.5 * u, center: [94 * u, 267 * u]) }
+  pylon_slot = cut(pylon_slot_plan, depth: 16.5 * u)
+
+  // Holes for the name plate.
+  plate_pins = hole(place(origin: [0, 310 * u, 0], z: [0, 1, 0], x: [1, 0, 0]), at: [[-55 * u, -42 * u], [55 * u, -42 * u]], d: 6.4 * u, depth: 8 * u)
+
+  // The ship's own origin, so that every part drops into place.
+  frame ship = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // The side that goes down on the print bed.
+  frame print_bed = place(origin: [0, 310 * u, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

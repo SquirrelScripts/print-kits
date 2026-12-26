@@ -1,0 +1,33 @@
+partdown 3
+part "Twin engine" {
+  // Two small engines doing the work of one, joined on a single pylon.
+  material "PLA"
+  color "#4b535b"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  param length = 840 mm in 420..900 mm "Whole ship's length"
+  // Every size below is in mm for a ship 840 mm long, and scales with it.
+  let u = length / 840
+  sketch pylon_plan on xy(52 * u) { shape = rect(38 * u, 50 * u, center: [105 * u, 267 * u]) }
+  pylon = extrude(pylon_plan, 16 * u)
+  sketch web_plan on xy(80 * u) { shape = rect(16 * u, 145 * u, center: [146 * u, 257.5 * u]) }
+  web = extrude(web_plan, 18 * u)
+  sketch pod_1_plan on xy(50 * u) { shape = polygon([[146 * u, 170 * u], [177 * u, 170 * u], [182 * u, 178 * u], [182 * u, 214 * u], [184 * u, 214 * u], [184 * u, 224 * u], [182 * u, 224 * u], [182 * u, 305 * u], [173 * u, 350 * u], [146 * u, 350 * u]]) }
+  pod_1 = revolve(pod_1_plan, axis: y, at: 146 * u)
+  sketch pod_2_plan on xy(128 * u) { shape = polygon([[146 * u, 170 * u], [177 * u, 170 * u], [182 * u, 178 * u], [182 * u, 214 * u], [184 * u, 214 * u], [184 * u, 224 * u], [182 * u, 224 * u], [182 * u, 305 * u], [173 * u, 350 * u], [146 * u, 350 * u]]) }
+  pod_2 = revolve(pod_2_plan, axis: y, at: 146 * u)
+  sketch intake_1_plan on xy(50 * u) { shape = polygon([[146 * u, 169 * u], [174 * u, 169 * u], [178 * u, 184 * u], [178 * u, 192 * u], [146 * u, 192 * u]]) }
+  intake_1 = cut(intake_1_plan, axis: y, at: 146 * u)
+  sketch hollow_1_plan on xy(50 * u) { shape = polygon([[146 * u, 196 * u], [179 * u, 196 * u], [179 * u, 305 * u], [170 * u, 351 * u], [146 * u, 351 * u]]) }
+  hollow_1 = cut(hollow_1_plan, axis: y, at: 146 * u)
+  sketch intake_2_plan on xy(128 * u) { shape = polygon([[146 * u, 169 * u], [174 * u, 169 * u], [178 * u, 184 * u], [178 * u, 192 * u], [146 * u, 192 * u]]) }
+  intake_2 = cut(intake_2_plan, axis: y, at: 146 * u)
+  sketch hollow_2_plan on xy(128 * u) { shape = polygon([[146 * u, 196 * u], [179 * u, 196 * u], [179 * u, 305 * u], [170 * u, 351 * u], [146 * u, 351 * u]]) }
+  hollow_2 = cut(hollow_2_plan, axis: y, at: 146 * u)
+
+  // The ship's own origin, so that every part drops into place.
+  frame ship = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // The side that goes down on the print bed.
+  frame print_bed = place(origin: [0, 170 * u, 0], z: [0, -1, 0], x: [1, 0, 0])
+}

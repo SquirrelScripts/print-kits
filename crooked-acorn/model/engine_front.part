@@ -1,0 +1,34 @@
+partdown 3
+part "Big engine front" {
+  // The one big engine, front half. The pylon slides into the hull side.
+  material "PLA"
+  color "#4b535b"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  param length = 840 mm in 420..900 mm "Whole ship's length"
+  // Every size below is in mm for a ship 840 mm long, and scales with it.
+  let u = length / 840
+  sketch pylon_plan on xy(46 * u) { shape = rect(52 * u, 65 * u, center: [-114 * u, 187.5 * u]) }
+  pylon = extrude(pylon_plan, 22 * u)
+  sketch shell_plan on xy(95 * u) { shape = polygon([[-168 * u, 105 * u], [-114 * u, 105 * u], [-108 * u, 113 * u], [-108 * u, 160 * u], [-105 * u, 160 * u], [-105 * u, 172 * u], [-108 * u, 172 * u], [-108 * u, 212 * u], [-105 * u, 212 * u], [-105 * u, 224 * u], [-108 * u, 224 * u], [-108 * u, 235 * u], [-168 * u, 235 * u]]) }
+  shell = revolve(shell_plan, axis: y, at: -168 * u)
+  sketch intake_plan on xy(95 * u) { shape = polygon([[-168 * u, 104 * u], [-119 * u, 104 * u], [-114 * u, 122 * u], [-114 * u, 150 * u], [-168 * u, 150 * u]]) }
+  intake = cut(intake_plan, axis: y, at: -168 * u)
+  sketch hollow_plan on xy(95 * u) { shape = polygon([[-168 * u, 154 * u], [-111 * u, 154 * u], [-111 * u, 236 * u], [-168 * u, 236 * u]]) }
+  hollow = cut(hollow_plan, axis: y, at: -168 * u)
+  sketch fan_hole_plan on xz(-148 * u) { shape = circle(d: 8.5 * u, center: [-168 * u, 95 * u]) }
+  fan_hole = cut(fan_hole_plan, depth: 8 * u)
+
+  // Pipes strapped along the outside.
+  pipe_1 = tube(along: [[-140.442 * u, 122 * u, 146.829 * u], [-137.015 * u, 122 * u, 153.275 * u], [-137.015 * u, 205 * u, 153.275 * u], [-140.442 * u, 205 * u, 146.829 * u]], d: 6 * u, bend: 4 * u)
+  pipe_2 = tube(along: [[-157.807 * u, 122 * u, 152.808 * u], [-156.539 * u, 122 * u, 159.997 * u], [-156.539 * u, 190 * u, 159.997 * u], [-157.807 * u, 190 * u, 152.808 * u]], d: 6 * u, bend: 4 * u)
+  pipe_3 = tube(along: [[-195.558 * u, 140 * u, 146.829 * u], [-198.985 * u, 140 * u, 153.275 * u], [-198.985 * u, 205 * u, 153.275 * u], [-195.558 * u, 205 * u, 146.829 * u]], d: 6 * u, bend: 4 * u)
+
+  // The ship's own origin, so that every part drops into place.
+  frame ship = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // Hinge.
+  frame fan_axle = place(origin: [-168 * u, 0, 95 * u], z: [0, 1, 0], x: [0, 0, 1])
+  // The side that goes down on the print bed.
+  frame print_bed = place(origin: [0, 235 * u, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

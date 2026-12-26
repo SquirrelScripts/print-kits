@@ -1,0 +1,23 @@
+partdown 3
+part "Big engine rear" {
+  // Rear half, off some other ship by the paint.
+  material "PLA"
+  color "#ead9b5"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  param length = 840 mm in 420..900 mm "Whole ship's length"
+  // Every size below is in mm for a ship 840 mm long, and scales with it.
+  let u = length / 840
+  sketch shell_plan on xy(95 * u) { shape = polygon([[-168 * u, 235 * u], [-108 * u, 235 * u], [-108 * u, 262 * u], [-105 * u, 262 * u], [-105 * u, 274 * u], [-108 * u, 274 * u], [-108 * u, 300 * u], [-120 * u, 345 * u], [-168 * u, 345 * u]]) }
+  shell = revolve(shell_plan, axis: y, at: -168 * u)
+  sketch hollow_plan on xy(95 * u) { shape = polygon([[-168 * u, 234 * u], [-111 * u, 234 * u], [-111 * u, 300 * u], [-123 * u, 346 * u], [-168 * u, 346 * u]]) }
+  hollow = cut(hollow_plan, axis: y, at: -168 * u)
+  sketch collar_plan on xy(95 * u) { shape = polygon([[-114.5 * u, 222 * u], [-111.3 * u, 222 * u], [-111.3 * u, 234 * u], [-110.5 * u, 238 * u], [-110.5 * u, 250 * u], [-114.5 * u, 240 * u]]) }
+  collar = revolve(collar_plan, axis: y, at: -168 * u)
+
+  // The ship's own origin, so that every part drops into place.
+  frame ship = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // The side that goes down on the print bed.
+  frame print_bed = place(origin: [0, 345 * u, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

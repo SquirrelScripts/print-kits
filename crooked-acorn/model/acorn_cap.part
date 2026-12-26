@@ -1,0 +1,17 @@
+partdown 3
+part "Acorn lid" {
+  // Acorn keg cargo. At full size it is about 47 mm wide.
+  material "PLA"
+  color "#4b535b"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  param length = 840 mm in 420..900 mm "Whole ship's length"
+  // Every size below is in mm for a ship 840 mm long, and scales with it.
+  let u = length / 840
+  sketch cap_plan on xz { shape = path([0, 40.4 * u], line([22 * u, 40.4 * u]), line([22.4 * u, 42 * u]), line([22.4 * u, 36 * u]), line([25.4 * u, 36 * u]), spline([[25.5 * u, 43 * u], [19 * u, 51 * u], [4 * u, 54 * u]]), line([4 * u, 61 * u]), line([0, 61 * u])) }
+  cap = revolve(cap_plan, axis: y)
+
+  // The ship's own origin, so that every part drops into place.
+  frame ship = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

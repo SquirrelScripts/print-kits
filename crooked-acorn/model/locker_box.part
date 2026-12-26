@@ -1,0 +1,23 @@
+partdown 3
+part "Locker box" {
+  // A hidden box behind the hull side, between the skin and the hold. Used on both sides.
+  material "PLA"
+  color "#ead9b5"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  param length = 840 mm in 420..900 mm "Whole ship's length"
+  // Every size below is in mm for a ship 840 mm long, and scales with it.
+  let u = length / 840
+  sketch tub_plan on xy(33 * u) { shape = rect(22.9 * u, 151 * u, center: [76.95 * u, -43.5 * u]) }
+  tub = extrude(tub_plan, 33 * u)
+  sketch inside_plan on xy(63 * u) { shape = rect(21.5 * u, 145 * u, center: [79.25 * u, -43.5 * u]) }
+  inside = cut(inside_plan, depth: 27 * u)
+
+  // The ship's own origin, so that every part drops into place.
+  frame ship = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // The same origin, turned so that a mirrored copy lands on the other side.
+  frame keel = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  // The side that goes down on the print bed.
+  frame print_bed = place(origin: [65.5 * u, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
+}

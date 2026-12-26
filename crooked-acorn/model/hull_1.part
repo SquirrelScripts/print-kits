@@ -1,0 +1,31 @@
+partdown 3
+part "Bow tip" {
+  // A hollow hull section, printed standing on its end so it needs few supports.
+  material "PLA"
+  color "#2f7f7c"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  param length = 840 mm in 420..900 mm "Whole ship's length"
+  // Every size below is in mm for a ship 840 mm long, and scales with it.
+  let u = length / 840
+
+  // The boat-shaped outside: flat bottom, hard chine and upright sides.
+  sketch skin_a on xz(420 * u) { shape = polygon([[-4 * u, 26 * u], [-7 * u, 40 * u], [-10 * u, 59 * u], [10 * u, 59 * u], [7 * u, 40 * u], [4 * u, 26 * u]]) }
+  sketch skin_b on xz(320 * u) { shape = polygon([[-32 * u, 7 * u], [-44 * u, 33 * u], [-55 * u, 64.6 * u], [55 * u, 64.6 * u], [44 * u, 33 * u], [32 * u, 7 * u]]) }
+  skin = loft([skin_a, skin_b])
+
+  // Hollow inside, 3 mm walls, open at the top for the deck.
+  sketch hollow_a on xz(392 * u) { shape = polygon([[-9.646 * u, 23.68 * u], [-14.465 * u, 38.836 * u], [-19.678 * u, 62.568 * u], [19.678 * u, 62.568 * u], [14.465 * u, 38.836 * u], [9.646 * u, 23.68 * u]]) }
+  sketch hollow_b on xz(320 * u) { shape = polygon([[-30.081 * u, 10 * u], [-41.215 * u, 34.124 * u], [-52.167 * u, 66.6 * u], [52.167 * u, 66.6 * u], [41.215 * u, 34.124 * u], [30.081 * u, 10 * u]]) }
+  hollow = cut(loft: [hollow_a, hollow_b])
+
+  // Flanges at the joints. Clips straddle each pair to lock the sections together.
+  sketch back_flange_plan on xz(320 * u) { shape = polygon([[-47.797 * u, 50.6 * u], [-41.958 * u, 33.825 * u], [-30.592 * u, 9.2 * u], [30.592 * u, 9.2 * u], [41.958 * u, 33.825 * u], [47.797 * u, 50.6 * u], [34.244 * u, 50.6 * u], [30.074 * u, 38.622 * u], [22.403 * u, 22 * u], [-22.403 * u, 22 * u], [-30.074 * u, 38.622 * u], [-34.244 * u, 50.6 * u]]) }
+  back_flange = extrude(back_flange_plan, 4 * u)
+
+  // The ship's own origin, so that every part drops into place.
+  frame ship = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // The side that goes down on the print bed.
+  frame print_bed = place(origin: [0, -320 * u, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

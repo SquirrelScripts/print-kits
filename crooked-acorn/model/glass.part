@@ -1,0 +1,23 @@
+partdown 3
+part "Window glass" {
+  // One dark liner fills every window from inside.
+  material "PLA"
+  color "#4b535b"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  param length = 840 mm in 420..900 mm "Whole ship's length"
+  // Every size below is in mm for a ship 840 mm long, and scales with it.
+  let u = length / 840
+  sketch walls_a on xy(110 * u) { shape = polygon([[-41.439 * u, 173.05 * u], [41.439 * u, 173.05 * u], [51.575 * u, 188.627 * u], [51.575 * u, 257.7 * u], [-51.575 * u, 257.7 * u], [-51.575 * u, 188.627 * u]]) }
+  sketch walls_b on xy(151 * u) { shape = polygon([[-37.841 * u, 154.258 * u], [37.841 * u, 154.258 * u], [47.304 * u, 171.396 * u], [47.304 * u, 254.283 * u], [-47.304 * u, 254.283 * u], [-47.304 * u, 171.396 * u]]) }
+  walls = loft([walls_a, walls_b])
+  sketch inside_a on xy(108 * u) { shape = polygon([[-40.319 * u, 176.367 * u], [40.319 * u, 176.367 * u], [49.383 * u, 190.185 * u], [49.383 * u, 255.467 * u], [-49.383 * u, 255.467 * u], [-49.383 * u, 190.185 * u]]) }
+  sketch inside_b on xy(153 * u) { shape = polygon([[-36.244 * u, 155.742 * u], [36.244 * u, 155.742 * u], [44.696 * u, 171.17 * u], [44.696 * u, 251.717 * u], [-44.696 * u, 251.717 * u], [-44.696 * u, 171.17 * u]]) }
+  inside = cut(loft: [inside_a, inside_b])
+
+  // The ship's own origin, so that every part drops into place.
+  frame ship = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // The side that goes down on the print bed.
+  frame print_bed = place(origin: [0, 0, 150 * u], z: [0, 0, 1], x: [1, 0, 0])
+}

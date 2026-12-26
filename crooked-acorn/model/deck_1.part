@@ -1,0 +1,62 @@
+partdown 3
+part "Nose deck" {
+  // A deck section. Its joints fall between the hull's, so each one bridges a hull joint.
+  material "PLA"
+  color "#ead9b5"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  param length = 840 mm in 420..900 mm "Whole ship's length"
+  // Every size below is in mm for a ship 840 mm long, and scales with it.
+  let u = length / 840
+
+  // Rub rail, bevelled shoulders and a flat top.
+  sketch skin_1_a on xz(420 * u) { shape = polygon([[-14 * u, 59 * u], [-14 * u, 66 * u], [-7.4 * u, 83 * u], [7.4 * u, 83 * u], [14 * u, 66 * u], [14 * u, 59 * u]]) }
+  sketch skin_1_b on xz(320 * u) { shape = polygon([[-59 * u, 64.6 * u], [-59 * u, 71.6 * u], [-40.7 * u, 88.6 * u], [40.7 * u, 88.6 * u], [59 * u, 71.6 * u], [59 * u, 64.6 * u]]) }
+  skin_1 = loft([skin_1_a, skin_1_b])
+  sketch skin_2_a on xz(320 * u) { shape = polygon([[-59 * u, 64.6 * u], [-59 * u, 71.6 * u], [-40.7 * u, 88.6 * u], [40.7 * u, 88.6 * u], [59 * u, 71.6 * u], [59 * u, 64.6 * u]]) }
+  sketch skin_2_b on xz(235 * u) { shape = polygon([[-80.25 * u, 69.36 * u], [-80.25 * u, 76.36 * u], [-56.425 * u, 93.36 * u], [56.425 * u, 93.36 * u], [80.25 * u, 76.36 * u], [80.25 * u, 69.36 * u]]) }
+  skin_2 = loft([skin_2_a, skin_2_b])
+
+  // Hollow underneath.
+  sketch hollow_1_a on xz(390 * u) { shape = polygon([[-17.85 * u, 59.68 * u], [-17.85 * u, 65.68 * u], [-15.89 * u, 81.68 * u], [15.89 * u, 81.68 * u], [17.85 * u, 65.68 * u], [17.85 * u, 59.68 * u]]) }
+  sketch hollow_1_b on xz(320 * u) { shape = polygon([[-49.35 * u, 63.6 * u], [-49.35 * u, 69.6 * u], [-39.2 * u, 85.6 * u], [39.2 * u, 85.6 * u], [49.35 * u, 69.6 * u], [49.35 * u, 63.6 * u]]) }
+  hollow_1 = cut(loft: [hollow_1_a, hollow_1_b])
+  sketch hollow_2_a on xz(320 * u) { shape = polygon([[-49.35 * u, 63.6 * u], [-49.35 * u, 69.6 * u], [-39.2 * u, 85.6 * u], [39.2 * u, 85.6 * u], [49.35 * u, 69.6 * u], [49.35 * u, 63.6 * u]]) }
+  sketch hollow_2_b on xz(238 * u) { shape = polygon([[-69.85 * u, 68.192 * u], [-69.85 * u, 74.192 * u], [-54.37 * u, 90.192 * u], [54.37 * u, 90.192 * u], [69.85 * u, 74.192 * u], [69.85 * u, 68.192 * u]]) }
+  hollow_2 = cut(loft: [hollow_2_a, hollow_2_b])
+
+  // Skirt that drops inside the hull walls.
+  sketch left_skirt_1_a on xz(385 * u) { shape = polygon([[17.078 * u, 52.96 * u], [19.378 * u, 52.96 * u], [22.4 * u, 61.26 * u], [22.4 * u, 66.96 * u], [20.1 * u, 66.96 * u]]) }
+  sketch left_skirt_1_b on xz(320 * u) { shape = polygon([[45.419 * u, 56.6 * u], [47.719 * u, 56.6 * u], [51.65 * u, 64.9 * u], [51.65 * u, 70.6 * u], [49.35 * u, 70.6 * u]]) }
+  left_skirt_1 = loft([left_skirt_1_a, left_skirt_1_b])
+  sketch left_skirt_2_a on xz(320 * u) { shape = polygon([[45.419 * u, 56.6 * u], [47.719 * u, 56.6 * u], [51.65 * u, 64.9 * u], [51.65 * u, 70.6 * u], [49.35 * u, 70.6 * u]]) }
+  sketch left_skirt_2_b on xz(235 * u) { shape = polygon([[68.437 * u, 61.36 * u], [70.737 * u, 61.36 * u], [72.9 * u, 69.66 * u], [72.9 * u, 75.36 * u], [70.6 * u, 75.36 * u]]) }
+  left_skirt_2 = loft([left_skirt_2_a, left_skirt_2_b])
+  sketch right_skirt_1_a on xz(385 * u) { shape = polygon([[-17.078 * u, 52.96 * u], [-19.378 * u, 52.96 * u], [-22.4 * u, 61.26 * u], [-22.4 * u, 66.96 * u], [-20.1 * u, 66.96 * u]]) }
+  sketch right_skirt_1_b on xz(320 * u) { shape = polygon([[-45.419 * u, 56.6 * u], [-47.719 * u, 56.6 * u], [-51.65 * u, 64.9 * u], [-51.65 * u, 70.6 * u], [-49.35 * u, 70.6 * u]]) }
+  right_skirt_1 = loft([right_skirt_1_a, right_skirt_1_b])
+  sketch right_skirt_2_a on xz(320 * u) { shape = polygon([[-45.419 * u, 56.6 * u], [-47.719 * u, 56.6 * u], [-51.65 * u, 64.9 * u], [-51.65 * u, 70.6 * u], [-49.35 * u, 70.6 * u]]) }
+  sketch right_skirt_2_b on xz(235 * u) { shape = polygon([[-68.437 * u, 61.36 * u], [-70.737 * u, 61.36 * u], [-72.9 * u, 69.66 * u], [-72.9 * u, 75.36 * u], [-70.6 * u, 75.36 * u]]) }
+  right_skirt_2 = loft([right_skirt_2_a, right_skirt_2_b])
+
+  // Pegs line up neighbouring deck sections.
+  sketch pegs_plan on xz(227 * u) { shape = repeat(circle(d: 8 * u), at: [[-48 * u, 82.36 * u], [48 * u, 82.36 * u]]) }
+  pegs = extrude(pegs_plan, 10 * u)
+
+  // Knocks and scrapes along the rub rail.
+  sketch knock_1_plan on xy(71.232 * u) { shape = circle(d: 20 * u, center: [26.6 * u, -398 * u]) }
+  knock_1 = cut(knock_1_plan, depth: 13 * u)
+  sketch knock_2_plan on xy(77.28 * u) { shape = circle(d: 16 * u, center: [-68.75 * u, -290 * u]) }
+  knock_2 = cut(knock_2_plan, depth: 13 * u)
+
+  // Panel lines.
+  seams = cut(along: [[-60 * u, -300 * u, 89.72 * u], [60 * u, -300 * u, 89.72 * u]], d: 2.4 * u)
+
+  // Socket for the headlamp.
+
+  // The ship's own origin, so that every part drops into place.
+  frame ship = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // The side that goes down on the print bed.
+  frame print_bed = place(origin: [0, -235 * u, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

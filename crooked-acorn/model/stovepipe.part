@@ -1,0 +1,20 @@
+partdown 3
+part "Crooked stovepipe" {
+  // The bent pipe that gives the ship half its name.
+  material "PLA"
+  color "#4b535b"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  param length = 840 mm in 420..900 mm "Whole ship's length"
+  // Every size below is in mm for a ship 840 mm long, and scales with it.
+  let u = length / 840
+  pipe = tube(along: [[28 * u, 234 * u, 161 * u], [28 * u, 234 * u, 187 * u], [42 * u, 241 * u, 207 * u], [36 * u, 238 * u, 234 * u]], d: 15 * u, bend: 10 * u)
+  sketch collar_plan on xy(166.2 * u) { shape = circle(d: 22 * u, center: [28 * u, 234 * u]) }
+  collar = extrude(collar_plan, 4.8 * u)
+  sketch hat_plan on xz(-238 * u) { shape = polygon([[36 * u, 230 * u], [51 * u, 230 * u], [51 * u, 234 * u], [40 * u, 243 * u], [36 * u, 243 * u]]) }
+  hat = revolve(hat_plan, axis: y, at: 36 * u)
+
+  // The ship's own origin, so that every part drops into place.
+  frame ship = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

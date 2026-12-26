@@ -1,0 +1,39 @@
+partdown 3
+part "Forward hull" {
+  // A hollow hull section, printed standing on its end so it needs few supports.
+  material "PLA"
+  color "#2f7f7c"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  param length = 840 mm in 420..900 mm "Whole ship's length"
+  // Every size below is in mm for a ship 840 mm long, and scales with it.
+  let u = length / 840
+
+  // The boat-shaped outside: flat bottom, hard chine and upright sides.
+  sketch skin_a on xz(320 * u) { shape = polygon([[-32 * u, 7 * u], [-44 * u, 33 * u], [-55 * u, 64.6 * u], [55 * u, 64.6 * u], [44 * u, 33 * u], [32 * u, 7 * u]]) }
+  sketch skin_b on xz(140 * u) { shape = polygon([[-62 * u, 0], [-100 * u, 28 * u], [-100 * u, 74.68 * u], [100 * u, 74.68 * u], [100 * u, 28 * u], [62 * u, 0]]) }
+  skin = loft([skin_a, skin_b])
+
+  // Hollow inside, 3 mm walls, open at the top for the deck.
+  sketch hollow_a on xz(320 * u) { shape = polygon([[-30.081 * u, 10 * u], [-41.215 * u, 34.124 * u], [-52.167 * u, 66.6 * u], [52.167 * u, 66.6 * u], [41.215 * u, 34.124 * u], [30.081 * u, 10 * u]]) }
+  sketch hollow_b on xz(140 * u) { shape = polygon([[-61.014 * u, 3 * u], [-97 * u, 29.516 * u], [-97 * u, 76.68 * u], [97 * u, 76.68 * u], [97 * u, 29.516 * u], [61.014 * u, 3 * u]]) }
+  hollow = cut(loft: [hollow_a, hollow_b])
+
+  // Flanges at the joints. Clips straddle each pair to lock the sections together.
+  sketch front_flange_plan on xz(316 * u) { shape = polygon([[-47.797 * u, 50.6 * u], [-41.958 * u, 33.825 * u], [-30.592 * u, 9.2 * u], [30.592 * u, 9.2 * u], [41.958 * u, 33.825 * u], [47.797 * u, 50.6 * u], [34.244 * u, 50.6 * u], [30.074 * u, 38.622 * u], [22.403 * u, 22 * u], [-22.403 * u, 22 * u], [-30.074 * u, 38.622 * u], [-34.244 * u, 50.6 * u]]) }
+  front_flange = extrude(front_flange_plan, 4 * u)
+  sketch back_flange_plan on xz(140 * u) { shape = polygon([[-97.8 * u, 60.68 * u], [-97.8 * u, 29.112 * u], [-61.277 * u, 2.2 * u], [61.277 * u, 2.2 * u], [97.8 * u, 29.112 * u], [97.8 * u, 60.68 * u], [85 * u, 60.68 * u], [85 * u, 35.58 * u], [57.071 * u, 15 * u], [-57.071 * u, 15 * u], [-85 * u, 35.58 * u], [-85 * u, 60.68 * u]]) }
+  back_flange = extrude(back_flange_plan, 4 * u)
+
+  // Socket for the front leg.
+  sketch leg_socket_plan on xy(5.5 * u) { shape = rect(18 * u, 48 * u, center: [0, -260 * u]) }
+  leg_socket = extrude(leg_socket_plan, 18.5 * u)
+  sketch leg_slot_plan on xy(22 * u) { shape = rect(10.5 * u, 40.5 * u, center: [0, -260 * u]) }
+  leg_slot = cut(leg_slot_plan, depth: 26 * u)
+
+  // The ship's own origin, so that every part drops into place.
+  frame ship = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // The side that goes down on the print bed.
+  frame print_bed = place(origin: [0, -140 * u, 0], z: [0, 1, 0], x: [1, 0, 0])
+}
