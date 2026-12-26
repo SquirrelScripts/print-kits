@@ -1,0 +1,22 @@
+partdown 3
+part "Stern trim, copper" {
+  // Rings around the exhausts.
+  material "PLA"
+  color "#cf7427"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  param length = 840 mm in 420..900 mm "Whole ship's length"
+  // Every size below is in mm for a ship 840 mm long, and scales with it.
+  let u = length / 840
+
+  sketch s1 on xy(54 * u) { shape = polygon([[-39.4 * u, 351.6 * u], [-32 * u, 351.6 * u], [-34.4 * u, 357 * u], [-39.4 * u, 357 * u]]) }
+  f1 = revolve(s1, axis: y, at: -96 * u)
+  sketch s2 on xy(54 * u) { shape = polygon([[107.2 * u, 351.6 * u], [110.4 * u, 351.6 * u], [109.6 * u, 356 * u], [107.2 * u, 356 * u]]) }
+  f2 = revolve(s2, axis: y, at: 74 * u)
+  sketch s3 on xy(54 * u) { shape = polygon([[181.2 * u, 351.6 * u], [184.4 * u, 351.6 * u], [183.6 * u, 356 * u], [181.2 * u, 356 * u]]) }
+  f3 = revolve(s3, axis: y, at: 148 * u)
+
+  // The ship's own origin, so that every part drops into place.
+  frame ship = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -10,26 +10,26 @@ part "Engine room fittings, copper" {
   // Every size below is in mm for a ship 840 mm long, and scales with it.
   let u = length / 840
 
-  sketch s1 on xy(43.2 * u) { shape = circle(d: 24 * u, center: [0, 215 * u]) }
+  sketch s1 on xy(43.2 * u) { shape = circle(d: 24 * u, center: [0, 208 * u]) }
   f1 = extrude(s1, 34 * u)
-  sketch s2 on xy(45.8 * u) { shape = repeat((circle(d: 10 * u) - circle(d: 6.8 * u)), at: [[-30 * u, 257 * u], [-30 * u, 269 * u], [30 * u, 257 * u], [30 * u, 269 * u]]) + repeat(rect(8.4 * u, 1.4 * u), at: [[-30 * u, 257 * u], [-30 * u, 269 * u], [30 * u, 257 * u], [30 * u, 269 * u]]) + repeat(rect(1.4 * u, 8.4 * u), at: [[-30 * u, 257 * u], [-30 * u, 269 * u], [30 * u, 257 * u], [30 * u, 269 * u]]) }
+  sketch s2 on xy(45.8 * u) { shape = repeat((circle(d: 10 * u) - circle(d: 6.8 * u)), at: [[-30 * u, 250 * u], [-30 * u, 262 * u], [30 * u, 250 * u], [30 * u, 262 * u]]) + repeat(rect(8.4 * u, 1.4 * u), at: [[-30 * u, 250 * u], [-30 * u, 262 * u], [30 * u, 250 * u], [30 * u, 262 * u]]) + repeat(rect(1.4 * u, 8.4 * u), at: [[-30 * u, 250 * u], [-30 * u, 262 * u], [30 * u, 250 * u], [30 * u, 262 * u]]) }
   f2 = extrude(s2, 1.4 * u)
-  sketch s3 on xy(48.2 * u) { shape = repeat(rect(1.8 * u, 1.6 * u), at: [[-43.1 * u, 160.8 * u], [-32.9 * u, 160.8 * u], [-22.7 * u, 160.8 * u], [20.9 * u, 160.8 * u], [27.7 * u, 164 * u], [31.1 * u, 160.8 * u]]) }
+  sketch s3 on xy(48.2 * u) { shape = repeat(rect(1.8 * u, 1.6 * u), at: [[-36.3 * u, 153.8 * u], [-26.1 * u, 153.8 * u], [-22.7 * u, 153.8 * u], [24.3 * u, 157 * u], [27.7 * u, 153.8 * u], [41.3 * u, 153.8 * u]]) }
   f3 = extrude(s3, 1.4 * u)
-  sketch s4 on xy(48.2 * u) { shape = repeat(rect(1.8 * u, 1.6 * u), at: [[-29.5 * u, 164 * u], [-26.1 * u, 164 * u]]) }
+  sketch s4 on xy(48.2 * u) { shape = repeat(rect(1.8 * u, 1.6 * u), at: [[-32.9 * u, 157 * u], [-29.5 * u, 157 * u]]) }
   f4 = extrude(s4, 0.9 * u)
-  sketch s5 on xy(77.2 * u) { shape = circle(d: 17 * u, center: [0, 215 * u]) }
+  sketch s5 on xy(77.2 * u) { shape = circle(d: 17 * u, center: [0, 208 * u]) }
   f5 = extrude(s5, 5 * u)
-  sketch s6 on yz(-62 * u) { shape = circle(d: 5 * u, center: [185 * u, 84.5 * u]) }
+  sketch s6 on yz(-62 * u) { shape = circle(d: 5 * u, center: [178 * u, 84.5 * u]) }
   f6 = extrude(s6, 124 * u)
-  sketch s7 on xz(-255 * u) { shape = repeat(circle(d: 3 * u), at: [[-54 * u, 37.2 * u], [-54 * u, 42.2 * u], [-54 * u, 47.2 * u], [-54 * u, 52.2 * u], [-54 * u, 57.2 * u], [54 * u, 37.2 * u], [54 * u, 42.2 * u], [54 * u, 47.2 * u], [54 * u, 52.2 * u], [54 * u, 57.2 * u]]) }
+  sketch s7 on xz(-248 * u) { shape = repeat(circle(d: 3 * u), at: [[-54 * u, 37.2 * u], [-54 * u, 42.2 * u], [-54 * u, 47.2 * u], [-54 * u, 52.2 * u], [-54 * u, 57.2 * u], [54 * u, 37.2 * u], [54 * u, 42.2 * u], [54 * u, 47.2 * u], [54 * u, 52.2 * u], [54 * u, 57.2 * u]]) }
   f7 = extrude(s7, 1.4 * u)
-  f8 = tube(along: [[-26 * u, 199 * u, 69.2 * u], [-48 * u, 199 * u, 69.2 * u], [-48 * u, 199 * u, 33.2 * u]], d: 4.4 * u, bend: 5 * u)
-  f9 = tube(along: [[-26 * u, 215 * u, 61.2 * u], [-48 * u, 215 * u, 61.2 * u], [-48 * u, 215 * u, 33.2 * u]], d: 4.4 * u, bend: 5 * u)
-  f10 = tube(along: [[-26 * u, 231 * u, 69.2 * u], [-48 * u, 231 * u, 69.2 * u], [-48 * u, 231 * u, 33.2 * u]], d: 4.4 * u, bend: 5 * u)
-  f11 = tube(along: [[26 * u, 199 * u, 69.2 * u], [48 * u, 199 * u, 69.2 * u], [48 * u, 199 * u, 33.2 * u]], d: 4.4 * u, bend: 5 * u)
-  f12 = tube(along: [[26 * u, 215 * u, 61.2 * u], [48 * u, 215 * u, 61.2 * u], [48 * u, 215 * u, 33.2 * u]], d: 4.4 * u, bend: 5 * u)
-  f13 = tube(along: [[26 * u, 231 * u, 69.2 * u], [48 * u, 231 * u, 69.2 * u], [48 * u, 231 * u, 33.2 * u]], d: 4.4 * u, bend: 5 * u)
+  f8 = tube(along: [[-26 * u, 192 * u, 69.2 * u], [-48 * u, 192 * u, 69.2 * u], [-48 * u, 192 * u, 33.2 * u]], d: 4.4 * u, bend: 5 * u)
+  f9 = tube(along: [[-26 * u, 208 * u, 61.2 * u], [-48 * u, 208 * u, 61.2 * u], [-48 * u, 208 * u, 33.2 * u]], d: 4.4 * u, bend: 5 * u)
+  f10 = tube(along: [[-26 * u, 224 * u, 69.2 * u], [-48 * u, 224 * u, 69.2 * u], [-48 * u, 224 * u, 33.2 * u]], d: 4.4 * u, bend: 5 * u)
+  f11 = tube(along: [[26 * u, 192 * u, 69.2 * u], [48 * u, 192 * u, 69.2 * u], [48 * u, 192 * u, 33.2 * u]], d: 4.4 * u, bend: 5 * u)
+  f12 = tube(along: [[26 * u, 208 * u, 61.2 * u], [48 * u, 208 * u, 61.2 * u], [48 * u, 208 * u, 33.2 * u]], d: 4.4 * u, bend: 5 * u)
+  f13 = tube(along: [[26 * u, 224 * u, 69.2 * u], [48 * u, 224 * u, 69.2 * u], [48 * u, 224 * u, 33.2 * u]], d: 4.4 * u, bend: 5 * u)
 
   // The ship's own origin, so that every part drops into place.
   frame ship = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

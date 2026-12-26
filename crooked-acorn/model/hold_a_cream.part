@@ -10,28 +10,24 @@ part "Forward hold fittings, cream" {
   // Every size below is in mm for a ship 840 mm long, and scales with it.
   let u = length / 840
 
-  sketch s1 on xy(31.2 * u) { shape = rect(24.4 * u, 20.4 * u, center: [3 * u, -231 * u]) }
+  sketch s1 on xy(31.2 * u) { shape = rect(22.4 * u, 24.4 * u, center: [-47 * u, -196 * u]) }
   f1 = extrude(s1, 19 * u)
-  sketch s2 on xy(31.2 * u) { shape = repeat(rect(2.4 * u, 2.4 * u), at: [[-8.8 * u, -240.8 * u], [-8.8 * u, -221.2 * u], [14.8 * u, -240.8 * u], [14.8 * u, -221.2 * u]]) + rect(26 * u, 2 * u, center: [3 * u, -231 * u]) }
+  sketch s2 on xy(31.2 * u) { shape = repeat(rect(2.4 * u, 2.4 * u), at: [[-57.8 * u, -207.8 * u], [-57.8 * u, -184.2 * u], [-36.2 * u, -207.8 * u], [-36.2 * u, -184.2 * u]]) + rect(24 * u, 2 * u, center: [-47 * u, -196 * u]) }
   f2 = extrude(s2, 20 * u)
-  sketch s3 on xy(31.2 * u) { shape = rect(26 * u, 22 * u, center: [3 * u, -231 * u]) }
+  sketch s3 on xy(31.2 * u) { shape = rect(24 * u, 26 * u, center: [-47 * u, -196 * u]) }
   f3 = extrude(s3, 1.6 * u)
-  sketch s4 on xy(39.2 * u) { shape = rect(26 * u, 22 * u, center: [3 * u, -231 * u]) }
+  sketch s4 on xy(39.2 * u) { shape = rect(24 * u, 26 * u, center: [-47 * u, -196 * u]) }
   f4 = extrude(s4, 1.8 * u)
-  sketch s5 on xy(49.8 * u) { shape = repeat(rect(26 * u, 2 * u), at: [[3 * u, -241 * u], [3 * u, -221 * u]]) }
+  sketch s5 on xy(49.8 * u) { shape = repeat(rect(24 * u, 2 * u), at: [[-47 * u, -208 * u], [-47 * u, -184 * u]]) }
   f5 = extrude(s5, 1.4 * u)
-  sketch s6 on xy(51.2 * u) { shape = rect(16.4 * u, 12.4 * u, center: [5 * u, -231 * u]) }
-  f6 = extrude(s6, 10 * u)
-  sketch s7 on xy(51.2 * u) { shape = repeat(rect(2.4 * u, 2.4 * u), at: [[-2.8 * u, -236.8 * u], [-2.8 * u, -225.2 * u], [12.8 * u, -236.8 * u], [12.8 * u, -225.2 * u]]) + rect(18 * u, 2 * u, center: [5 * u, -231 * u]) }
-  f7 = extrude(s7, 11 * u)
-  sketch s8 on xy(51.2 * u) { shape = rect(18 * u, 14 * u, center: [5 * u, -231 * u]) }
-  f8 = extrude(s8, 1.6 * u)
-  sketch s9 on xy(53.2 * u) { shape = rect(1 * u, 7 * u, center: [-55.5 * u, -161.5 * u]) }
-  f9 = extrude(s9, 8 * u)
-  sketch s10 on xy(55.6 * u) { shape = rect(18 * u, 14 * u, center: [5 * u, -231 * u]) }
-  f10 = extrude(s10, 1.8 * u)
-  sketch s11 on xy(60.8 * u) { shape = repeat(rect(18 * u, 2 * u), at: [[5 * u, -237 * u], [5 * u, -225 * u]]) }
-  f11 = extrude(s11, 1.4 * u)
+  sketch s6 on xy(53.2 * u) { shape = rect(1 * u, 7 * u, center: [-55.5 * u, -120.5 * u]) }
+  f6 = extrude(s6, 8 * u)
+  sketch s7 on xz(116 * u) { shape = repeat(circle(d: 4 * u), at: [[33 * u, 44.2 * u], [53 * u, 44.2 * u]]) }
+  f7 = extrude(s7, 2 * u)
+  sketch s8 on yz(25.2 * u) { shape = repeat(circle(d: 5 * u), at: [[-110 * u, 37.2 * u], [-82 * u, 36.2 * u]]) }
+  f8 = extrude(s8, 0.8 * u)
+  sketch s9 on yz(60 * u) { shape = repeat(circle(d: 5 * u), at: [[-110 * u, 37.2 * u], [-82 * u, 36.2 * u]]) }
+  f9 = extrude(s9, 0.8 * u)
 
   // The ship's own origin, so that every part drops into place.
   frame ship = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

@@ -1,5 +1,5 @@
 partdown 3
-part "Roof gear over the workshop, copper" {
+part "Roof detail over the workshop, copper" {
   material "PLA"
   color "#cf7427"
   made by print(walls: 3, infill: 15, multicolor: true, piece: "roof workshop")
@@ -9,8 +9,20 @@ part "Roof gear over the workshop, copper" {
   // Every size below is in mm for a ship 840 mm long, and scales with it.
   let u = length / 840
 
-  sketch s1 on xz(-127 * u) { shape = circle(d: 3.6 * u, center: [75.4 * u, 105.6 * u]) }
-  f1 = extrude(s1, 188 * u)
+  sketch s1 on xy(103.8 * u) { shape = rect(27.6 * u, 25.6 * u, center: [99 * u, 121.2 * u], corner: 1.4 * u) }
+  f1 = extrude(s1, 1.1 * u)
+  sketch s2 on xy(104.7 * u) { shape = repeat(circle(d: 3 * u), at: [[88.2 * u, 149.2 * u], [93.2 * u, 149.2 * u], [98.2 * u, 149.2 * u], [103.2 * u, 149.2 * u]]) }
+  f2 = extrude(s2, 0.8 * u)
+  sketch s3 on xy(104.9 * u) { shape = repeat(circle(d: 2 * u), at: [[87.6 * u, 110.8 * u], [87.6 * u, 131.6 * u], [110.4 * u, 110.8 * u], [110.4 * u, 131.6 * u]]) }
+  f3 = extrude(s3, 0.6 * u)
+  sketch s4 on xz(-289.5 * u) { shape = circle(d: 2.8 * u, center: [76 * u, 101.9 * u]) }
+  f4 = extrude(s4, 208.8 * u)
+  sketch s5 on yz(85.5 * u) { shape = repeat(circle(d: 2.6 * u), at: [[170.8 * u, 102.9 * u], [178.8 * u, 102.9 * u]]) }
+  f5 = extrude(s5, 35 * u)
+  sketch s6 on yz(115.5 * u) { shape = repeat(circle(d: 2.6 * u), at: [[114.8 * u, 102.9 * u], [122.8 * u, 102.9 * u], [130.8 * u, 102.9 * u]]) }
+  f6 = extrude(s6, 21 * u)
+  sketch s7 on xz(-249.8 * u) { shape = polygon([[164.63 * u, 100.41 * u], [189.13 * u, 94.91 * u], [189.38 * u, 95.98 * u], [164.88 * u, 101.48 * u]]) }
+  f7 = extrude(s7, 20 * u)
 
   // The ship's own origin, so that every part drops into place.
   frame ship = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

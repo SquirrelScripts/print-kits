@@ -2,7 +2,7 @@ partdown 3
 part "Roof hatch door" {
   // Half of the hatch over the main hold.
   material "PLA"
-  color "#ead9b5"
+  color "#2f7f7c"
   made by print(walls: 3, infill: 15)
   or made by print(process: "SLS"), material "PA12"
 
@@ -10,16 +10,16 @@ part "Roof hatch door" {
   // Every size below is in mm for a ship 840 mm long, and scales with it.
   let u = length / 840
 
-  sketch s1 on xy(97 * u) { shape = rect(47.6 * u, 140 * u, center: [24.2 * u, 28 * u]) }
+  sketch s1 on xy(97 * u) { shape = rect(47.6 * u, 140 * u, center: [24.2 * u, 21 * u]) }
   f1 = extrude(s1, 7 * u)
-  sketch s2 on xz(-102 * u) { shape = circle(d: 4 * u, center: [48 * u, 100.5 * u]) }
+  sketch s2 on xz(-95 * u) { shape = circle(d: 4 * u, center: [48 * u, 100.5 * u]) }
   f2 = extrude(s2, 148 * u)
-  sketch s3 on xz(-98 * u) { shape = circle(d: 7 * u, center: [48 * u, 100.5 * u]) }
+  sketch s3 on xz(-91 * u) { shape = circle(d: 7 * u, center: [48 * u, 100.5 * u]) }
   f3 = extrude(s3, 140 * u)
 
   // Ribs.
-  sketch s4 on xy(103.6 * u) { shape = repeat(rect(40 * u, 4 * u), at: [[23 * u, -32 * u], [23 * u, -1 * u], [23 * u, 30 * u], [23 * u, 61 * u], [23 * u, 92 * u]]) + repeat(rect(3 * u, 128 * u), at: [[4.5 * u, 30 * u], [41.5 * u, 30 * u]]) }
-  f4 = extrude(s4, 2.2 * u)
+  sketch s4 on xy(103.6 * u) { shape = repeat(rect(40 * u, 4 * u), at: [[23 * u, -39 * u], [23 * u, -8 * u], [23 * u, 23 * u], [23 * u, 54 * u], [23 * u, 85 * u]]) + repeat(rect(3 * u, 128 * u), at: [[4.5 * u, 23 * u], [41.5 * u, 23 * u]]) }
+  f4 = extrude(s4, 1.3 * u)
 
   // The ship's own origin, so that every part drops into place.
   frame ship = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

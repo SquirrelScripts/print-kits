@@ -9,10 +9,12 @@ part "Hull side fittings, charcoal" {
   // Every size below is in mm for a ship 840 mm long, and scales with it.
   let u = length / 840
 
-  sketch s1 on xy(36 * u) { shape = repeat(rect(1 * u, 18 * u, corner: 0.45 * u), at: [[205.5 * u, -226.5 * u], [205.5 * u, -195.5 * u], [205.5 * u, -164.5 * u]]) + repeat(rect(1 * u, 8 * u, corner: 0.45 * u), at: [[205.5 * u, -138.5 * u], [205.5 * u, -117.5 * u]]) }
-  f1 = extrude(s1, 8 * u)
-  sketch s2 on xz(63.5 * u) { shape = circle(d: 3.4 * u, center: [204.3 * u, 76.8 * u]) }
-  f2 = extrude(s2, 187 * u)
+  sketch s1 on xz(-72.8 * u) { shape = circle(d: 3.4 * u, center: [206.18 * u, 43.03 * u]) }
+  f1 = extrude(s1, 177.6 * u)
+  sketch s2 on xz(9.8 * u) { shape = polygon([[204.96 * u, 36.87 * u], [200.78 * u, 29.57 * u], [201.83 * u, 28.98 * u], [206 * u, 36.27 * u]]) }
+  f2 = extrude(s2, 30 * u)
+  sketch s3 on xz(-22.2 * u) { shape = polygon([[205.14 * u, 82.83 * u], [208.08 * u, 77.23 * u], [208.79 * u, 77.6 * u], [205.85 * u, 83.2 * u]]) }
+  f3 = extrude(s3, 24 * u)
 
   // The ship's own origin, so that every part drops into place.
   frame ship = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

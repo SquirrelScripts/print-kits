@@ -9,14 +9,44 @@ part "Hull side fittings, charcoal" {
   // Every size below is in mm for a ship 840 mm long, and scales with it.
   let u = length / 840
 
-  sketch s1 on xy(33 * u) { shape = rect(5 * u, 4 * u, center: [-202.5 * u, -118.5 * u]) }
-  f1 = extrude(s1, 15 * u)
-  sketch s2 on xy(36 * u) { shape = rect(1 * u, 8 * u, center: [-205.5 * u, -175.5 * u], corner: 0.45 * u) + rect(1 * u, 18 * u, center: [-205.5 * u, -149.5 * u], corner: 0.45 * u) }
-  f2 = extrude(s2, 8 * u)
-  sketch s3 on xz(63.5 * u) { shape = circle(d: 3.4 * u, center: [-204.3 * u, 76.8 * u]) }
-  f3 = extrude(s3, 187 * u)
-  sketch s4 on xz(105.5 * u) { shape = repeat(circle(d: 4 * u), at: [[-202.4 * u, 36 * u], [-202.4 * u, 40.6 * u], [-202.4 * u, 45.2 * u]]) }
-  f4 = extrude(s4, 26 * u)
+  sketch s1 on xz(-72.8 * u) { shape = circle(d: 3.4 * u, center: [-206.18 * u, 43.03 * u]) }
+  f1 = extrude(s1, 177.6 * u)
+  sketch s2 on xz(3.8 * u) { shape = polygon([[-204.96 * u, 36.87 * u], [-200.78 * u, 29.57 * u], [-201.83 * u, 28.98 * u], [-206 * u, 36.27 * u]]) }
+  f2 = extrude(s2, 30 * u)
+  sketch s3 on xz(-31.2 * u) { shape = polygon([[-204.96 * u, 36.87 * u], [-200.78 * u, 29.57 * u], [-201.83 * u, 28.98 * u], [-206 * u, 36.27 * u]]) }
+  f3 = extrude(s3, 30 * u)
+  sketch s4 on xz(-3.4 * u) { shape = polygon([[-201.92 * u, 83.37 * u], [-206.7 * u, 74.27 * u], [-208.3 * u, 75.1 * u], [-203.51 * u, 84.2 * u]]) }
+  f4 = extrude(s4, 1.6 * u)
+  sketch s5 on xz(-6.4 * u) { shape = polygon([[-201.92 * u, 83.37 * u], [-206.7 * u, 74.27 * u], [-208.3 * u, 75.1 * u], [-203.51 * u, 84.2 * u]]) }
+  f5 = extrude(s5, 1.6 * u)
+  sketch s6 on xz(-9.4 * u) { shape = polygon([[-201.92 * u, 83.37 * u], [-206.7 * u, 74.27 * u], [-208.3 * u, 75.1 * u], [-203.51 * u, 84.2 * u]]) }
+  f6 = extrude(s6, 1.6 * u)
+  sketch s7 on xz(-12.4 * u) { shape = polygon([[-201.92 * u, 83.37 * u], [-206.7 * u, 74.27 * u], [-208.3 * u, 75.1 * u], [-203.51 * u, 84.2 * u]]) }
+  f7 = extrude(s7, 1.6 * u)
+  sketch s8 on xz(-15.4 * u) { shape = polygon([[-201.92 * u, 83.37 * u], [-206.7 * u, 74.27 * u], [-208.3 * u, 75.1 * u], [-203.51 * u, 84.2 * u]]) }
+  f8 = extrude(s8, 1.6 * u)
+  sketch s9 on xz(-18.4 * u) { shape = polygon([[-201.92 * u, 83.37 * u], [-206.7 * u, 74.27 * u], [-208.3 * u, 75.1 * u], [-203.51 * u, 84.2 * u]]) }
+  f9 = extrude(s9, 1.6 * u)
+  sketch s10 on xz(-21.4 * u) { shape = polygon([[-201.92 * u, 83.37 * u], [-206.7 * u, 74.27 * u], [-208.3 * u, 75.1 * u], [-203.51 * u, 84.2 * u]]) }
+  f10 = extrude(s10, 1.6 * u)
+  sketch s11 on xz(-24.4 * u) { shape = polygon([[-201.92 * u, 83.37 * u], [-206.7 * u, 74.27 * u], [-208.3 * u, 75.1 * u], [-203.51 * u, 84.2 * u]]) }
+  f11 = extrude(s11, 1.6 * u)
+  sketch s12 on xz(-27.4 * u) { shape = polygon([[-201.92 * u, 83.37 * u], [-206.7 * u, 74.27 * u], [-208.3 * u, 75.1 * u], [-203.51 * u, 84.2 * u]]) }
+  f12 = extrude(s12, 1.6 * u)
+  sketch s13 on xz(-38.4 * u) { shape = polygon([[-201.92 * u, 83.37 * u], [-206.7 * u, 74.27 * u], [-208.3 * u, 75.1 * u], [-203.51 * u, 84.2 * u]]) }
+  f13 = extrude(s13, 1.6 * u)
+  sketch s14 on xz(-41.4 * u) { shape = polygon([[-201.92 * u, 83.37 * u], [-206.7 * u, 74.27 * u], [-208.3 * u, 75.1 * u], [-203.51 * u, 84.2 * u]]) }
+  f14 = extrude(s14, 1.6 * u)
+  sketch s15 on xz(-44.4 * u) { shape = polygon([[-201.92 * u, 83.37 * u], [-206.7 * u, 74.27 * u], [-208.3 * u, 75.1 * u], [-203.51 * u, 84.2 * u]]) }
+  f15 = extrude(s15, 1.6 * u)
+  sketch s16 on xz(-47.4 * u) { shape = polygon([[-201.92 * u, 83.37 * u], [-206.7 * u, 74.27 * u], [-208.3 * u, 75.1 * u], [-203.51 * u, 84.2 * u]]) }
+  f16 = extrude(s16, 1.6 * u)
+  sketch s17 on xz(-50.4 * u) { shape = polygon([[-201.92 * u, 83.37 * u], [-206.7 * u, 74.27 * u], [-208.3 * u, 75.1 * u], [-203.51 * u, 84.2 * u]]) }
+  f17 = extrude(s17, 1.6 * u)
+  sketch s18 on xz(-53.4 * u) { shape = polygon([[-201.92 * u, 83.37 * u], [-206.7 * u, 74.27 * u], [-208.3 * u, 75.1 * u], [-203.51 * u, 84.2 * u]]) }
+  f18 = extrude(s18, 1.6 * u)
+  sketch s19 on xz(-56.4 * u) { shape = polygon([[-201.92 * u, 83.37 * u], [-206.7 * u, 74.27 * u], [-208.3 * u, 75.1 * u], [-203.51 * u, 84.2 * u]]) }
+  f19 = extrude(s19, 1.6 * u)
 
   // The ship's own origin, so that every part drops into place.
   frame ship = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

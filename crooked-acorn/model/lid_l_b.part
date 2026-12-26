@@ -10,30 +10,42 @@ part "Roof over the workshop" {
   // Every size below is in mm for a ship 840 mm long, and scales with it.
   let u = length / 840
 
-  sketch s1 on xz(-127.3 * u) { shape = polygon([[66.2 * u, 90.4 * u], [204 * u, 90.4 * u], [204 * u, 94 * u], [188 * u, 104 * u], [66.2 * u, 104 * u]]) }
-  f1 = extrude(s1, 188.6 * u)
-  sketch s2 on xz(58.7 * u) { shape = polygon([[68.8 * u, 89 * u], [200 * u, 89 * u], [200 * u, 93 * u], [187 * u, 101.4 * u], [68.8 * u, 101.4 * u]]) }
-  f2 = cut(s2, depth: 183.4 * u)
+  sketch s1 on xz(-289.7 * u) { shape = polygon([[66.2 * u, 90.4 * u], [200.37 * u, 90.4 * u], [199 * u, 93 * u], [150 * u, 104 * u], [66.2 * u, 104 * u]]) }
+  f1 = extrude(s1, 210.2 * u)
+  sketch s2 on xz(-82.1 * u) { shape = polygon([[68.8 * u, 89 * u], [195.6 * u, 89 * u], [195.6 * u, 91.4 * u], [149.4 * u, 101.4 * u], [68.8 * u, 101.4 * u]]) }
+  f2 = cut(s2, depth: 205 * u)
 
   // Roof detail.
-  sketch s3 on xy(103.6 * u) { shape = rect(3.2 * u, 14.6 * u, center: [96 * u, 78.9 * u]) }
-  f3 = extrude(s3, 5.4 * u)
-  sketch s4 on xz(46.6 * u) { shape = polygon([[200 * u, 91 * u], [206 * u, 91 * u], [206 * u, 95.4 * u], [189 * u, 106 * u], [183 * u, 106 * u], [183 * u, 103 * u]]) }
-  f4 = extrude(s4, 5 * u)
-  sketch s5 on xz(5.8 * u) { shape = polygon([[200 * u, 91 * u], [206 * u, 91 * u], [206 * u, 95.4 * u], [189 * u, 106 * u], [183 * u, 106 * u], [183 * u, 103 * u]]) }
-  f5 = extrude(s5, 5 * u)
-  sketch s6 on xz(-35 * u) { shape = polygon([[200 * u, 91 * u], [206 * u, 91 * u], [206 * u, 95.4 * u], [189 * u, 106 * u], [183 * u, 106 * u], [183 * u, 103 * u]]) }
-  f6 = extrude(s6, 5 * u)
-  sketch s7 on xz(-75.8 * u) { shape = polygon([[200 * u, 91 * u], [206 * u, 91 * u], [206 * u, 95.4 * u], [189 * u, 106 * u], [183 * u, 106 * u], [183 * u, 103 * u]]) }
-  f7 = extrude(s7, 5 * u)
-  sketch s8 on xz(-116.6 * u) { shape = polygon([[200 * u, 91 * u], [206 * u, 91 * u], [206 * u, 95.4 * u], [189 * u, 106 * u], [183 * u, 106 * u], [183 * u, 103 * u]]) }
-  f8 = extrude(s8, 5 * u)
+  sketch s3 on xy(101.8 * u) { shape = rect(2.8 * u, 25.6 * u, center: [126 * u, 121.2 * u]) + rect(2.8 * u, 19.6 * u, center: [103 * u, 174.2 * u]) }
+  f3 = extrude(s3, 2.7 * u)
+  sketch s4 on xy(103.8 * u) { shape = rect(21.6 * u, 25.6 * u, center: [126 * u, 149.2 * u], corner: 1.4 * u) + rect(27.6 * u, 14.6 * u, center: [117 * u, 193.7 * u], corner: 1 * u) + rect(27.6 * u, 25.6 * u, center: [117 * u, 216.2 * u], corner: 1 * u) + rect(15.6 * u, 25.6 * u, center: [111 * u, 266.2 * u], corner: 1 * u) }
+  f4 = extrude(s4, 1 * u)
+  sketch s5 on xy(104.6 * u) { shape = rect(22.8 * u, 9.8 * u, center: [117 * u, 193.7 * u], corner: 0.8 * u) + rect(22.8 * u, 20.8 * u, center: [117 * u, 216.2 * u], corner: 0.8 * u) + rect(10.8 * u, 20.8 * u, center: [111 * u, 266.2 * u], corner: 0.8 * u) }
+  f5 = extrude(s5, 0.9 * u)
+  sketch s6 on xy(106 * u) { shape = rect(21.6 * u, 25.6 * u, center: [126 * u, 121.2 * u]) + rect(35.6 * u, 19.6 * u, center: [103 * u, 174.2 * u]) + rect(11.6 * u, 25.6 * u, center: [139 * u, 216.2 * u]) }
+  f6 = cut(s6, depth: 3.8 * u)
+  sketch s7 on xy(98.4 * u) { shape = rect(13.4 * u, 210.5 * u, center: [75.3 * u, 184.45 * u]) }
+  f7 = extrude(s7, 3.2 * u)
+  sketch s8 on xy(105 * u) { shape = rect(11 * u, 210.8 * u, center: [75.5 * u, 185.6 * u]) }
+  f8 = cut(s8, depth: 4.6 * u)
+  sketch s9 on xy(100.2 * u) { shape = repeat(rect(11.8 * u, 3 * u), at: [[75.5 * u, 89.7 * u], [75.5 * u, 186.6 * u], [75.5 * u, 279.5 * u]]) }
+  f9 = extrude(s9, 4.4 * u)
+  sketch s10 on xz(-93.6 * u) { shape = polygon([[155.79 * u, 102.29 * u], [196.46 * u, 93.16 * u], [196.81 * u, 94.72 * u], [156.14 * u, 103.85 * u]]) }
+  f10 = extrude(s10, 2.4 * u)
+  sketch s11 on xz(-137.8 * u) { shape = polygon([[155.79 * u, 102.29 * u], [196.46 * u, 93.16 * u], [196.81 * u, 94.72 * u], [156.14 * u, 103.85 * u]]) }
+  f11 = extrude(s11, 2.4 * u)
+  sketch s12 on xz(-182 * u) { shape = polygon([[155.79 * u, 102.29 * u], [196.46 * u, 93.16 * u], [196.81 * u, 94.72 * u], [156.14 * u, 103.85 * u]]) }
+  f12 = extrude(s12, 2.4 * u)
+  sketch s13 on xz(-205.6 * u) { shape = polygon([[164.63 * u, 100.41 * u], [189.13 * u, 94.91 * u], [189.38 * u, 95.98 * u], [164.88 * u, 101.48 * u]]) }
+  f13 = extrude(s13, 20 * u)
+  sketch s14 on xz(-226.2 * u) { shape = polygon([[155.79 * u, 102.29 * u], [196.46 * u, 93.16 * u], [196.81 * u, 94.72 * u], [156.14 * u, 103.85 * u]]) }
+  f14 = extrude(s14, 2.4 * u)
+  sketch s15 on xz(-270.4 * u) { shape = polygon([[155.79 * u, 102.29 * u], [196.46 * u, 93.16 * u], [196.81 * u, 94.72 * u], [156.14 * u, 103.85 * u]]) }
+  f15 = extrude(s15, 2.4 * u)
 
-  // Ceiling lamps and beams, seen when the lid is turned over.
-  sketch s9 on xy(98 * u) { shape = repeat(rect(119 * u, 3 * u), at: [[127.5 * u, -47.1 * u], [127.5 * u, 32.5 * u], [127.5 * u, 112.1 * u]]) }
-  f9 = extrude(s9, 4 * u)
-  sketch s10 on xy(103.6 * u) { shape = repeat(rect(14.6 * u, 3.4 * u), at: [[74.7 * u, -43.3 * u], [74.7 * u, 34.7 * u], [74.7 * u, 108.7 * u]]) }
-  f10 = extrude(s10, 5.8 * u)
+  // Ceiling beams, seen when the lid is turned over.
+  sketch s16 on xy(97.5 * u) { shape = repeat(rect(81 * u, 3 * u), at: [[108.5 * u, 90.7 * u], [108.5 * u, 184.1 * u], [108.5 * u, 277.5 * u]]) }
+  f16 = extrude(s16, 4.5 * u)
 
   // The ship's own origin, so that every part drops into place.
   frame ship = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

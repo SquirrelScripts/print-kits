@@ -9,10 +9,10 @@ part "Hatch panels" {
   // Every size below is in mm for a ship 840 mm long, and scales with it.
   let u = length / 840
 
-  sketch s1 on xy(104 * u) { shape = repeat(rect(26 * u, 21 * u, corner: 1.4 * u), at: [[23 * u, -16.5 * u], [23 * u, 14.5 * u], [23 * u, 45.5 * u], [23 * u, 76.5 * u]]) }
-  f1 = extrude(s1, 1.2 * u)
-  sketch s2 on xy(105.2 * u) { shape = repeat(rect(20 * u, 2 * u), at: [[23 * u, -22 * u], [23 * u, -17 * u], [23 * u, -12 * u], [23 * u, 9 * u], [23 * u, 14 * u], [23 * u, 19 * u], [23 * u, 40 * u], [23 * u, 45 * u], [23 * u, 50 * u], [23 * u, 71 * u], [23 * u, 76 * u], [23 * u, 81 * u]]) }
-  f2 = extrude(s2, 1.2 * u)
+  sketch s1 on xy(103.8 * u) { shape = repeat(rect(26 * u, 21 * u, corner: 1.4 * u), at: [[23 * u, -23.5 * u], [23 * u, 7.5 * u], [23 * u, 38.5 * u], [23 * u, 69.5 * u]]) }
+  f1 = extrude(s1, 0.9 * u)
+  sketch s2 on xy(104.6 * u) { shape = repeat(rect(20 * u, 2 * u), at: [[23 * u, -29 * u], [23 * u, -24 * u], [23 * u, -19 * u], [23 * u, 2 * u], [23 * u, 7 * u], [23 * u, 12 * u], [23 * u, 33 * u], [23 * u, 38 * u], [23 * u, 43 * u], [23 * u, 64 * u], [23 * u, 69 * u], [23 * u, 74 * u]]) }
+  f2 = extrude(s2, 0.8 * u)
 
   // The ship's own origin, so that every part drops into place.
   frame ship = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

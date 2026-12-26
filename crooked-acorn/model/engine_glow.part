@@ -9,8 +9,8 @@ part "Big engine burner" {
   // Every size below is in mm for a ship 840 mm long, and scales with it.
   let u = length / 840
 
-  sketch s1 on xy(58 * u) { shape = polygon([[-94 * u, 388 * u], [-62 * u, 388 * u], [-62 * u, 392 * u], [-70 * u, 392 * u], [-70 * u, 398 * u], [-75 * u, 398 * u], [-75 * u, 392 * u], [-85 * u, 392 * u], [-94 * u, 412 * u]]) }
-  f1 = revolve(s1, axis: y, at: -94 * u)
+  sketch s1 on xy(54 * u) { shape = polygon([[-96 * u, 370 * u], [-64 * u, 370 * u], [-64 * u, 374 * u], [-72 * u, 374 * u], [-72 * u, 380 * u], [-77 * u, 380 * u], [-77 * u, 374 * u], [-87 * u, 374 * u], [-96 * u, 394 * u]]) }
+  f1 = revolve(s1, axis: y, at: -96 * u)
 
   // The ship's own origin, so that every part drops into place.
   frame ship = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

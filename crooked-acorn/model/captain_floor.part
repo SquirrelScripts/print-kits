@@ -10,13 +10,13 @@ part "Captain's cabin floor" {
   // Every size below is in mm for a ship 840 mm long, and scales with it.
   let u = length / 840
 
-  sketch s1 on xy(30 * u) { shape = polygon([[-69.7 * u, -58.3 * u], [-192.3 * u, -58.3 * u], [-192.3 * u, 124.3 * u], [-69.7 * u, 124.3 * u]]) }
+  sketch s1 on xy(30 * u) { shape = polygon([[-69.7 * u, 82.7 * u], [-192.3 * u, 82.7 * u], [-192.3 * u, 265.3 * u], [-69.7 * u, 265.3 * u]]) }
   f1 = extrude(s1, 1.2 * u)
 
   // Tread pattern.
-  sketch s2 on xy(31.2 * u) { shape = repeat(rect(116 * u, 0.8 * u), at: [[-131 * u, -52.6 * u], [-131 * u, -46.1 * u], [-131 * u, -39.6 * u], [-131 * u, -33.1 * u], [-131 * u, -26.6 * u], [-131 * u, -20.1 * u], [-131 * u, -13.6 * u], [-131 * u, -7.1 * u], [-131 * u, -0.6 * u], [-131 * u, 5.9 * u], [-131 * u, 12.4 * u], [-131 * u, 18.9 * u], [-131 * u, 25.4 * u], [-131 * u, 31.9 * u], [-131 * u, 38.4 * u], [-131 * u, 44.9 * u]]) }
+  sketch s2 on xy(31.2 * u) { shape = repeat(rect(116 * u, 0.8 * u), at: [[-131 * u, 88.4 * u], [-131 * u, 94.9 * u], [-131 * u, 101.4 * u], [-131 * u, 107.9 * u], [-131 * u, 114.4 * u], [-131 * u, 120.9 * u], [-131 * u, 127.4 * u], [-131 * u, 133.9 * u], [-131 * u, 140.4 * u], [-131 * u, 146.9 * u], [-131 * u, 153.4 * u], [-131 * u, 159.9 * u], [-131 * u, 166.4 * u], [-131 * u, 172.9 * u], [-131 * u, 179.4 * u], [-131 * u, 185.9 * u]]) }
   f2 = cut(s2, depth: 0.6 * u)
-  sketch s3 on xy(32.2 * u) { shape = rect(131 * u, 75.6 * u, center: [-131.5 * u, 91.2 * u]) }
+  sketch s3 on xy(32.2 * u) { shape = rect(131 * u, 75.6 * u, center: [-131.5 * u, 232.2 * u]) }
   f3 = cut(s3, depth: 3.2 * u)
 
   // The ship's own origin, so that every part drops into place.

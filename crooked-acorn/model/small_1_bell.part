@@ -1,5 +1,6 @@
 partdown 3
 part "Small engine nozzle" {
+  // One of two small engines that nearly make up for the big one.
   material "PLA"
   color "#4b535b"
   made by print(walls: 3, infill: 15)
@@ -9,10 +10,8 @@ part "Small engine nozzle" {
   // Every size below is in mm for a ship 840 mm long, and scales with it.
   let u = length / 840
 
-  sketch s1 on xy(58 * u) { shape = polygon([[95 * u, 360 * u], [97.8 * u, 360 * u], [97.8 * u, 364 * u], [104 * u, 396 * u], [101 * u, 396 * u], [95 * u, 366 * u]]) }
-  f1 = revolve(s1, axis: y, at: 72 * u)
-  sketch s2 on xy(58 * u) { shape = polygon([[72 * u, 366 * u], [96 * u, 366 * u], [96 * u, 369 * u], [72 * u, 369 * u]]) }
-  f2 = revolve(s2, axis: y, at: 72 * u)
+  sketch s1 on xy(54 * u) { shape = polygon([[74 * u, 312 * u], [106.6 * u, 312 * u], [106.6 * u, 356 * u], [99.8 * u, 362 * u], [99.8 * u, 366 * u], [106 * u, 394 * u], [103 * u, 394 * u], [97 * u, 368 * u], [97 * u, 364 * u], [74 * u, 364 * u]]) }
+  f1 = revolve(s1, axis: y, at: 74 * u)
 
   // The ship's own origin, so that every part drops into place.
   frame ship = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

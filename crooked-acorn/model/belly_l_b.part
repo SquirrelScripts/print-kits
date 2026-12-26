@@ -10,18 +10,20 @@ part "Belly pan" {
   // Every size below is in mm for a ship 840 mm long, and scales with it.
   let u = length / 840
 
-  sketch s1 on xz(-127.5 * u) { shape = polygon([[0.3 * u, 0], [168 * u, 0], [200 * u, 20 * u], [200 * u, 27.6 * u], [0.3 * u, 27.6 * u]]) }
-  f1 = extrude(s1, 189 * u)
-  sketch s2 on xz(58.5 * u) { shape = polygon([[3 * u, 3 * u], [167 * u, 3 * u], [197 * u, 21.6 * u], [197 * u, 29 * u], [3 * u, 29 * u]]) }
-  f2 = cut(s2, depth: 183 * u)
+  sketch s1 on xz(-290 * u) { shape = polygon([[0.3 * u, 0], [166 * u, 0], [200 * u, 27.6 * u], [0.3 * u, 27.6 * u]]) }
+  f1 = extrude(s1, 210.8 * u)
+  sketch s2 on xz(-82.2 * u) { shape = polygon([[3 * u, 3 * u], [164.6 * u, 3 * u], [196.6 * u, 29 * u], [3 * u, 29 * u]]) }
+  f2 = cut(s2, depth: 204.8 * u)
 
   // Ribs.
-  sketch s3 on xy(2.6 * u) { shape = repeat(rect(148.4 * u, 2.4 * u), at: [[75.8 * u, 28.2 * u], [75.8 * u, 77.2 * u]]) + repeat(rect(2.4 * u, 185 * u), at: [[67.2 * u, 33 * u], [119.2 * u, 33 * u]]) }
+  sketch s3 on xy(2.6 * u) { shape = repeat(rect(163.4 * u, 2.4 * u), at: [[83.3 * u, 131.2 * u], [83.3 * u, 181.2 * u], [83.3 * u, 236.2 * u]]) + repeat(rect(2.4 * u, 206.8 * u), at: [[67.2 * u, 184.6 * u], [119.2 * u, 184.6 * u]]) }
   f3 = extrude(s3, 25 * u)
 
-  // Belly plates and scrapes.
-  sketch s4 on xy(-1.2 * u) { shape = rect(23.07 * u, 14.43 * u, center: [89.31 * u, 63.83 * u]) + rect(25.09 * u, 15.82 * u, center: [33.53 * u, -22.22 * u]) + rect(24.61 * u, 16.17 * u, center: [79.13 * u, 27.98 * u]) + rect(15.03 * u, 16.63 * u, center: [58.9 * u, 66.39 * u]) + rect(16.8 * u, 22.02 * u, center: [31.41 * u, 93.13 * u]) }
-  f4 = extrude(s4, 1.6 * u)
+  // Belly strakes.
+  sketch s4 on yz(48 * u) { shape = polygon([[83.2 * u, 0.4 * u], [89.2 * u, -2 * u], [280 * u, -2 * u], [286 * u, 0.4 * u]]) }
+  f4 = extrude(s4, 3 * u)
+  sketch s5 on yz(100 * u) { shape = polygon([[83.2 * u, 0.4 * u], [89.2 * u, -2 * u], [280 * u, -2 * u], [286 * u, 0.4 * u]]) }
+  f5 = extrude(s5, 3 * u)
 
   // The ship's own origin, so that every part drops into place.
   frame ship = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

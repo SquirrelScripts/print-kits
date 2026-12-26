@@ -1,0 +1,20 @@
+partdown 3
+part "Tail fin" {
+  // Swept back and leaning out. The two came off different ships.
+  material "PLA"
+  color "#2f7f7c"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  param length = 840 mm in 420..900 mm "Whole ship's length"
+  // Every size below is in mm for a ship 840 mm long, and scales with it.
+  let u = length / 840
+
+  sketch s1_a on xy(97.2 * u) { shape = polygon([[-171 * u, 196 * u], [-176 * u, 196 * u], [-176 * u, 286 * u], [-171 * u, 286 * u]]) }
+  sketch s1_b on xy(146 * u) { shape = polygon([[-192 * u, 268 * u], [-194.4 * u, 268 * u], [-194.4 * u, 318 * u], [-192 * u, 318 * u]]) }
+  f1 = loft([s1_a, s1_b])
+
+  // The ship's own origin, so that every part drops into place.
+  frame ship = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 97 * u], z: [0, 0, -1], x: [1, 0, 0])
+}

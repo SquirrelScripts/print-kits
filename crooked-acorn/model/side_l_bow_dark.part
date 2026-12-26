@@ -1,39 +1,56 @@
 partdown 3
-part "Bow fittings, charcoal" {
-  // Tug fenders made from old tires.
+part "Hull side fittings, charcoal" {
   material "PLA"
   color "#4b535b"
-  made by print(walls: 3, infill: 15)
+  made by print(walls: 3, infill: 15, multicolor: true, piece: "side l bow")
   or made by print(process: "SLS"), material "PA12"
 
   param length = 840 mm in 420..900 mm "Whole ship's length"
   // Every size below is in mm for a ship 840 mm long, and scales with it.
   let u = length / 840
 
-  sketch s1 on xy(36 * u) { shape = polygon([[144.75 * u, -366.19 * u], [146.29 * u, -367.13 * u], [156.73 * u, -350.07 * u], [155.19 * u, -349.13 * u]]) }
-  f1 = extrude(s1, 16 * u)
-  sketch s2 on xy(39 * u) { shape = polygon([[147.6 * u, -364.42 * u], [148.87 * u, -365.2 * u], [156.18 * u, -353.26 * u], [154.9 * u, -352.48 * u]]) }
-  f2 = extrude(s2, 1.8 * u)
-  sketch s3 on xy(43.55 * u) { shape = polygon([[147.6 * u, -364.42 * u], [148.87 * u, -365.2 * u], [156.18 * u, -353.26 * u], [154.9 * u, -352.48 * u]]) }
-  f3 = extrude(s3, 1.8 * u)
-  sketch s4 on xy(48.09 * u) { shape = polygon([[147.6 * u, -364.42 * u], [148.87 * u, -365.2 * u], [156.18 * u, -353.26 * u], [154.9 * u, -352.48 * u]]) }
-  f4 = extrude(s4, 1.8 * u)
-  sketch s5 on xy(63 * u) { shape = polygon([[128.95 * u, -392 * u], [130.31 * u, -392.83 * u], [140.75 * u, -375.77 * u], [139.39 * u, -374.94 * u]]) + polygon([[176.35 * u, -314.6 * u], [177.71 * u, -315.43 * u], [188.15 * u, -298.37 * u], [186.79 * u, -297.54 * u]]) }
-  f5 = extrude(s5, 20 * u)
-  sketch s6 on xy(64 * u) { shape = rect(1.6 * u, 1.6 * u, center: [92 * u, -410.2 * u]) }
-  f6 = extrude(s6, 16 * u)
-  sketch s7 on xy(66 * u) { shape = polygon([[131.62 * u, -390.11 * u], [132.9 * u, -390.9 * u], [140.21 * u, -378.96 * u], [138.93 * u, -378.17 * u]]) + polygon([[179.02 * u, -312.71 * u], [180.3 * u, -313.5 * u], [187.61 * u, -301.56 * u], [186.33 * u, -300.77 * u]]) }
-  f7 = extrude(s7, 1.8 * u)
-  sketch s8 on xy(72.36 * u) { shape = polygon([[131.62 * u, -390.11 * u], [132.9 * u, -390.9 * u], [140.21 * u, -378.96 * u], [138.93 * u, -378.17 * u]]) + polygon([[179.02 * u, -312.71 * u], [180.3 * u, -313.5 * u], [187.61 * u, -301.56 * u], [186.33 * u, -300.77 * u]]) }
-  f8 = extrude(s8, 1.8 * u)
-  sketch s9 on xy(78 * u) { shape = rect(8 * u, 7.4 * u, center: [92 * u, -407.7 * u]) }
-  f9 = extrude(s9, 3 * u)
-  sketch s10 on xy(78.73 * u) { shape = polygon([[131.62 * u, -390.11 * u], [132.9 * u, -390.9 * u], [140.21 * u, -378.96 * u], [138.93 * u, -378.17 * u]]) + polygon([[179.02 * u, -312.71 * u], [180.3 * u, -313.5 * u], [187.61 * u, -301.56 * u], [186.33 * u, -300.77 * u]]) }
-  f10 = extrude(s10, 1.8 * u)
-  sketch s11 on xz(404 * u) { shape = (circle(d: 40 * u, center: [92 * u, 46 * u]) - circle(d: 18 * u, center: [92 * u, 46 * u])) }
-  f11 = extrude(s11, 13 * u)
-  sketch s12 on xz(406.4 * u) { shape = (circle(d: 42 * u, center: [92 * u, 46 * u]) - circle(d: 38 * u, center: [92 * u, 46 * u])) }
-  f12 = extrude(s12, 8.2 * u)
+  sketch s1 on xz(117.2 * u) { shape = circle(d: 3.4 * u, center: [206.18 * u, 43.03 * u]) }
+  f1 = extrude(s1, 11.2 * u)
+  f2 = tube(along: [[135.8 * u, -243 * u, 43.01 * u], [206.18 * u, -128.4 * u, 43.03 * u]], d: 3.4 * u)
+  sketch s3_a on xz(233 * u) { shape = polygon([[140.96 * u, 82.82 * u], [143.85 * u, 77.22 * u], [144.56 * u, 77.59 * u], [141.67 * u, 83.19 * u]]) }
+  sketch s3_b on xz(215 * u) { shape = polygon([[152.01 * u, 82.82 * u], [154.91 * u, 77.22 * u], [155.62 * u, 77.59 * u], [152.72 * u, 83.19 * u]]) }
+  f3 = loft([s3_a, s3_b])
+  sketch s4_a on xz(236 * u) { shape = polygon([[138.94 * u, 36.87 * u], [134.84 * u, 29.57 * u], [135.89 * u, 28.98 * u], [139.98 * u, 36.28 * u]]) }
+  sketch s4_b on xz(212 * u) { shape = polygon([[153.66 * u, 36.87 * u], [149.55 * u, 29.57 * u], [150.59 * u, 28.98 * u], [154.71 * u, 36.28 * u]]) }
+  f4 = loft([s4_a, s4_b])
+  sketch s5_a on xz(204 * u) { shape = polygon([[158.75 * u, 82.82 * u], [161.66 * u, 77.22 * u], [162.37 * u, 77.59 * u], [159.46 * u, 83.19 * u]]) }
+  sketch s5_b on xz(192 * u) { shape = polygon([[166.12 * u, 82.82 * u], [169.03 * u, 77.22 * u], [169.74 * u, 77.59 * u], [166.83 * u, 83.19 * u]]) }
+  f5 = loft([s5_a, s5_b])
+  sketch s6_a on xz(207 * u) { shape = polygon([[156.73 * u, 36.87 * u], [152.61 * u, 29.57 * u], [153.66 * u, 28.98 * u], [157.78 * u, 36.28 * u]]) }
+  sketch s6_b on xz(189 * u) { shape = polygon([[167.78 * u, 36.87 * u], [163.64 * u, 29.57 * u], [164.69 * u, 28.98 * u], [168.82 * u, 36.28 * u]]) }
+  f6 = loft([s6_a, s6_b])
+  sketch s7_a on xz(160.4 * u) { shape = polygon([[182.29 * u, 83.37 * u], [187.04 * u, 74.27 * u], [188.64 * u, 75.1 * u], [183.88 * u, 84.2 * u]]) }
+  sketch s7_b on xz(158.8 * u) { shape = polygon([[183.27 * u, 83.37 * u], [188.03 * u, 74.27 * u], [189.62 * u, 75.1 * u], [184.86 * u, 84.2 * u]]) }
+  f7 = loft([s7_a, s7_b])
+  sketch s8_a on xz(157.4 * u) { shape = polygon([[184.13 * u, 83.37 * u], [188.89 * u, 74.27 * u], [190.48 * u, 75.1 * u], [185.72 * u, 84.2 * u]]) }
+  sketch s8_b on xz(155.8 * u) { shape = polygon([[185.11 * u, 83.37 * u], [189.87 * u, 74.27 * u], [191.47 * u, 75.1 * u], [186.7 * u, 84.2 * u]]) }
+  f8 = loft([s8_a, s8_b])
+  sketch s9_a on xz(154.4 * u) { shape = polygon([[185.97 * u, 83.37 * u], [190.73 * u, 74.27 * u], [192.33 * u, 75.1 * u], [187.56 * u, 84.2 * u]]) }
+  sketch s9_b on xz(152.8 * u) { shape = polygon([[186.95 * u, 83.37 * u], [191.71 * u, 74.27 * u], [193.31 * u, 75.1 * u], [188.54 * u, 84.2 * u]]) }
+  f9 = loft([s9_a, s9_b])
+  sketch s10_a on xz(151.4 * u) { shape = polygon([[187.81 * u, 83.37 * u], [192.57 * u, 74.27 * u], [194.17 * u, 75.1 * u], [189.4 * u, 84.2 * u]]) }
+  sketch s10_b on xz(149.8 * u) { shape = polygon([[188.79 * u, 83.37 * u], [193.56 * u, 74.27 * u], [195.15 * u, 75.1 * u], [190.38 * u, 84.2 * u]]) }
+  f10 = loft([s10_a, s10_b])
+  sketch s11_a on xz(148.4 * u) { shape = polygon([[189.65 * u, 83.37 * u], [194.42 * u, 74.27 * u], [196.01 * u, 75.1 * u], [191.24 * u, 84.2 * u]]) }
+  sketch s11_b on xz(146.8 * u) { shape = polygon([[190.63 * u, 83.37 * u], [195.4 * u, 74.27 * u], [196.99 * u, 75.1 * u], [192.22 * u, 84.2 * u]]) }
+  f11 = loft([s11_a, s11_b])
+  sketch s12_a on xz(145.4 * u) { shape = polygon([[191.49 * u, 83.37 * u], [196.26 * u, 74.27 * u], [197.85 * u, 75.1 * u], [193.08 * u, 84.2 * u]]) }
+  sketch s12_b on xz(143.8 * u) { shape = polygon([[192.47 * u, 83.37 * u], [197.24 * u, 74.27 * u], [198.84 * u, 75.1 * u], [194.06 * u, 84.2 * u]]) }
+  f12 = loft([s12_a, s12_b])
+  sketch s13_a on xz(142.4 * u) { shape = polygon([[193.33 * u, 83.37 * u], [198.1 * u, 74.27 * u], [199.7 * u, 75.1 * u], [194.92 * u, 84.2 * u]]) }
+  sketch s13_b on xz(140.8 * u) { shape = polygon([[194.31 * u, 83.37 * u], [199.09 * u, 74.27 * u], [200.68 * u, 75.1 * u], [195.9 * u, 84.2 * u]]) }
+  f13 = loft([s13_a, s13_b])
+  sketch s14_a on xz(139.4 * u) { shape = polygon([[195.17 * u, 83.37 * u], [199.95 * u, 74.27 * u], [201.54 * u, 75.1 * u], [196.76 * u, 84.2 * u]]) }
+  sketch s14_b on xz(137.8 * u) { shape = polygon([[196.15 * u, 83.37 * u], [200.93 * u, 74.27 * u], [202.52 * u, 75.1 * u], [197.75 * u, 84.2 * u]]) }
+  f14 = loft([s14_a, s14_b])
+  sketch s15_a on xz(136.4 * u) { shape = polygon([[197.01 * u, 83.37 * u], [201.79 * u, 74.27 * u], [203.38 * u, 75.1 * u], [198.6 * u, 84.2 * u]]) }
+  sketch s15_b on xz(134.8 * u) { shape = polygon([[197.99 * u, 83.37 * u], [202.77 * u, 74.27 * u], [204.36 * u, 75.1 * u], [199.59 * u, 84.2 * u]]) }
+  f15 = loft([s15_a, s15_b])
 
   // The ship's own origin, so that every part drops into place.
   frame ship = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

@@ -1,0 +1,43 @@
+partdown 3
+part "Cockpit windows" {
+  // Smoked panes that press into the canopy from inside.
+  material "PLA"
+  color "#4b535b"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  param length = 840 mm in 420..900 mm "Whole ship's length"
+  // Every size below is in mm for a ship 840 mm long, and scales with it.
+  let u = length / 840
+
+  sketch s1_a on xz(387.85 * u) { shape = polygon([[-26.67 * u, 65.18 * u], [-11.2 * u, 65.18 * u], [-11.2 * u, 67.08 * u], [-26.67 * u, 67.08 * u]]) }
+  sketch s1_b on xz(362.15 * u) { shape = polygon([[-35.79 * u, 76.38 * u], [-13.93 * u, 76.38 * u], [-13.93 * u, 78.28 * u], [-35.79 * u, 78.28 * u]]) }
+  f1 = loft([s1_a, s1_b])
+  sketch s2_a on xz(387.85 * u) { shape = polygon([[-7.9 * u, 65.18 * u], [7.9 * u, 65.18 * u], [7.9 * u, 67.08 * u], [-7.9 * u, 67.08 * u]]) }
+  sketch s2_b on xz(362.15 * u) { shape = polygon([[-10.63 * u, 76.38 * u], [10.63 * u, 76.38 * u], [10.63 * u, 78.28 * u], [-10.63 * u, 78.28 * u]]) }
+  f2 = loft([s2_a, s2_b])
+  sketch s3_a on xz(387.85 * u) { shape = polygon([[11.2 * u, 65.18 * u], [26.67 * u, 65.18 * u], [26.67 * u, 67.08 * u], [11.2 * u, 67.08 * u]]) }
+  sketch s3_b on xz(362.15 * u) { shape = polygon([[13.93 * u, 76.38 * u], [35.79 * u, 76.38 * u], [35.79 * u, 78.28 * u], [13.93 * u, 78.28 * u]]) }
+  f3 = loft([s3_a, s3_b])
+  sketch s4_a on xz(358.25 * u) { shape = polygon([[-40.78 * u, 77.94 * u], [-15.43 * u, 77.94 * u], [-15.43 * u, 79.84 * u], [-40.78 * u, 79.84 * u]]) }
+  sketch s4_b on xz(326.15 * u) { shape = polygon([[-53.26 * u, 85.98 * u], [-19.17 * u, 85.98 * u], [-19.17 * u, 87.88 * u], [-53.26 * u, 87.88 * u]]) }
+  f4 = loft([s4_a, s4_b])
+  sketch s5_a on xz(358.25 * u) { shape = polygon([[-12.13 * u, 77.94 * u], [12.13 * u, 77.94 * u], [12.13 * u, 79.84 * u], [-12.13 * u, 79.84 * u]]) }
+  sketch s5_b on xz(326.15 * u) { shape = polygon([[-15.87 * u, 85.98 * u], [15.87 * u, 85.98 * u], [15.87 * u, 87.88 * u], [-15.87 * u, 87.88 * u]]) }
+  f5 = loft([s5_a, s5_b])
+  sketch s6_a on xz(358.25 * u) { shape = polygon([[15.43 * u, 77.94 * u], [40.78 * u, 77.94 * u], [40.78 * u, 79.84 * u], [15.43 * u, 79.84 * u]]) }
+  sketch s6_b on xz(326.15 * u) { shape = polygon([[19.17 * u, 85.98 * u], [53.26 * u, 85.98 * u], [53.26 * u, 87.88 * u], [19.17 * u, 87.88 * u]]) }
+  f6 = loft([s6_a, s6_b])
+  sketch s7_a on xz(321.85 * u) { shape = polygon([[-57.85 * u, 86.88 * u], [-20.55 * u, 86.88 * u], [-20.55 * u, 88.78 * u], [-57.85 * u, 88.78 * u]]) }
+  sketch s7_b on xz(286.15 * u) { shape = polygon([[-57.85 * u, 95.05 * u], [-20.55 * u, 95.05 * u], [-20.55 * u, 96.95 * u], [-57.85 * u, 96.95 * u]]) }
+  f7 = loft([s7_a, s7_b])
+  sketch s8_a on xz(321.85 * u) { shape = polygon([[-17.25 * u, 86.88 * u], [17.25 * u, 86.88 * u], [17.25 * u, 88.78 * u], [-17.25 * u, 88.78 * u]]) }
+  sketch s8_b on xz(286.15 * u) { shape = polygon([[-17.25 * u, 95.05 * u], [17.25 * u, 95.05 * u], [17.25 * u, 96.95 * u], [-17.25 * u, 96.95 * u]]) }
+  f8 = loft([s8_a, s8_b])
+  sketch s9_a on xz(321.85 * u) { shape = polygon([[20.55 * u, 86.88 * u], [57.85 * u, 86.88 * u], [57.85 * u, 88.78 * u], [20.55 * u, 88.78 * u]]) }
+  sketch s9_b on xz(286.15 * u) { shape = polygon([[20.55 * u, 95.05 * u], [57.85 * u, 95.05 * u], [57.85 * u, 96.95 * u], [20.55 * u, 96.95 * u]]) }
+  f9 = loft([s9_a, s9_b])
+
+  // The ship's own origin, so that every part drops into place.
+  frame ship = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

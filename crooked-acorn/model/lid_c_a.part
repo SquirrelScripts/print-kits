@@ -2,7 +2,7 @@ partdown 3
 part "Roof over the forward hold" {
   // Lifts off to show the room below.
   material "PLA"
-  color "#ead9b5"
+  color "#2f7f7c"
   made by print(walls: 3, infill: 15, multicolor: true, piece: "roof forward hold")
   or made by print(process: "SLS"), material "PA12"
 
@@ -10,14 +10,24 @@ part "Roof over the forward hold" {
   // Every size below is in mm for a ship 840 mm long, and scales with it.
   let u = length / 840
 
-  sketch s1 on xy(90.4 * u) { shape = rect(131.2 * u, 188.6 * u, center: [0, -157 * u]) }
+  sketch s1 on xy(90.4 * u) { shape = rect(131.2 * u, 188.2 * u, center: [0, -163.6 * u]) }
   f1 = extrude(s1, 13.6 * u)
-  sketch s2 on xy(101.4 * u) { shape = rect(126 * u, 183.4 * u, center: [0, -157 * u]) }
+  sketch s2 on xy(101.4 * u) { shape = rect(126 * u, 183 * u, center: [0, -163.6 * u]) }
   f2 = cut(s2, depth: 12.4 * u)
 
   // Roof detail.
+  sketch s3 on xy(101.8 * u) { shape = rect(2.8 * u, 14.6 * u, center: [45 * u, -206.5 * u]) + rect(2.8 * u, 19.6 * u, center: [-53 * u, -98 * u]) + rect(2.8 * u, 11.4 * u, center: [25 * u, -80.1 * u]) }
+  f3 = extrude(s3, 2.7 * u)
+  sketch s4 on xy(103.8 * u) { shape = rect(15.6 * u, 14.6 * u, center: [-35 * u, -245.5 * u], corner: 1.4 * u) + rect(35.6 * u, 14.6 * u, center: [31 * u, -245.5 * u], corner: 1.4 * u) + repeat(rect(35.6 * u, 19.6 * u, corner: 1.4 * u), at: [[-43 * u, -226 * u], [-43 * u, -170 * u]]) + rect(27.6 * u, 19.6 * u, center: [-9 * u, -226 * u], corner: 1 * u) + repeat(rect(15.6 * u, 19.6 * u, corner: 1.4 * u), at: [[53 * u, -226 * u], [51 * u, -170 * u]]) + rect(21.6 * u, 19.6 * u, center: [30 * u, -170 * u], corner: 1 * u) + rect(27.6 * u, 11.4 * u, center: [-9 * u, -80.1 * u], corner: 1.4 * u) }
+  f4 = extrude(s4, 1 * u)
+  sketch s5 on xy(104.6 * u) { shape = rect(22.8 * u, 14.8 * u, center: [-9 * u, -226 * u], corner: 0.8 * u) + rect(16.8 * u, 14.8 * u, center: [30 * u, -170 * u], corner: 0.8 * u) }
+  f5 = extrude(s5, 0.9 * u)
+  sketch s6 on xy(106 * u) { shape = rect(35.6 * u, 19.6 * u, center: [25 * u, -226 * u]) + repeat(rect(35.6 * u, 14.6 * u), at: [[-43 * u, -206.5 * u], [29 * u, -189.5 * u]]) + rect(27.6 * u, 14.6 * u, center: [45 * u, -206.5 * u]) + repeat(rect(27.6 * u, 25.6 * u), at: [[-23 * u, -145 * u], [37 * u, -145 * u]]) + rect(21.6 * u, 19.6 * u, center: [16 * u, -120 * u]) + rect(15.6 * u, 19.6 * u, center: [-53 * u, -98 * u]) + rect(9.6 * u, 19.6 * u, center: [56 * u, -98 * u]) + rect(35.6 * u, 11.4 * u, center: [25 * u, -80.1 * u]) }
+  f6 = cut(s6, depth: 3.8 * u)
 
-  // Ceiling lamps and beams, seen when the lid is turned over.
+  // Ceiling beams.
+  sketch s7 on xy(97.5 * u) { shape = repeat(rect(128 * u, 3 * u), at: [[0, -244.5 * u], [0, -164.1 * u], [0, -83.7 * u]]) }
+  f7 = extrude(s7, 4.5 * u)
 
   // The ship's own origin, so that every part drops into place.
   frame ship = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

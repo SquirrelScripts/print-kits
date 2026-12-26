@@ -1,0 +1,17 @@
+partdown 3
+part "Headlights" {
+  material "PLA"
+  color "#ead9b5"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  param length = 840 mm in 420..900 mm "Whole ship's length"
+  // Every size below is in mm for a ship 840 mm long, and scales with it.
+  let u = length / 840
+
+  sketch s1 on xz(429.9 * u) { shape = repeat(circle(d: 8 * u), at: [[-10 * u, 43 * u], [10 * u, 43 * u]]) }
+  f1 = extrude(s1, 3.5 * u)
+
+  // The ship's own origin, so that every part drops into place.
+  frame ship = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

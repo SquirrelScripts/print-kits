@@ -9,8 +9,8 @@ part "Landing feet" {
   // Every size below is in mm for a ship 840 mm long, and scales with it.
   let u = length / 840
 
-  sketch s1 on xy(-22 * u) { shape = repeat(rect(48 * u, 60 * u, corner: 8 * u), at: [[-138 * u, -218 * u], [-138 * u, 28 * u], [-138 * u, 226 * u], [138 * u, -218 * u], [138 * u, 28 * u], [138 * u, 226 * u]]) }
-  f1 = extrude(s1, 6 * u)
+  sketch s1 on xy(-20 * u) { shape = repeat(rect(36 * u, 56 * u, corner: 8 * u), at: [[-86 * u, -206 * u], [86 * u, -206 * u], [-132 * u, 28 * u], [132 * u, 28 * u], [-132 * u, 236 * u], [132 * u, 236 * u]]) }
+  f1 = extrude(s1, 5 * u)
 
   // The ship's own origin, so that every part drops into place.
   frame ship = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

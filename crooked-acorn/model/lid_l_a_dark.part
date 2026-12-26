@@ -1,5 +1,5 @@
 partdown 3
-part "Roof gear over the galley, charcoal" {
+part "Roof detail over the galley, charcoal" {
   material "PLA"
   color "#4b535b"
   made by print(walls: 3, infill: 15, multicolor: true, piece: "roof galley")
@@ -9,16 +9,18 @@ part "Roof gear over the galley, charcoal" {
   // Every size below is in mm for a ship 840 mm long, and scales with it.
   let u = length / 840
 
-  sketch s1 on xy(105 * u) { shape = repeat(rect(70 * u, 2 * u), at: [[134 * u, -217.4 * u], [134 * u, -198 * u], [134 * u, -179 * u], [134 * u, -158.6 * u]]) + repeat(rect(2 * u, 60.8 * u), at: [[100 * u, -188 * u], [117 * u, -188 * u], [134 * u, -188 * u], [151 * u, -188 * u], [168 * u, -188 * u]]) }
-  f1 = extrude(s1, 4.4 * u)
-  sketch s2 on xy(110.6 * u) { shape = rect(28.8 * u, 2 * u, center: [130 * u, -115 * u]) + rect(20.8 * u, 2 * u, center: [108 * u, -87 * u]) }
-  f2 = extrude(s2, 1 * u)
-  sketch s3 on xz(63 * u) { shape = circle(d: 4.4 * u, center: [70 * u, 106 * u]) + circle(d: 3 * u, center: [79.6 * u, 105.3 * u]) }
-  f3 = extrude(s3, 188 * u)
-  sketch s4 on yz(150.2 * u) { shape = repeat(circle(d: 3.6 * u), at: [[-117 * u, 106 * u], [-112.6 * u, 106 * u], [-108.2 * u, 106 * u], [-103.8 * u, 106 * u], [-99.4 * u, 106 * u]]) }
-  f4 = extrude(s4, 34.6 * u)
-  sketch s5 on yz(162.2 * u) { shape = repeat(circle(d: 3.6 * u), at: [[-89 * u, 106 * u], [-84.6 * u, 106 * u], [-80.2 * u, 106 * u], [-75.8 * u, 106 * u]]) }
-  f5 = extrude(s5, 15.6 * u)
+  sketch s1 on xy(102 * u) { shape = repeat(rect(63.2 * u, 2 * u), at: [[115 * u, -83 * u], [115 * u, -66 * u], [115 * u, -49 * u], [115 * u, -32 * u], [115 * u, -15 * u]]) + repeat(rect(2 * u, 71.2 * u), at: [[85 * u, -49 * u], [105 * u, -49 * u], [125 * u, -49 * u], [145 * u, -49 * u]]) }
+  f1 = extrude(s1, 2.6 * u)
+  sketch s2 on xy(102.3 * u) { shape = repeat(rect(10.8 * u, 1.6 * u), at: [[139 * u, 37.8 * u], [139 * u, 40.6 * u], [139 * u, 43.4 * u], [139 * u, 46.2 * u], [139 * u, 49 * u], [139 * u, 51.8 * u], [139 * u, 54.6 * u], [139 * u, 57.4 * u]]) + repeat(rect(34.8 * u, 1.6 * u), at: [[127 * u, 65.8 * u], [127 * u, 68.6 * u]]) }
+  f2 = extrude(s2, 1.6 * u)
+  sketch s3 on xy(103.8 * u) { shape = rect(17.6 * u, 25.6 * u, center: [136 * u, 21.2 * u], corner: 1 * u) }
+  f3 = extrude(s3, 0.9 * u)
+  sketch s4 on xz(-78.3 * u) { shape = circle(d: 3.4 * u, center: [72.4 * u, 102.2 * u]) + circle(d: 2.4 * u, center: [79 * u, 101.7 * u]) }
+  f4 = extrude(s4, 187.6 * u)
+  sketch s5 on xz(72.8 * u) { shape = polygon([[164.63 * u, 100.41 * u], [189.13 * u, 94.91 * u], [189.38 * u, 95.98 * u], [164.88 * u, 101.48 * u]]) }
+  f5 = extrude(s5, 20 * u)
+  sketch s6 on xz(33.9 * u) { shape = polygon([[164.63 * u, 100.41 * u], [189.13 * u, 94.91 * u], [189.38 * u, 95.98 * u], [164.88 * u, 101.48 * u]]) }
+  f6 = extrude(s6, 20 * u)
 
   // The ship's own origin, so that every part drops into place.
   frame ship = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

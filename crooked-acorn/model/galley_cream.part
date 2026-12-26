@@ -10,41 +10,41 @@ part "Galley fittings, cream" {
   // Every size below is in mm for a ship 840 mm long, and scales with it.
   let u = length / 840
 
-  sketch s1 on xy(51.2 * u) { shape = rect(24.9 * u, 108 * u, center: [179.95 * u, -192 * u]) }
+  sketch s1 on xy(51.2 * u) { shape = rect(24.9 * u, 108 * u, center: [179.95 * u, -51 * u]) }
   f1 = extrude(s1, 2 * u)
 
   // Sink.
-  sketch s2 on xy(54.2 * u) { shape = rect(16 * u, 20 * u, center: [180 * u, -227 * u], corner: 1.5 * u) }
+  sketch s2 on xy(54.2 * u) { shape = rect(16 * u, 20 * u, center: [180 * u, -86 * u], corner: 1.5 * u) }
   f2 = cut(s2, depth: 11 * u)
-  sketch s3 on xy(31.2 * u) { shape = rect(22.8 * u, 26 * u, center: [177.4 * u, -122 * u], corner: 1.5 * u) }
+  sketch s3 on xy(31.2 * u) { shape = rect(22.8 * u, 26 * u, center: [177.4 * u, 19 * u], corner: 1.5 * u) }
   f3 = extrude(s3, 52 * u)
-  sketch s4 on xy(33.6 * u) { shape = repeat(rect(7 * u, 6 * u), at: [[129.5 * u, -88 * u], [129.5 * u, -80 * u], [129.5 * u, -73 * u]]) }
+  sketch s4 on xy(33.6 * u) { shape = repeat(rect(7 * u, 6 * u), at: [[129.5 * u, 53 * u], [129.5 * u, 61 * u], [129.5 * u, 68 * u]]) }
   f4 = extrude(s4, 8 * u)
-  sketch s5 on xy(33.6 * u) { shape = circle(d: 4.6 * u, center: [160 * u, -88 * u]) }
+  sketch s5 on xy(33.6 * u) { shape = circle(d: 4.6 * u, center: [160 * u, 53 * u]) }
   f5 = extrude(s5, 10 * u)
-  sketch s6 on xy(33.6 * u) { shape = circle(d: 4.6 * u, center: [160 * u, -80 * u]) }
+  sketch s6 on xy(33.6 * u) { shape = circle(d: 4.6 * u, center: [160 * u, 61 * u]) }
   f6 = extrude(s6, 9 * u)
-  sketch s7 on xy(33.6 * u) { shape = circle(d: 4.6 * u, center: [160 * u, -73 * u]) }
+  sketch s7 on xy(33.6 * u) { shape = circle(d: 4.6 * u, center: [160 * u, 68 * u]) }
   f7 = extrude(s7, 7 * u)
-  sketch s8 on xy(40.2 * u) { shape = rect(23.2 * u, 31.2 * u, center: [86 * u, -206 * u], corner: 1 * u) }
+  sketch s8 on xy(40.2 * u) { shape = rect(23.2 * u, 31.2 * u, center: [86 * u, -65 * u], corner: 1 * u) }
   f8 = extrude(s8, 1 * u)
-  sketch s9 on xy(46.6 * u) { shape = repeat(rect(7 * u, 6 * u), at: [[114.5 * u, -88 * u], [114.5 * u, -80 * u], [114.5 * u, -73 * u], [161.5 * u, -88 * u], [161.5 * u, -80 * u], [161.5 * u, -73 * u]]) }
+  sketch s9 on xy(46.6 * u) { shape = repeat(rect(7 * u, 6 * u), at: [[114.5 * u, 53 * u], [114.5 * u, 61 * u], [114.5 * u, 68 * u], [161.5 * u, 53 * u], [161.5 * u, 61 * u], [161.5 * u, 68 * u]]) }
   f9 = extrude(s9, 8 * u)
-  sketch s10 on xy(46.6 * u) { shape = repeat(circle(d: 3.6 * u), at: [[135.5 * u, -88 * u], [135.5 * u, -80 * u], [135.5 * u, -73 * u]]) }
+  sketch s10 on xy(46.6 * u) { shape = repeat(circle(d: 3.6 * u), at: [[135.5 * u, 53 * u], [135.5 * u, 61 * u], [135.5 * u, 68 * u]]) }
   f10 = extrude(s10, 9 * u)
-  sketch s11 on xy(49.6 * u) { shape = repeat(circle(d: 9 * u), at: [[128 * u, -221 * u], [138 * u, -205 * u], [128 * u, -185 * u], [138 * u, -167 * u]]) }
+  sketch s11 on xy(49.6 * u) { shape = repeat(circle(d: 9 * u), at: [[128 * u, -80 * u], [138 * u, -64 * u], [128 * u, -44 * u], [138 * u, -26 * u]]) }
   f11 = extrude(s11, 1 * u)
-  sketch s12 on xy(50.6 * u) { shape = repeat((circle(d: 9 * u) - circle(d: 7 * u)), at: [[128 * u, -221 * u], [138 * u, -205 * u], [128 * u, -185 * u], [138 * u, -167 * u]]) }
+  sketch s12 on xy(50.6 * u) { shape = repeat((circle(d: 9 * u) - circle(d: 7 * u)), at: [[128 * u, -80 * u], [138 * u, -64 * u], [128 * u, -44 * u], [138 * u, -26 * u]]) }
   f12 = extrude(s12, 0.6 * u)
-  sketch s13 on xy(53.2 * u) { shape = rect(16 * u, 20 * u, center: [180 * u, -201 * u], corner: 1 * u) }
+  sketch s13 on xy(53.2 * u) { shape = rect(16 * u, 20 * u, center: [180 * u, -60 * u], corner: 1 * u) }
   f13 = extrude(s13, 1.4 * u)
-  sketch s14 on xy(53.8 * u) { shape = rect(1.4 * u, 20.8 * u, center: [165.3 * u, -122 * u]) }
+  sketch s14 on xy(53.8 * u) { shape = rect(1.4 * u, 20.8 * u, center: [165.3 * u, 19 * u]) }
   f14 = extrude(s14, 26.8 * u)
-  sketch s15 on xy(60.6 * u) { shape = repeat(circle(d: 4.6 * u), at: [[133 * u, -88 * u], [133 * u, -73 * u]]) + circle(d: 3.6 * u, center: [154.5 * u, -73 * u]) }
+  sketch s15 on xy(60.6 * u) { shape = repeat(circle(d: 4.6 * u), at: [[133 * u, 53 * u], [133 * u, 68 * u]]) + circle(d: 3.6 * u, center: [154.5 * u, 68 * u]) }
   f15 = extrude(s15, 10 * u)
-  sketch s16 on xy(60.6 * u) { shape = circle(d: 4.6 * u, center: [133 * u, -80 * u]) + circle(d: 3.6 * u, center: [154.5 * u, -80 * u]) }
+  sketch s16 on xy(60.6 * u) { shape = circle(d: 4.6 * u, center: [133 * u, 61 * u]) + circle(d: 3.6 * u, center: [154.5 * u, 61 * u]) }
   f16 = extrude(s16, 7 * u)
-  sketch s17 on xz(195 * u) { shape = polygon([[133 * u, 49.6 * u], [136.5 * u, 49.6 * u], [139.5 * u, 53.2 * u], [138.6 * u, 53.2 * u], [136 * u, 50.8 * u], [133 * u, 50.8 * u]]) }
+  sketch s17 on xz(54 * u) { shape = polygon([[133 * u, 49.6 * u], [136.5 * u, 49.6 * u], [139.5 * u, 53.2 * u], [138.6 * u, 53.2 * u], [136 * u, 50.8 * u], [133 * u, 50.8 * u]]) }
   f17 = revolve(s17, axis: y, at: 133 * u)
 
   // The ship's own origin, so that every part drops into place.

@@ -10,11 +10,11 @@ part "Greenhouse floor" {
   // Every size below is in mm for a ship 840 mm long, and scales with it.
   let u = length / 840
 
-  sketch s1 on xy(30 * u) { shape = polygon([[-69.8 * u, 53.8 * u], [-192.2 * u, 53.8 * u], [-192.2 * u, 124.2 * u], [-69.8 * u, 124.2 * u]]) }
+  sketch s1 on xy(30 * u) { shape = polygon([[-69.8 * u, 194.8 * u], [-192.2 * u, 194.8 * u], [-192.2 * u, 265.2 * u], [-69.8 * u, 265.2 * u]]) }
   f1 = extrude(s1, 1.2 * u)
 
   // Slats.
-  sketch s2 on xy(31.2 * u) { shape = repeat(rect(116 * u, 1.6 * u), at: [[-131 * u, 57.8 * u], [-131 * u, 63.8 * u], [-131 * u, 69.8 * u], [-131 * u, 75.8 * u], [-131 * u, 81.8 * u], [-131 * u, 87.8 * u], [-131 * u, 93.8 * u], [-131 * u, 99.8 * u], [-131 * u, 105.8 * u], [-131 * u, 111.8 * u], [-131 * u, 117.8 * u]]) }
+  sketch s2 on xy(31.2 * u) { shape = repeat(rect(116 * u, 1.6 * u), at: [[-131 * u, 198.8 * u], [-131 * u, 204.8 * u], [-131 * u, 210.8 * u], [-131 * u, 216.8 * u], [-131 * u, 222.8 * u], [-131 * u, 228.8 * u], [-131 * u, 234.8 * u], [-131 * u, 240.8 * u], [-131 * u, 246.8 * u], [-131 * u, 252.8 * u], [-131 * u, 258.8 * u]]) }
   f2 = cut(s2, depth: 0.7 * u)
 
   // The ship's own origin, so that every part drops into place.

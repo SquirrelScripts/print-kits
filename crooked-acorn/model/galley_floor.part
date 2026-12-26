@@ -10,11 +10,11 @@ part "Galley floor" {
   // Every size below is in mm for a ship 840 mm long, and scales with it.
   let u = length / 840
 
-  sketch s1 on xy(30 * u) { shape = polygon([[69.7 * u, -248.3 * u], [192.3 * u, -248.3 * u], [192.3 * u, -65.7 * u], [69.7 * u, -65.7 * u]]) }
+  sketch s1 on xy(30 * u) { shape = polygon([[69.7 * u, -107.3 * u], [192.3 * u, -107.3 * u], [192.3 * u, 75.3 * u], [69.7 * u, 75.3 * u]]) }
   f1 = extrude(s1, 1.2 * u)
 
   // Tread pattern.
-  sketch s2 on xy(31.2 * u) { shape = repeat(rect(116 * u, 1 * u), at: [[131 * u, -245 * u], [131 * u, -232 * u], [131 * u, -219 * u], [131 * u, -206 * u], [131 * u, -193 * u], [131 * u, -180 * u], [131 * u, -167 * u], [131 * u, -154 * u], [131 * u, -141 * u], [131 * u, -128 * u], [131 * u, -115 * u], [131 * u, -102 * u], [131 * u, -89 * u], [131 * u, -76 * u]]) + repeat(rect(1 * u, 176 * u), at: [[73 * u, -157 * u], [86 * u, -157 * u], [99 * u, -157 * u], [112 * u, -157 * u], [125 * u, -157 * u], [138 * u, -157 * u], [151 * u, -157 * u], [164 * u, -157 * u], [177 * u, -157 * u]]) }
+  sketch s2 on xy(31.2 * u) { shape = repeat(rect(116 * u, 1 * u), at: [[131 * u, -104 * u], [131 * u, -91 * u], [131 * u, -78 * u], [131 * u, -65 * u], [131 * u, -52 * u], [131 * u, -39 * u], [131 * u, -26 * u], [131 * u, -13 * u], [131 * u, 0], [131 * u, 13 * u], [131 * u, 26 * u], [131 * u, 39 * u], [131 * u, 52 * u], [131 * u, 65 * u]]) + repeat(rect(1 * u, 176 * u), at: [[73 * u, -16 * u], [86 * u, -16 * u], [99 * u, -16 * u], [112 * u, -16 * u], [125 * u, -16 * u], [138 * u, -16 * u], [151 * u, -16 * u], [164 * u, -16 * u], [177 * u, -16 * u]]) }
   f2 = cut(s2, depth: 0.6 * u)
 
   // The ship's own origin, so that every part drops into place.

@@ -10,13 +10,13 @@ part "Suit room fittings, teal" {
   // Every size below is in mm for a ship 840 mm long, and scales with it.
   let u = length / 840
 
-  sketch s1 on xy(31.2 * u) { shape = repeat(circle(d: 9 * u), at: [[79 * u, -385 * u], [79 * u, -359 * u]]) }
+  sketch s1 on xy(31.2 * u) { shape = repeat(circle(d: 9 * u), at: [[79 * u, -244 * u], [79 * u, -218 * u]]) }
   f1 = extrude(s1, 26 * u)
-  sketch s2 on xy(35.2 * u) { shape = repeat(rect(4 * u, 6.4 * u, corner: 1.4 * u), at: [[174.8 * u, -265.2 * u], [180.8 * u, -265.2 * u]]) }
+  sketch s2 on xy(35.2 * u) { shape = repeat(rect(4 * u, 6.4 * u, corner: 1.4 * u), at: [[174.8 * u, -124.2 * u], [180.8 * u, -124.2 * u]]) }
   f2 = extrude(s2, 16 * u)
-  sketch s3 on xy(48.2 * u) { shape = repeat(rect(3 * u, 6 * u, corner: 1.2 * u), at: [[171.3 * u, -265 * u], [184.3 * u, -265 * u]]) }
+  sketch s3 on xy(48.2 * u) { shape = repeat(rect(3 * u, 6 * u, corner: 1.2 * u), at: [[171.3 * u, -124 * u], [184.3 * u, -124 * u]]) }
   f3 = extrude(s3, 17 * u)
-  sketch s4 on xy(51.2 * u) { shape = rect(10 * u, 8 * u, center: [177.8 * u, -265 * u], corner: 2 * u) }
+  sketch s4 on xy(51.2 * u) { shape = rect(10 * u, 8 * u, center: [177.8 * u, -124 * u], corner: 2 * u) }
   f4 = extrude(s4, 16 * u)
 
   // The ship's own origin, so that every part drops into place.

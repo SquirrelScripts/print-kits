@@ -1,0 +1,21 @@
+partdown 3
+part "Nose cheek fittings, copper" {
+  material "PLA"
+  color "#cf7427"
+  made by print(walls: 3, infill: 15, multicolor: true, piece: "cheek r")
+  or made by print(process: "SLS"), material "PA12"
+
+  param length = 840 mm in 420..900 mm "Whole ship's length"
+  // Every size below is in mm for a ship 840 mm long, and scales with it.
+  let u = length / 840
+
+  sketch s1_a on xz(329.6 * u) { shape = polygon([[-85.44 * u, 62.07 * u], [-87.99 * u, 57.42 * u], [-89.57 * u, 58.29 * u], [-87.01 * u, 62.93 * u]]) }
+  sketch s1_b on xz(268.4 * u) { shape = polygon([[-122.65 * u, 69.74 * u], [-125.64 * u, 63.98 * u], [-127.24 * u, 64.81 * u], [-124.25 * u, 70.57 * u]]) }
+  f1 = loft([s1_a, s1_b])
+  sketch s2_a on xz(284 * u) { shape = polygon([[-84.03 * u, 95.82 * u], [-99.25 * u, 89.8 * u], [-99.65 * u, 90.82 * u], [-84.44 * u, 96.84 * u]]) }
+  sketch s2_b on xz(268 * u) { shape = polygon([[-91.5 * u, 99.33 * u], [-108.12 * u, 92.95 * u], [-108.51 * u, 93.98 * u], [-91.9 * u, 100.35 * u]]) }
+  f2 = loft([s2_a, s2_b])
+
+  // The ship's own origin, so that every part drops into place.
+  frame ship = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

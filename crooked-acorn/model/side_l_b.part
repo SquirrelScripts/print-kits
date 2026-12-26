@@ -1,6 +1,6 @@
 partdown 3
 part "Hull side" {
-  // Outer hull plate.
+  // Outer skin. Two facets that meet at a sharp edge.
   material "PLA"
   color "#2f7f7c"
   made by print(walls: 3, infill: 15, multicolor: true, piece: "side l b")
@@ -10,34 +10,42 @@ part "Hull side" {
   // Every size below is in mm for a ship 840 mm long, and scales with it.
   let u = length / 840
 
-  sketch s1 on xy(28 * u) { shape = rect(4.2 * u, 189 * u, center: [197.9 * u, 33 * u]) }
-  f1 = extrude(s1, 62 * u)
+  sketch s1 on xz(-290 * u) { shape = polygon([[195.6 * u, 28 * u], [200 * u, 28 * u], [217.4 * u, 58 * u], [200.58 * u, 90 * u], [195.6 * u, 90 * u]]) }
+  f1 = extrude(s1, 210.8 * u)
 
-  // Ribs, rails and portholes.
-  sketch s2 on xy(29 * u) { shape = rect(2.4 * u, 189 * u, center: [200.8 * u, 33 * u]) }
-  f2 = extrude(s2, 3.4 * u)
-  sketch s3 on xy(32 * u) { shape = repeat(rect(3.4 * u, 3 * u), at: [[201.3 * u, -54 * u], [201.3 * u, -10.5 * u], [201.3 * u, 33 * u], [201.3 * u, 76.5 * u], [201.3 * u, 120 * u]]) }
-  f3 = extrude(s3, 55 * u)
-  sketch s4 on xy(70.6 * u) { shape = repeat(rect(4.2 * u, 4 * u), at: [[204.7 * u, -45.5 * u], [204.7 * u, 5.5 * u], [204.7 * u, 56.5 * u], [204.7 * u, 107.5 * u]]) }
-  f4 = extrude(s4, 15 * u)
-  sketch s5 on xy(86.4 * u) { shape = rect(2.8 * u, 189 * u, center: [201 * u, 33 * u]) }
-  f5 = extrude(s5, 3.6 * u)
-  sketch s6 on yz(199 * u) { shape = circle(d: 27 * u, center: [-41 * u, 58 * u]) }
-  f6 = extrude(s6, 4.4 * u)
-  sketch s7 on yz(206 * u) { shape = circle(d: 18 * u, center: [-41 * u, 58 * u]) }
-  f7 = cut(s7, depth: 12 * u)
-  sketch s8 on yz(203 * u) { shape = repeat(circle(d: 2 * u), at: [[-29.7 * u, 58 * u], [-33.01 * u, 65.99 * u], [-40.99 * u, 69.3 * u], [-48.98 * u, 66 * u], [-52.3 * u, 58.02 * u], [-49.01 * u, 50.03 * u], [-41.03 * u, 46.7 * u], [-33.03 * u, 49.99 * u]]) }
-  f8 = extrude(s8, 1.4 * u)
-  sketch s9 on yz(199 * u) { shape = circle(d: 27 * u, center: [109 * u, 58 * u]) }
-  f9 = extrude(s9, 4.4 * u)
-  sketch s10 on yz(206 * u) { shape = circle(d: 18 * u, center: [109 * u, 58 * u]) }
-  f10 = cut(s10, depth: 12 * u)
-  sketch s11 on xy(34 * u) { shape = rect(5.4 * u, 16 * u, center: [202.3 * u, -18.5 * u], corner: 1 * u) }
-  f11 = extrude(s11, 12 * u)
-  sketch s12 on xy(34 * u) { shape = rect(3.4 * u, 26 * u, center: [201.3 * u, 61.5 * u], corner: 1 * u) }
-  f12 = extrude(s12, 13 * u)
-  sketch s13 on yz(203 * u) { shape = repeat(circle(d: 2 * u), at: [[120.3 * u, 58 * u], [116.99 * u, 65.99 * u], [109.01 * u, 69.3 * u], [101.02 * u, 66 * u], [97.7 * u, 58.02 * u], [100.99 * u, 50.03 * u], [108.97 * u, 46.7 * u], [116.97 * u, 49.99 * u]]) }
-  f13 = extrude(s13, 1.4 * u)
+  // Pipe groove, panel lines and ports.
+  sketch s2 on xz(-84.2 * u) { shape = polygon([[209.23 * u, 52.18 * u], [202.97 * u, 41.24 * u], [207.48 * u, 38.66 * u], [213.74 * u, 49.6 * u]]) + polygon([[208.62 * u, 71.26 * u], [211.94 * u, 64.96 * u], [214.24 * u, 66.17 * u], [210.93 * u, 72.47 * u]]) }
+  f2 = cut(s2, depth: 200.8 * u)
+  sketch s3 on xz(-144.6 * u) { shape = polygon([[202.53 * u, 84.13 * u], [215.78 * u, 58.93 * u], [217.55 * u, 59.87 * u], [204.3 * u, 85.07 * u]]) + polygon([[215.84 * u, 57.28 * u], [199.48 * u, 28.7 * u], [201.22 * u, 27.71 * u], [217.57 * u, 56.29 * u]]) }
+  f3 = cut(s3, depth: 1.4 * u)
+  sketch s4 on xz(-218.6 * u) { shape = polygon([[202.53 * u, 84.13 * u], [215.78 * u, 58.93 * u], [217.55 * u, 59.87 * u], [204.3 * u, 85.07 * u]]) + polygon([[215.84 * u, 57.28 * u], [199.48 * u, 28.7 * u], [201.22 * u, 27.71 * u], [217.57 * u, 56.29 * u]]) }
+  f4 = cut(s4, depth: 1.4 * u)
+  sketch s5 on xz(-110.2 * u) { shape = polygon([[204.96 * u, 36.87 * u], [200.78 * u, 29.57 * u], [201.83 * u, 28.98 * u], [206 * u, 36.27 * u]]) }
+  f5 = extrude(s5, 18 * u)
+  sketch s6 on xz(-97.2 * u) { shape = polygon([[209.49 * u, 52.84 * u], [202.53 * u, 40.68 * u], [206.7 * u, 38.3 * u], [213.66 * u, 50.46 * u]]) }
+  f6 = extrude(s6, 3 * u)
+  sketch s7 on xz(-145.2 * u) { shape = polygon([[202.78 * u, 85.16 * u], [208.67 * u, 73.96 * u], [209.73 * u, 74.52 * u], [203.84 * u, 85.72 * u]]) }
+  f7 = extrude(s7, 30 * u)
+  sketch s8 on xz(-130.2 * u) { shape = polygon([[209.49 * u, 52.84 * u], [202.53 * u, 40.68 * u], [206.7 * u, 38.3 * u], [213.66 * u, 50.46 * u]]) }
+  f8 = extrude(s8, 3 * u)
+  sketch s9 on xz(-163.2 * u) { shape = polygon([[209.49 * u, 52.84 * u], [202.53 * u, 40.68 * u], [206.7 * u, 38.3 * u], [213.66 * u, 50.46 * u]]) }
+  f9 = extrude(s9, 3 * u)
+  sketch s10 on xz(-196.2 * u) { shape = polygon([[209.49 * u, 52.84 * u], [202.53 * u, 40.68 * u], [206.7 * u, 38.3 * u], [213.66 * u, 50.46 * u]]) }
+  f10 = extrude(s10, 3 * u)
+  sketch s11 on xz(-232.2 * u) { shape = polygon([[204.96 * u, 36.87 * u], [200.78 * u, 29.57 * u], [201.83 * u, 28.98 * u], [206 * u, 36.27 * u]]) }
+  f11 = extrude(s11, 30 * u)
+  sketch s12 on xz(-229.2 * u) { shape = polygon([[209.49 * u, 52.84 * u], [202.53 * u, 40.68 * u], [206.7 * u, 38.3 * u], [213.66 * u, 50.46 * u]]) }
+  f12 = extrude(s12, 3 * u)
+  sketch s13 on xz(-262.2 * u) { shape = polygon([[209.49 * u, 52.84 * u], [202.53 * u, 40.68 * u], [206.7 * u, 38.3 * u], [213.66 * u, 50.46 * u]]) }
+  f13 = extrude(s13, 3 * u)
+  sketch s14 on yz(226 * u) { shape = repeat(circle(d: 17 * u), at: [[100 * u, 66 * u], [250 * u, 66 * u]]) }
+  f14 = cut(s14, depth: 36 * u)
+  sketch s15 on xz(-150.2 * u) { shape = polygon([[201.82 * u, 83.76 * u], [206.97 * u, 73.96 * u], [209.45 * u, 75.27 * u], [204.3 * u, 85.07 * u]]) }
+  f15 = cut(s15, depth: 24 * u)
+  sketch s16 on xz(-179.2 * u) { shape = polygon([[201.82 * u, 83.76 * u], [206.97 * u, 73.96 * u], [209.45 * u, 75.27 * u], [204.3 * u, 85.07 * u]]) }
+  f16 = cut(s16, depth: 18 * u)
+  sketch s17 on xz(-202.2 * u) { shape = polygon([[201.82 * u, 83.76 * u], [206.97 * u, 73.96 * u], [209.45 * u, 75.27 * u], [204.3 * u, 85.07 * u]]) }
+  f17 = cut(s17, depth: 30 * u)
 
   // The ship's own origin, so that every part drops into place.
   frame ship = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

@@ -10,12 +10,12 @@ part "Landing legs" {
   // Every size below is in mm for a ship 840 mm long, and scales with it.
   let u = length / 840
 
-  sketch s1 on xy(-16 * u) { shape = repeat(circle(d: 20 * u), at: [[-138 * u, -218 * u], [-138 * u, 28 * u], [-138 * u, 226 * u], [138 * u, -218 * u], [138 * u, 28 * u], [138 * u, 226 * u]]) }
-  f1 = extrude(s1, 9 * u)
-  sketch s2 on xy(-15 * u) { shape = repeat(circle(d: 6 * u), at: [[-148 * u, -232 * u], [-128 * u, -204 * u], [-148 * u, 14 * u], [-128 * u, 42 * u], [-148 * u, 212 * u], [-128 * u, 240 * u], [128 * u, -232 * u], [148 * u, -204 * u], [128 * u, 14 * u], [148 * u, 42 * u], [128 * u, 212 * u], [148 * u, 240 * u]]) }
-  f2 = extrude(s2, 8 * u)
-  sketch s3 on xy(-7 * u) { shape = repeat(rect(34 * u, 44 * u, corner: 3 * u), at: [[-138 * u, -218 * u], [-138 * u, 28 * u], [-138 * u, 226 * u], [138 * u, -218 * u], [138 * u, 28 * u], [138 * u, 226 * u]]) }
-  f3 = extrude(s3, 7 * u)
+  sketch s1 on xy(-15 * u) { shape = repeat(circle(d: 18 * u), at: [[-86 * u, -206 * u], [86 * u, -206 * u], [-132 * u, 28 * u], [132 * u, 28 * u], [-132 * u, 236 * u], [132 * u, 236 * u]]) }
+  f1 = extrude(s1, 10 * u)
+  sketch s2 on xy(-14 * u) { shape = repeat(circle(d: 6 * u), at: [[-94 * u, -219 * u], [-78 * u, -193 * u], [78 * u, -219 * u], [94 * u, -193 * u], [-140 * u, 15 * u], [-124 * u, 41 * u], [124 * u, 15 * u], [140 * u, 41 * u], [-140 * u, 223 * u], [-124 * u, 249 * u], [124 * u, 223 * u], [140 * u, 249 * u]]) }
+  f2 = extrude(s2, 9 * u)
+  sketch s3 on xy(-5 * u) { shape = repeat(rect(26 * u, 40 * u, corner: 3 * u), at: [[-86 * u, -206 * u], [86 * u, -206 * u], [-132 * u, 28 * u], [132 * u, 28 * u], [-132 * u, 236 * u], [132 * u, 236 * u]]) }
+  f3 = extrude(s3, 5 * u)
 
   // The ship's own origin, so that every part drops into place.
   frame ship = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

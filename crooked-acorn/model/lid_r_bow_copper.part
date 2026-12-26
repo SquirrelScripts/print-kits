@@ -1,5 +1,5 @@
 partdown 3
-part "Roof gear over the radio room, copper" {
+part "Roof detail over the radio room, copper" {
   material "PLA"
   color "#cf7427"
   made by print(walls: 3, infill: 15, multicolor: true, piece: "roof radio room")
@@ -9,8 +9,10 @@ part "Roof gear over the radio room, copper" {
   // Every size below is in mm for a ship 840 mm long, and scales with it.
   let u = length / 840
 
-  sketch s1 on xz(253 * u) { shape = circle(d: 3.6 * u, center: [-75.4 * u, 105.6 * u]) }
-  f1 = extrude(s1, 135 * u)
+  sketch s1 on xy(104.7 * u) { shape = repeat(circle(d: 3 * u), at: [[-88.2 * u, -164.5 * u], [-93.2 * u, -164.5 * u], [-98.2 * u, -164.5 * u], [-103.2 * u, -164.5 * u], [-112.2 * u, -124.6 * u], [-117.2 * u, -124.6 * u], [-122.2 * u, -124.6 * u]]) }
+  f1 = extrude(s1, 0.8 * u)
+  sketch s2 on xz(111.7 * u) { shape = circle(d: 2.8 * u, center: [-76 * u, 101.9 * u]) }
+  f2 = extrude(s2, 125.8 * u)
 
   // The ship's own origin, so that every part drops into place.
   frame ship = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

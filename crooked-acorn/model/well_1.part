@@ -10,9 +10,9 @@ part "Smuggling well" {
   // Every size below is in mm for a ship 840 mm long, and scales with it.
   let u = length / 840
 
-  sketch s1 on xy(5 * u) { shape = rect(33.4 * u, 49.4 * u, center: [-22 * u, -118 * u]) }
+  sketch s1 on xy(5 * u) { shape = rect(33.4 * u, 49.4 * u, center: [-36 * u, -141 * u]) }
   f1 = extrude(s1, 23.4 * u)
-  sketch s2 on xy(30 * u) { shape = rect(30.2 * u, 46.2 * u, center: [-22 * u, -118 * u]) }
+  sketch s2 on xy(30 * u) { shape = rect(30.2 * u, 46.2 * u, center: [-36 * u, -141 * u]) }
   f2 = cut(s2, depth: 23.4 * u)
 
   // The ship's own origin, so that every part drops into place.
